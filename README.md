@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.4.2 — cinq écrans mobiles sans scrolling**
+**Prototype interactif v0.5.0 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.4.2**, les cinq vues plein écran, une application Android hors ligne et les workflows de vérification et compilation APK.
+Le dépôt contient le prototype **v0.5.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,18 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## Jardin T-01 — structure v0.5.0
+
+Le Jardin contient maintenant les mêmes zones permanentes que la maquette approuvée, sans scrolling vertical :
+
+- **Terrarium** dominant ; mode Observer sans grille et mode Édition avec 12 emplacements (3 × 4).
+- **Indicateurs** de température, humidité, lumière et cycle, toujours visibles sous la scène et ouvrant l'onglet Conditions au toucher.
+- **Trois onglets** Organismes, Substrat et Conditions ; accès distinct aux observations scientifiques par le bouton Infos.
+- **Collection** d'organismes sur une rangée paginée (quatre cartes visibles), sélection d'espèces et placement conservés.
+- **Deux grands boutons** Mode édition / Observer avant la navigation principale.
+
+La taille du terrarium **ne varie plus entre les onglets**. Les sprites individuels finaux, les animations vivantes et le décor multicouche sont des étapes graphiques à venir : la scène existante est une illustration temporaire validée pour les essais d'ergonomie. Le substrat reste informatif, sans inventer de nouvelle mécanique.
 
 ## Parcours d'essai
 
