@@ -1,0 +1,25 @@
+/* Vérification légère sans dépendance externe ni serveur. */
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const embeddedScript = html.match(/<script>\s*('use strict';[\s\S]*?)<\/script>/);
+assert(embeddedScript, 'Script de jeu introuvable');
+new vm.Script(embeddedScript[1], { filename: 'sunrain-jeu.js' });
+for (const label of ['ARCHE-07', 'BIO-001', 'BIO-002', 'Mousse terrestre',
+  'Fougère commune', 'Scanner', 'Refuge 12', 'Codex']) {
+  assert(html.includes(label), 'Élément manquant : ' + label);
+}
+for (const functionName of ['garden', 'codex', 'spectrumMarkup', 'earth', 'render']) {
+  assert(html.includes('function ' + functionName + '('), 'Écran manquant : ' + functionName);
+}
+const images = html.match(/data:image\/webp;base64,/g) || [];
+assert(images.length >= 5, 'Illustrations WebP intégrées manquantes');
+assert(fs.existsSync(path.join(root, 'manifest.webmanifest')));
+assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
+new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
+console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');

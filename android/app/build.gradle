@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+def webAssets = layout.buildDirectory.dir('generated/sunrain-assets')
+
+android {
+    namespace 'fr.sunrain.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.sunrain.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [webAssets.get().asFile]
+        }
+    }
+}
+
+tasks.register('prepareSunRainWeb', Copy) {
+    from(rootProject.file('../index.html'))
+    from(rootProject.file('../manifest.webmanifest'))
+    from(rootProject.file('../assets')) {
+        into 'assets'
+    }
+    into(webAssets)
+}
+tasks.named('preBuild').configure {
+    dependsOn(tasks.named('prepareSunRainWeb'))
+}

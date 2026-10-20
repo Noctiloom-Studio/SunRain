@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "SUNRAIN — ARCHE-07",
+  "short_name": "SUNRAIN",
+  "description": "Restauration biologique et exploration depuis la station ARCHE-07",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#07131e",
+  "background_color": "#06131f",
+  "icons": [
+    {
+      "src": "./assets/sunrain-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
