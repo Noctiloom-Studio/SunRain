@@ -1,0 +1,152 @@
+
+/* SUNRAIN v0.4.1 : cinq écrans plein format. AUCUN défilement vertical.
+   Le contenu secondaire passe par les onglets locaux, sans être supprimé. */
+html,body,#root,.shell {overscroll-behavior:none}
+.shell {overflow:hidden;min-height:0}
+.content.dashboard-content {
+  flex:1 1 0;min-height:0;overflow:hidden!important;
+  display:flex;flex-direction:column;
+  gap:0;padding:7px 9px 8px;
+  scrollbar-width:none;overscroll-behavior:none
+}
+.dashboard-main {
+  width:100%;height:100%;min-height:0;
+  display:flex;flex-direction:column;gap:6px;overflow:hidden
+}
+.dashboard-main>.viewport-scene {
+  flex:1 1 0;min-height:72px;
+  overflow:hidden;position:relative
+}
+.viewport-scene>.frame {height:100%;width:100%;min-height:0;overflow:hidden}
+.viewport-scene .hero-art {width:100%;height:100%!important;min-height:0;object-fit:cover}
+.viewport-scene .garden-window {height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+.viewport-scene .grid-plot {touch-action:manipulation}
+.dashboard-main .viewport-brief {
+  flex:0 0 auto;min-height:31px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 8px;background:#092433eb;
+  border:1px solid #367784;border-radius:5px;
+  color:#b9d6d4;font-size:clamp(10px,2.55vw,12px)
+}
+.viewport-brief>span {flex:1;min-width:0;line-height:1.3}
+.viewport-brief button {flex-shrink:0;min-height:30px;padding:4px 9px;font-size:clamp(10px,2.6vw,12px)}
+.dashboard-main>.viewport-commands {display:flex;gap:6px;flex:0 0 auto;min-height:37px}
+.viewport-commands>.button-row {display:flex;flex:1;gap:6px;flex-wrap:nowrap}
+.viewport-commands .button-row>* {flex:1 1 0;flex-basis:0!important;min-width:0;min-height:37px;padding:5px 8px}
+.viewport-tabs {
+  flex:0 0 auto;display:grid;
+  grid-template-columns:repeat(var(--tab-count,3),minmax(0,1fr));
+  gap:5px;min-height:35px
+}
+.viewport-tabs button{
+  min-width:0;min-height:35px;padding:5px 3px;
+  background:#0a293b;border:1px solid #357385;border-radius:4px;
+  color:#bcd7dc;font-size:clamp(10px,2.7vw,12px);
+  font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.viewport-tabs button.active{
+  border-color:#67e8cd;color:#d8fff3;background:#125354;
+  box-shadow:inset 0 2px 0 #77f2d3
+}
+.dashboard-main>.viewport-panel {flex:0 0 auto;min-width:0;min-height:0}
+.dashboard-main .viewport-panel>.card {margin:0}
+.viewport-panel .card.pad {padding:clamp(7px,2.3vw,10px)}
+.viewport-panel .section-head {
+  font-size:clamp(11px,2.85vw,13px);
+  line-height:1.2;padding:0 0 5px;margin-bottom:6px;
+  letter-spacing:.6px
+}
+.viewport-panel .section-head .px-icon {width:18px!important;height:18px!important}
+.viewport-panel .small,.viewport-panel .regular,.viewport-panel .mission-step {
+  font-size:clamp(10px,2.65vw,12px);line-height:1.3
+}
+.viewport-panel .tiny {font-size:clamp(9px,2.4vw,11px);line-height:1.3}
+.viewport-panel .mt8 {margin-top:5px}.viewport-panel .mt10 {margin-top:6px}
+.viewport-panel .hsep {margin:6px 0}
+.viewport-panel .primary,.viewport-panel .secondary,.viewport-panel .ghost {min-height:34px;padding:5px 8px;font-size:clamp(10px,2.7vw,12px)}
+.viewport-panel p {margin:4px 0}
+.viewport-panel .module-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.viewport-panel .module-card {min-height:72px;gap:2px;padding:6px 7px}
+.viewport-panel .module-card .px-icon{width:15px!important;height:15px!important}
+.viewport-panel .module-card b{font-size:clamp(10px,2.6vw,12px);line-height:1.2}
+.viewport-panel .module-card small {font-size:clamp(9px,2.2vw,10px);line-height:1.1}
+.viewport-panel .module-card .meter{height:3px}
+.viewport-panel .meter{height:5px}
+.viewport-panel .mission-step {margin:4px 0;gap:6px}
+.viewport-panel .step-mark {height:17px;width:17px;line-height:15px}
+.viewport-panel .message {padding:8px;gap:7px;flex-direction:row}
+.viewport-panel .avatar {height:42px;width:42px;font-size:20px}
+.viewport-panel .field-control{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.viewport-panel .field {padding:4px;gap:3px}
+.viewport-panel .field label {font-size:10px}
+.viewport-panel .field select {min-height:35px;font-size:13px;padding:4px 1px}
+.viewport-panel .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.viewport-panel .species-button{min-height:0;padding:4px;gap:2px}
+.viewport-panel .species-button img{height:clamp(39px,8vh,65px);width:100%;max-width:65px;aspect-ratio:1;object-fit:contain}
+.viewport-panel .species-button span{font-size:clamp(8px,2.2vw,10px);line-height:1.15}
+.viewport-panel .filters {flex-wrap:nowrap;gap:4px}
+.viewport-panel .filters button {min-height:31px;min-width:0;flex:1 1 0;padding:5px 2px;font-size:clamp(9px,2.25vw,11px)}
+.viewport-panel .codex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.viewport-panel .codex-entry{padding:4px}
+.viewport-panel .codex-entry img{width:100%;height:clamp(39px,8vh,76px);aspect-ratio:auto;object-fit:contain}
+.viewport-panel .codex-entry .name{font-size:clamp(8px,2.2vw,10px);line-height:1.15;min-height:0;margin:3px 0}
+.viewport-panel .codex-entry .tiny{font-size:8px}
+.viewport-panel .detail-organism {grid-template-columns:minmax(80px,35%) minmax(0,1fr)}
+.viewport-panel .detail-organism img {max-height:clamp(105px,19vh,170px);width:100%;object-fit:contain}
+.viewport-panel .detail-organism .grow{font-size:12px}
+.viewport-panel .spectrum-box{padding:5px 8px}
+.viewport-panel .hz{font-size:clamp(23px,5.7vh,35px);line-height:1.15;letter-spacing:1px}
+.viewport-panel .hz small{font-size:13px}
+.viewport-panel .spectrum{height:clamp(70px,14vh,128px)!important;margin:5px 0}
+.viewport-panel .slider{margin:9px 0;height:8px}
+.viewport-panel .slider::-webkit-slider-thumb{width:26px;height:25px}
+.viewport-panel .strength{font-size:10px}
+.viewport-panel .signal-preview{margin:4px 0;gap:6px}
+.viewport-panel .signal-icon{height:28px;width:28px}
+.viewport-panel .signal-icon .px-icon{width:18px!important;height:18px!important}
+.dashboard-main .panel-empty{padding:10px;color:var(--muted);font-size:12px}
+/* Répartition de l'espace par écran : l'image se replie, jamais les commandes. */
+.dashboard-base .viewport-panel {flex-basis:auto}
+.dashboard-scan .viewport-scene{min-height:55px}
+.dashboard-garden .viewport-scene {min-height:155px}
+.dashboard-earth .viewport-scene {min-height:105px}
+.dashboard-codex .viewport-panel{flex:1 1 auto;min-height:0}
+.dashboard-codex .viewport-panel>.card{height:100%;display:flex;flex-direction:column}
+.dashboard-codex .viewport-panel .codex-grid{flex:1 1 auto;min-height:0;align-content:start}
+.dashboard-codex .viewport-panel .codex-entry img{height:clamp(34px,9vh,89px)}
+/* Entête plus court pour donner la priorité à la scène. */
+.dashboard-content~.nav{flex:0 0 auto}
+.shell:has(.dashboard-content) .header{
+ padding-top:calc(5px + var(--safe-top));padding-bottom:5px
+}
+.shell:has(.dashboard-content) .resource{min-height:35px}
+.shell:has(.dashboard-content) .header-sub{margin-top:5px;padding-top:4px}
+.shell:has(.dashboard-content) .back-title{padding:4px}
+.shell:has(.dashboard-content) .station-label{margin-top:0;font-size:8px}
+.shell:has(.dashboard-content) .nav-btn{height:clamp(53px,8vh,65px)}
+@media(max-height:760px){
+ .dashboard-main {gap:4px}
+ .dashboard-main>.viewport-brief{min-height:25px}
+ .viewport-panel .card.pad{padding:6px}
+ .viewport-panel .module-card{min-height:58px}
+ .viewport-panel .module-card small{font-size:9px}
+ .viewport-panel .codex-entry img{height:45px!important}
+ .viewport-panel .species-button img{height:41px}
+ .viewport-panel .mission-step{margin:2px 0}
+ .dashboard-garden .viewport-scene{min-height:115px}
+ .shell:has(.dashboard-content) .header-sub .subline{display:none}
+}
+@media(max-height:610px){
+ .viewport-panel .module-card small,.viewport-panel .module-card .meter{display:none}
+ .viewport-panel .module-card{min-height:40px}
+ .viewport-panel .species-button img{height:32px}
+ .viewport-panel .codex-entry img{height:30px!important}
+ .viewport-panel .spectrum{height:54px!important}
+ .dashboard-main>.viewport-scene{min-height:45px}
+ .dashboard-garden .viewport-scene{min-height:75px}
+}
+@media(max-width:355px){
+ .viewport-panel .codex-entry .tiny{display:none}
+ .viewport-panel .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .viewport-panel .species-button img{height:34px}
+}
