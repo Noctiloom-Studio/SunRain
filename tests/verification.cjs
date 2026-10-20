@@ -102,6 +102,24 @@ for(const rule of ['.garden-placeholder','.garden-organism-portrait','.garden-cl
 assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide superposee aux plantes');
 assert(html.includes('garden-life-meter'), 'Indicateur compact des cartes manquant');
 assert(html.includes("['moss','fern','fungus','snail','algae'"),'Ordre de la collection non conforme a la maquette');
+// v0.8.0 : Base, Scan, Terre et Codex epures selon la nouvelle DA.
+const simpleCSSPath=path.join(root,'assets','interfaces-epurees-v080.css');
+assert(fs.existsSync(simpleCSSPath), 'CSS des quatre interfaces simplifiees absent');
+assert(html.includes('assets/interfaces-epurees-v080.css'), 'CSS simplifie non charge');
+const simpleStyles=fs.readFileSync(simpleCSSPath,'utf8');
+for(const selector of ['.sr-base-simple','.sr-scan-simple','.sr-earth-simple','.sr-codex-simple','.simple-codex-grid']) {
+ assert(simpleStyles.includes(selector), 'Style absent : '+selector);
+}
+for(const fn of ['simpleBaseDashboard','simpleScanDashboard','simpleEarthDashboard','simpleCodexDashboard','simpleMainDashboard']) {
+ assert(html.includes('function '+fn+'()'), 'Interface simplifiee manquante : '+fn);
+}
+assert(html.includes('return simpleMainDashboard()'), 'Nouvelle interface non active');
+assert(html.includes('data-action="autoscan"'), 'Balayage du Scanner absent');
+assert(html.includes('id="freq-slider"'), 'Curseur de frequence absent');
+assert(html.includes('id="decode"'), 'Commande analyse manquante');
+assert(html.includes('data-action="protocol"'), 'Transmission du protocole absente');
+assert(html.includes('data-action="sr-popup" data-id="codex"'), 'Fiche detaillee du Codex inaccessible');
+assert(html.includes('function gardenDashboard()'), 'Jardin existant non preserve');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
