@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.5.1 — première refonte du Jardin T-01**
+**Prototype interactif v0.5.2 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.5.1**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.5.2**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,14 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.5.2 — Évaluation des zones illustrées
+
+Les grandes images décoratives **Base, Scanner et Terre** ne sont plus rendues : leur emplacement reste vide et cadré, à hauteur constante entre les onglets, pour décider de leur utilité sur un smartphone. Le **terrarium** conserve sa place centrale mais son décor de fond a été masqué ; ses **12 cases de placement**, ses sprites biologiques, les commandes climatiques, la banque d'organismes et les deux modes restent actifs. Les images des fiches du Codex et les icônes utiles sont conservées, ainsi que l'écran titre.
+
+Les ressources visuelles intégrées au projet ne sont pas supprimées définitivement : elles pourront être réutilisées ou remplacées lorsque la place sera définitivement arbitrée. Aucun nouveau scrolling n'est introduit.
+
+La prochaine étape sera l'habillage graphique du Jardin (cadres, lisibilité des cartes, décor multicouche et animations progressives), après validation de l'espace réservé.
 
 ## v0.5.1 — Optimisation de la navigation basse
 
