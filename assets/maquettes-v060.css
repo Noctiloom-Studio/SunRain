@@ -177,3 +177,12 @@
  .sr-earth .sr-earth-env{flex-basis:92px}
  .sr-codex .sr-codex-variants{font-size:8px}
 }
+
+/* Panneaux additionnels ponctuels : pas de scrolling sur l'écran principal. */
+.sr-screen{position:relative}
+.sr-modal-backdrop{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:12px;background:#020f1bdf}
+.sr-modal-panel{width:100%;max-height:100%;display:flex;flex-direction:column;align-items:stretch;gap:11px;justify-content:center;padding:18px 13px;background:linear-gradient(150deg,#123344,#081d2e);border:2px solid #63cbbf;border-radius:7px;box-shadow:0 0 35px #000a}
+.sr-modal-panel p{margin:0;font-size:12px;line-height:1.65;color:#ccdfdf}
+.sr-codex .sr-codex-message{grid-column:1 / -1;grid-row:1 / -1;display:flex;flex-direction:column;gap:12px}
+.sr-codex .sr-codex-message p{font-size:clamp(10px,2.7vw,13px);color:#c5dfe1;line-height:1.5}
+.sr-scan .sr-scan-context .sr-visual-slot{min-width:0}
