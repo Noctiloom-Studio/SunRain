@@ -1,5 +1,5 @@
 /* Cache local du prototype ; n'intervient pas sur Android file://. */
-const CACHE = 'sunrain-web-v0.4.2';
+const CACHE = 'sunrain-web-v0.4.3';
 const ASSETS = ['./index.html', './manifest.webmanifest', './assets/sunrain-icon.svg', './assets/refonte-v04.css', './assets/no-scroll-v041.css'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
