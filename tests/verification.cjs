@@ -55,6 +55,16 @@ const gardenCss=fs.readFileSync(gardenCssPath,'utf8');
 for(const key of ['.garden-canvas','.garden-climate-bar','.garden-selection','.garden-subnav','.garden-mode-bar']){
  assert(gardenCss.includes(key), 'Zone graphique du Jardin absente : '+key);
 }
+// SUNRAIN v0.5.1 — navigation fixe, hauteur compacte et insets non doublés.
+assert(html.includes('assets/navigation-v051.css'), 'CSS de navigation non charge');
+const navCssPath=path.join(root,'assets','navigation-v051.css');
+assert(fs.existsSync(navCssPath), 'CSS de navigation manquant');
+const navCss=fs.readFileSync(navCssPath,'utf8');
+assert(navCss.includes('height:48px') && navCss.includes('min-height:48px'), 'Cibles tactiles trop petites');
+assert(navCss.includes('top:3px'), 'Decalage des icones absent');
+assert(navCss.includes('html.sunrain-native-insets'), 'Protection des marges natives absente');
+const androidActivity=fs.readFileSync(path.join(root,'android','app','src','main','java','fr','sunrain','app','MainActivity.java'),'utf8');
+assert(androidActivity.includes("classList.add('sunrain-native-insets')"), 'WebView ne neutralise pas le double inset');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
