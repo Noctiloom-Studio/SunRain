@@ -161,3 +161,40 @@ html,body,#root,.shell {overscroll-behavior:none}
 .dashboard-codex .viewport-panel .codex-entry .name{font-size:clamp(10px,2.75vw,13px)}
 @media(max-height:760px){.dashboard-codex .viewport-panel .codex-entry img{height:clamp(47px,12vh,82px)!important}}
 @media(max-height:610px){.dashboard-codex .viewport-panel .codex-entry img{height:clamp(30px,10vh,58px)!important}}
+
+
+/* v0.4.3 : les illustrations ne changent plus de hauteur lorsque le joueur
+   change d'onglet. Base, Scanner et Terre : bandeaux illustratifs compacts.
+   Jardin : zone de terrarium principale, plus grande et stable. */
+.dashboard-main>.viewport-scene{
+  flex:0 0 var(--scene-height)!important;
+  height:var(--scene-height)!important;
+  min-height:0!important;
+  max-height:var(--scene-height)!important;
+}
+.dashboard-base{--scene-height:clamp(92px,15dvh,134px)}
+.dashboard-scan{--scene-height:clamp(88px,13dvh,120px)}
+.dashboard-earth{--scene-height:clamp(100px,16dvh,145px)}
+.dashboard-garden{--scene-height:clamp(158px,32dvh,310px)}
+.dashboard-main>.viewport-scene>.frame,
+.dashboard-main>.viewport-scene .garden-window{height:100%!important}
+.dashboard-main>.viewport-commands,
+.dashboard-main>.viewport-tabs{flex-shrink:0}
+@media(max-height:670px){
+  .dashboard-base{--scene-height:clamp(70px,14dvh,99px)}
+  .dashboard-scan{--scene-height:clamp(65px,12dvh,86px)}
+  .dashboard-earth{--scene-height:clamp(73px,14dvh,102px)}
+  .dashboard-garden{--scene-height:clamp(122px,27dvh,180px)}
+}
+@media(max-height:570px){
+  .dashboard-garden{--scene-height:clamp(105px,21dvh,140px)}
+}
+/* Préserver le spectre et ses boutons sur les plus petits écrans,
+   sans réintroduire de scrolling ni masquer les actions principales. */
+@media(max-height:610px){
+  .dashboard-scan .viewport-panel .spectrum{height:36px!important;margin:3px 0}
+  .dashboard-scan .viewport-panel .slider{margin:4px 0}
+  .dashboard-scan .viewport-panel .signal-preview{display:none}
+  .dashboard-scan .viewport-panel .hz{font-size:22px}
+  .dashboard-scan .viewport-panel .spectrum-box{padding:4px 6px}
+}
