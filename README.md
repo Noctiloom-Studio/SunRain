@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.5.0 — première refonte du Jardin T-01**
+**Prototype interactif v0.5.1 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.5.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.5.1**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,13 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.5.1 — Optimisation de la navigation basse
+
+- Barre principale compacte sur les cinq écrans : **48 px** (46 px sur petit écran), icônes réduites à 19 px et positionnées légèrement plus bas.
+- L'espace dégagé profite directement au terrarium, sans affecter les cinq grandes zones de navigation.
+- La WebView Android applique déjà les marges système de l'encoche et des barres de navigation : la classe `sunrain-native-insets` supprime la **seconde** marge CSS, pour éviter les espaces vides en haut et en bas.
+- Conservation du mode portrait, des cinq sections et du fonctionnement sans défilement.
 
 ## Jardin T-01 — structure v0.5.0
 
