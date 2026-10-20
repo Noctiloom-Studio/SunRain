@@ -28,6 +28,18 @@ public final class MainActivity extends Activity {
         game.setWebChromeClient(new WebChromeClient());
         game.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                // Le conteneur natif respecte deja l'encoche et les barres systeme.
+                // Retirer le deuxieme jeu de marges CSS (espace vide haut/bas).
+                if (url.startsWith("file:///android_asset/")) {
+                    view.evaluateJavascript(
+                        "document.documentElement.classList.add('sunrain-native-insets');",
+                        null
+                    );
+                }
+            }
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 // Aucune navigation vers Internet depuis ce prototype hors ligne.
                 String url = request.getUrl().toString();
