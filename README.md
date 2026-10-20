@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.8.0 — première refonte du Jardin T-01**
+**Prototype interactif v0.8.1 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.8.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.8.1**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
