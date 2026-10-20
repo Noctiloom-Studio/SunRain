@@ -23,8 +23,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Préparer le SDK Android
-        uses: android-actions/setup-android@v3
+      # Le SDK Android est déjà installé sur le runner Ubuntu GitHub.
+      # setup-android@v3 tente d'installer un ancien paquet "tools" retiré par Google.
       - name: Installer les composants Android
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Installer Gradle
