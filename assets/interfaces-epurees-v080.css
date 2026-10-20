@@ -1,0 +1,138 @@
+/* SUNRAIN v0.8.0 — sobriété des interfaces Base, Scan, Terre et Codex.
+   Jardin v0.7.0 conservé à l'identique. Aucune scène illustrative affichée. */
+.sr-simple{--sp:clamp(5px,.8dvh,8px);gap:var(--sp)!important;color:#e0f2ed}
+.sr-simple .simple-frame{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:linear-gradient(160deg,#071a2a,#0a2638);border:1px solid #347b91;border-radius:7px;box-shadow:inset 0 0 0 2px #092638;min-width:0;overflow:hidden}
+.sr-simple .simple-frame:after{content:"";position:absolute;inset:8px;border:1px solid #226b857a;border-radius:2px;pointer-events:none}
+.sr-simple .simple-frame .frame-mark{width:21px;height:21px;border:2px dashed #568fa4;opacity:.72}
+.sr-simple .simple-frame .frame-label{font-size:clamp(10px,2.75vw,12px);letter-spacing:1px;color:#5d9db8;text-transform:uppercase}
+.sr-simple .simple-frame .frame-sub{font:10px/1.2 ui-sans-serif,system-ui;color:#548092}
+.sr-simple .simple-panel{min-width:0;min-height:0;padding:clamp(7px,2vw,10px);border:1px solid #336f84;border-radius:6px;background:linear-gradient(140deg,#0b293a,#081b2b);box-shadow:inset 0 1px 0 #7dd6e010}
+.sr-simple .simple-title{font-size:clamp(11px,3vw,14px);color:#d5eee8;font-family:ui-sans-serif,system-ui;font-weight:650;line-height:1.2}
+.sr-simple .simple-secondary{font:clamp(10px,2.5vw,12px)/1.35 ui-sans-serif,system-ui;color:#adc7cf}
+.sr-simple .simple-meta{font:clamp(9px,2.35vw,11px)/1.2 ui-sans-serif,system-ui;color:#80a9b7}
+.sr-simple .simple-head{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+.sr-simple .simple-head>.simple-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-simple .simple-icon{width:25px;height:25px;flex:0 0 25px;display:flex;align-items:center;justify-content:center;border:1px solid #356e81;background:#0b3241;border-radius:5px}
+.sr-simple .simple-icon .px-icon{width:17px!important;height:17px!important}
+.sr-simple .simple-btn{min-height:35px;display:inline-flex;justify-content:center;align-items:center;gap:5px;min-width:0;padding:5px 9px;border:1px solid #3d8498;background:linear-gradient(#123b50,#0b283a);border-radius:5px;font:600 clamp(10px,2.55vw,12px)/1.2 ui-sans-serif,system-ui;color:#e3f4ef;white-space:nowrap}
+.sr-simple .simple-btn.primary{border-color:#64e4cd;background:linear-gradient(#126969,#0a4348)}
+.sr-simple .simple-btn:disabled{opacity:.4}
+.sr-simple .simple-btn .px-icon{width:15px!important;height:15px!important}
+.sr-simple .simple-meter{height:5px;border-radius:4px;background:#0a1e2d;border:1px solid #2c5366;overflow:hidden}
+.sr-simple .simple-meter>i{height:100%;display:block;background:linear-gradient(90deg,#18a9ce,#72f6cb)}
+.sr-simple .simple-count{font-family:ui-monospace,monospace;color:#71e3c9}
+.sr-simple .simple-tabs{display:grid;gap:5px;min-height:0}
+.sr-simple .simple-tabs button{border:1px solid #34768b;border-radius:5px;background:#092738;color:#c4dce1;min-width:0;font:600 clamp(9px,2.45vw,11px)/1.1 ui-sans-serif,system-ui;padding:5px 2px;display:flex;align-items:center;justify-content:center;gap:4px}
+.sr-simple .simple-tabs button.active{color:#d9fff3;border-color:#68e5c8;background:#0c504d;box-shadow:inset 0 2px 0 #4dd9bd}
+.sr-simple .simple-tabs .px-icon{width:14px!important;height:14px!important}
+.sr-simple .simple-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;min-height:0}
+.sr-simple .simple-item{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:0;gap:6px;padding:8px 5px;border:1px solid #376c82;border-radius:6px;background:linear-gradient(#0b2e40,#071f30)}
+.sr-simple .simple-item.active{border-color:#63e4ce;background:linear-gradient(#0d4548,#092a38)}
+.sr-simple .simple-item .px-icon{width:22px!important;height:22px!important}
+.sr-simple .simple-item-name{font:600 clamp(11px,2.9vw,13px)/1.2 ui-sans-serif,system-ui;text-align:center;color:#e2f4ed;max-width:100%}
+.sr-simple .simple-item-level{font:10px/1.15 ui-sans-serif,system-ui;color:#9ac2cb}
+.sr-simple .simple-item .simple-meter{width:62%}
+
+/* BASE : aperçu puis quatre modules et journal. */
+.sr-base-simple>.simple-frame{flex:0 0 clamp(100px,22dvh,188px)}
+.sr-base-simple .simple-grid{flex:1 1 0}
+.sr-base-simple .simple-journal{flex:0 0 clamp(48px,8dvh,66px);display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left}
+.sr-base-simple .simple-journal>div:nth-child(2){flex:1;min-width:0}
+.sr-base-simple .simple-journal .simple-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-base-simple .simple-journal .simple-btn{min-width:32px;padding:4px}
+.sr-base-simple .simple-context{position:absolute;z-index:1;top:12px;left:13px;border:1px solid #326e82;background:#08293adb;border-radius:4px;padding:5px 7px;font:10px/1.2 ui-sans-serif,system-ui;color:#bed5d9}
+
+/* SCANNER : grand spectre, commandes et transmission, rien de superflu. */
+.sr-scan-simple>.simple-context-row{flex:0 0 clamp(29px,5dvh,39px);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr-scan-simple .simple-context-row .simple-meta{display:flex;align-items:center;gap:5px}
+.sr-scan-simple .simple-context-row .px-icon{width:15px!important;height:15px!important}
+.sr-scan-simple .simple-signal{flex:1 1 0;min-height:160px;display:flex;flex-direction:column;gap:7px;padding:clamp(9px,2.6vw,13px)}
+.sr-scan-simple .simple-frequency{font:700 clamp(30px,9vw,41px)/1.1 ui-monospace,monospace;text-align:center;color:#86f7e6;letter-spacing:1px}
+.sr-scan-simple .simple-frequency small{font-size:12px;color:#b6d4da}
+.sr-scan-simple .simple-spectrum{flex:1 1 0;min-height:60px;background:#061b2b;border:1px solid #235d70;overflow:hidden;position:relative}
+.sr-scan-simple .simple-spectrum canvas{display:block;width:100%!important;height:100%!important;image-rendering:auto}
+.sr-scan-simple .simple-frequency-row{display:grid;grid-template-columns:33px 1fr 33px;gap:6px;align-items:center}
+.sr-scan-simple .simple-frequency-row input{min-width:0;width:100%;height:24px;margin:0}
+.sr-scan-simple .simple-frequency-row .simple-btn{min-height:32px;padding:3px 5px;font-size:18px}
+.sr-scan-simple .simple-scan-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:0 0 auto}
+.sr-scan-simple .simple-scan-actions .simple-btn{min-height:clamp(44px,7dvh,59px);flex-direction:column;gap:5px;padding:5px 3px}
+.sr-scan-simple .simple-scan-actions .px-icon{width:18px!important;height:18px!important}
+.sr-scan-simple .simple-transmission{flex:0 0 clamp(85px,14dvh,120px);display:flex;flex-direction:column;gap:7px}
+.sr-scan-simple .simple-transmission .simple-signal-body{display:flex;align-items:center;gap:9px;flex:1;min-height:0}
+.sr-scan-simple .simple-transmission .simple-icon{width:45px;height:45px;flex-basis:45px}
+.sr-scan-simple .simple-transmission .simple-icon .px-icon{width:22px!important;height:22px!important}
+.sr-scan-simple .simple-signal-copy{min-width:0;flex:1}
+.sr-scan-simple .simple-signal-copy p{margin:5px 0 0;color:#9abac7;font:11px/1.3 ui-sans-serif,system-ui;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* TERRE : aperçu vide, transmission et contrat principal. */
+.sr-earth-simple>.simple-frame{flex:0 0 clamp(118px,26dvh,216px)}
+.sr-earth-simple .simple-climate{position:absolute;z-index:1;bottom:10px;left:11px;display:flex;gap:4px;flex-wrap:wrap}
+.sr-earth-simple .simple-climate span{border:1px solid #3c7180;background:#07293adf;color:#c6e3e5;padding:4px 6px;border-radius:3px;font:10px/1 ui-sans-serif,system-ui}
+.sr-earth-simple .simple-mara{flex:0 0 clamp(80px,14dvh,116px);display:flex;flex-direction:column;gap:8px}
+.sr-earth-simple .simple-mara .simple-mara-row{display:flex;align-items:center;gap:9px;min-height:0;flex:1}
+.sr-earth-simple .simple-mara-row .simple-icon{width:40px;height:40px;flex-basis:40px}
+.sr-earth-simple .simple-mara-copy{flex:1;min-width:0}
+.sr-earth-simple .simple-mara-copy p{margin:4px 0 0;color:#b7d2d7;font:11px/1.3 ui-sans-serif,system-ui;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sr-earth-simple .simple-contract{flex:1 1 0;min-height:88px;display:flex;flex-direction:column;gap:9px}
+.sr-earth-simple .simple-contract-main{flex:1;display:flex;align-items:center;gap:10px;min-height:0}
+.sr-earth-simple .simple-contract-main .simple-icon{width:38px;height:38px;flex-basis:38px}
+.sr-earth-simple .simple-contract-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.sr-earth-simple .simple-contract-footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.sr-earth-simple .simple-contract-footer .simple-btn{min-height:31px}
+.sr-earth-simple .simple-contract-footer .simple-meta{white-space:nowrap}
+
+/* CODEX : onglets, filtres, 4 organismes par page et fiche synthèse. */
+.sr-codex-simple .simple-codex-main-tabs{flex:0 0 clamp(35px,6dvh,45px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.sr-codex-simple .simple-filters{flex:0 0 clamp(32px,5dvh,39px);grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.sr-codex-simple .simple-filters button{font-size:clamp(8px,2.3vw,11px)}
+.sr-codex-simple .simple-codex-grid{flex:1 1 0;min-height:90px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
+.sr-codex-simple .simple-codex-card{min-width:0;min-height:0;display:flex;flex-direction:column;gap:4px;align-items:center;padding:5px 3px;border:1px solid #316a80;background:linear-gradient(#0c3042,#071e2e);border-radius:5px}
+.sr-codex-simple .simple-codex-card.active{border-color:#65e4c7;background:linear-gradient(#135453,#0a303c)}
+.sr-codex-simple .simple-codex-card.locked{opacity:.55}
+.sr-codex-simple .simple-codex-portrait{flex:1 1 0;width:100%;min-height:28px;display:flex;align-items:center;justify-content:center;background:#051927;border:1px solid #265265;overflow:hidden}
+.sr-codex-simple .simple-codex-portrait img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.sr-codex-simple .simple-codex-card small{font:500 clamp(9px,2.4vw,11px)/1.2 ui-sans-serif,system-ui;color:#ddf1e9;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-codex-simple .simple-pagebar{flex:0 0 29px;display:flex;align-items:center;justify-content:center;gap:12px}
+.sr-codex-simple .simple-pagebar .simple-btn{min-height:28px;padding:4px 8px;font-size:16px}
+.sr-codex-simple .simple-detail{flex:0 0 clamp(112px,20dvh,160px);display:flex;flex-direction:column;gap:7px}
+.sr-codex-simple .simple-detail-row{display:flex;gap:8px;flex:1;min-height:0;align-items:stretch}
+.sr-codex-simple .simple-detail-row .simple-frame{width:32%;flex:0 0 32%}
+.sr-codex-simple .simple-detail-copy{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;flex:1}
+.sr-codex-simple .simple-detail-copy p{font:11px/1.36 ui-sans-serif,system-ui;color:#aecbd2;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sr-codex-simple .simple-codex-message{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;min-height:0}
+.sr-codex-simple .simple-codex-message p{font:12px/1.5 ui-sans-serif,system-ui;color:#b1ced7;max-width:280px}
+
+/* Fiche modale : informations secondaires sur demande uniquement. */
+.sr-simple .sr-modal-panel{gap:12px}
+.sr-simple .sr-modal-panel .simple-detail-lines{display:flex;flex-direction:column;gap:8px;font:12px/1.5 ui-sans-serif,system-ui}
+.sr-simple .sr-modal-panel .simple-dialog-actions{display:flex;gap:7px;justify-content:stretch}
+.sr-simple .sr-modal-panel .simple-dialog-actions>*{flex:1}
+.sr-simple .sr-modal-panel p{color:#cce1e1}
+
+/* Formats compacts : préserver avant tout le spectre et les boutons. */
+@media(max-height:720px){
+ .sr-base-simple>.simple-frame{flex-basis:clamp(86px,19dvh,136px)}
+ .sr-earth-simple>.simple-frame{flex-basis:clamp(96px,23dvh,155px)}
+ .sr-scan-simple .simple-transmission{flex-basis:80px}
+ .sr-codex-simple .simple-detail{flex-basis:105px}
+}
+@media(max-height:610px){
+ .sr-base-simple>.simple-frame{flex-basis:75px}
+ .sr-simple .simple-item{gap:2px;padding:4px}
+ .sr-base-simple .simple-journal{flex-basis:42px}
+ .sr-scan-simple>.simple-context-row{flex-basis:27px}
+ .sr-scan-simple .simple-signal{min-height:105px;gap:4px}
+ .sr-scan-simple .simple-frequency{font-size:29px}
+ .sr-scan-simple .simple-transmission{flex-basis:66px}
+ .sr-scan-simple .simple-signal-copy p{display:none}
+ .sr-earth-simple>.simple-frame{flex-basis:78px}
+ .sr-earth-simple .simple-mara{flex-basis:68px}
+ .sr-codex-simple .simple-detail{flex-basis:84px}
+ .sr-codex-simple .simple-codex-grid{min-height:58px}
+}
+@media(max-width:355px){
+ .sr-simple .simple-grid{gap:4px}
+ .sr-codex-simple .simple-codex-grid{gap:3px}
+ .sr-codex-simple .simple-tabs button{font-size:9px}
+ .sr-earth-simple .simple-climate span{font-size:9px;padding:3px}
+}
