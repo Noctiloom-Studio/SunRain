@@ -1,20 +1,26 @@
 # SUNRAIN
 
-**Prototype interactif v0.3.1 — phase 1 : ergonomie mobile**
+**Prototype interactif v0.4.2 — cinq écrans mobiles sans scrolling**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Ce dépôt reprend le **prototype d'ergonomie v0.3** (illustrations embarquées), avec une entrée Web unique, un mode d'utilisation hors ligne, et une base de projet Android.
+Le dépôt contient le prototype **v0.4.2**, les cinq vues plein écran, une application Android hors ligne et les workflows de vérification et compilation APK.
 
 ## Tester immédiatement dans un navigateur
 
-1. Récupérer `index.html` depuis le dépôt.
+1. Récupérer le dépôt complet (le fichier `index.html` utilise également les styles dans `assets/`).
 2. Ouvrir ce fichier dans un navigateur moderne, de préférence sur smartphone **en mode portrait**.
 3. Choisir **Commencer la mission** (ou **Mode découverte** pour parcourir les écrans).
 
-Le fichier HTML fonctionne seul et sans connexion. Sur une origine HTTPS (ou `localhost`), l'application peut également fonctionner comme une web app hors ligne grâce à son service worker.
+Le jeu fonctionne hors connexion **lorsque l'ensemble du dépôt et ses assets sont disponibles localement**. Sur une origine HTTPS (ou `localhost`), un service worker met les éléments en cache pour un usage hors ligne.
 
 Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucun site public n'est déployé automatiquement.
+
+## Interface plein écran et navigation
+
+Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
+
+La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
 
 ## Parcours d'essai
 
@@ -22,7 +28,7 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 - **Scanner orbital** : localiser la fréquence **63.00 MHz** pour débloquer **BIO-001 — Mousse terrestre**, puis **66.50 MHz** pour **BIO-002 — Fougère commune**.
 - **Jardin T-01** : sélectionner les organismes découverts, placer des cultures et modifier les conditions.
 - **Terre / Refuge 12** : suivre la transmission de Mara Veyre et un premier contrat scientifique.
-- **Codex scientifique** : consulter les organismes, archives et découvertes.
+- **Codex scientifique** : consulter les organismes, archives et découvertes. Les collections du Jardin et du Codex sont désormais paginées pour éviter les images minuscules.
 
 Le jeu enregistre la progression dans le stockage local du navigateur. Les données restent propres à chaque appareil et à chaque origine Web.
 
