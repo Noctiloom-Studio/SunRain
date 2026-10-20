@@ -90,6 +90,18 @@ for(const act of ["case 'sr-tune':","case 'sr-step':","case 'sr-popup':","case '
  assert(html.includes(act), 'Action perdue : '+act);
 }
 assert(html.includes('return premiumDashboard()'), 'Interface premium non branchee');
+// v0.7.0 : nouvelle maquette simplifiee du Jardin sans decor de fond.
+const simpleCSSPath=path.join(root,'assets','jardin-simplifie-v070.css');
+assert(fs.existsSync(simpleCSSPath), 'Style du Jardin simplifie non trouve');
+assert(html.includes('assets/jardin-simplifie-v070.css'), 'Jardin simplifie non charge');
+assert(html.includes('garden-v05 garden-simple'), 'Nouvelle structure du Jardin non active');
+const simpleCSS=fs.readFileSync(simpleCSSPath,'utf8');
+for(const rule of ['.garden-placeholder','.garden-organism-portrait','.garden-climate-stat','.garden-mode-bar']){
+ assert(simpleCSS.includes(rule),'Style de la maquette absent : '+rule);
+}
+assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide superposee aux plantes');
+assert(html.includes('garden-life-meter'), 'Indicateur compact des cartes manquant');
+assert(html.includes("['moss','fern','fungus','snail','algae'"),'Ordre de la collection non conforme a la maquette');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
