@@ -39,6 +39,22 @@ for (const screen of ['base','scan','earth','garden']) {
 }
 assert(noScrollCSS.includes('@media(max-height:610px)'), 'Adaptation des petits ecrans absente');
 
+
+// SUNRAIN v0.5 : le Jardin possede sa propre composition pleine page.
+assert(html.includes('function gardenDashboard()'), 'Nouvelle structure du Jardin introuvable');
+assert(html.includes("if(section==='garden')return gardenDashboard()"), 'Le Jardin ne charge pas sa propre vue');
+assert(html.includes("case 'garden-tab':"), 'Onglets du Jardin non connectes');
+assert(html.includes('class="garden-climate-bar"'), 'Barre climatique permanente manquante');
+assert(html.includes('class="garden-subnav"'), 'Sous-navigation du Jardin manquante');
+assert(html.includes('class="garden-mode-bar"'), 'Modes Observer/Editer manquants');
+assert(html.includes('class="grid-overlay"'), 'Grille de plantation 3x4 manquante');
+assert(html.includes('assets/jardin-v05.css'), 'Style du Jardin absent dans le HTML');
+const gardenCssPath=path.join(root,'assets','jardin-v05.css');
+assert(fs.existsSync(gardenCssPath), 'CSS du Jardin absent du depot');
+const gardenCss=fs.readFileSync(gardenCssPath,'utf8');
+for(const key of ['.garden-canvas','.garden-climate-bar','.garden-selection','.garden-subnav','.garden-mode-bar']){
+ assert(gardenCss.includes(key), 'Zone graphique du Jardin absente : '+key);
+}
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
