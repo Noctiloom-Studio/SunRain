@@ -186,3 +186,28 @@
 .sr-codex .sr-codex-message{grid-column:1 / -1;grid-row:1 / -1;display:flex;flex-direction:column;gap:12px}
 .sr-codex .sr-codex-message p{font-size:clamp(10px,2.7vw,13px);color:#c5dfe1;line-height:1.5}
 .sr-scan .sr-scan-context .sr-visual-slot{min-width:0}
+
+/* Ajustements verifies en navigateur mobile de 320 a 430 px : densite et place utile. */
+.sr-earth .sr-earth-region{flex:0 0 clamp(112px,24dvh,200px)}
+@media(max-height:710px){
+ .sr-earth .sr-earth-region{flex-basis:clamp(82px,22dvh,154px)}
+ .sr-earth .sr-earth-env{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:2px 4px;flex-basis:120px;align-items:center}
+ .sr-earth .sr-env-line{gap:2px;font-size:9px}
+ .sr-earth .sr-env-line .px-icon{width:13px!important;height:13px!important}
+ .sr-scan .sr-season-tags .sr-pill:not(.active){display:none}
+ .sr-scan .sr-scan-context .sr-context-info .sr-micro:not(.sr-good){display:none}
+ .sr-scan .sr-scanner{min-height:105px}
+ .sr-scan .sr-scan-current{flex-basis:clamp(70px,11dvh,86px);padding:4px 5px;gap:3px}
+ .sr-scan .sr-scan-rewards{flex-basis:clamp(53px,8dvh,66px);padding:4px 5px;gap:2px}
+ .sr-scan .sr-transmission-body p{max-height:1.25em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .sr-codex .sr-codex-variants{flex-basis:50px}
+}
+@media(max-height:590px){
+ .sr-earth .sr-earth-region{flex-basis:clamp(85px,23dvh,120px)}
+ .sr-scan .sr-scan-current{flex-basis:65px}
+ .sr-scan .sr-scan-rewards{flex-basis:51px}
+ .sr-scan .sr-scan-current .sr-transmission-body p{display:none}
+ .sr-codex .sr-codex-variants .sr-panel-title{display:none}
+ .sr-codex .sr-codex-variants{flex-basis:34px}
+ .sr-codex .sr-codex-progress{padding:3px 5px}
+}
