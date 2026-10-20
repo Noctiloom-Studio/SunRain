@@ -103,10 +103,10 @@ assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide 
 assert(html.includes('garden-life-meter'), 'Indicateur compact des cartes manquant');
 assert(html.includes("['moss','fern','fungus','snail','algae'"),'Ordre de la collection non conforme a la maquette');
 // v0.8.0 : Base, Scan, Terre et Codex epures selon la nouvelle DA.
-const simpleCSSPath=path.join(root,'assets','interfaces-epurees-v080.css');
-assert(fs.existsSync(simpleCSSPath), 'CSS des quatre interfaces simplifiees absent');
+const simpleViewsCSSPath=path.join(root,'assets','interfaces-epurees-v080.css');
+assert(fs.existsSync(simpleViewsCSSPath), 'CSS des quatre interfaces simplifiees absent');
 assert(html.includes('assets/interfaces-epurees-v080.css'), 'CSS simplifie non charge');
-const simpleStyles=fs.readFileSync(simpleCSSPath,'utf8');
+const simpleStyles=fs.readFileSync(simpleViewsCSSPath,'utf8');
 for(const selector of ['.sr-base-simple','.sr-scan-simple','.sr-earth-simple','.sr-codex-simple','.simple-codex-grid']) {
  assert(simpleStyles.includes(selector), 'Style absent : '+selector);
 }
