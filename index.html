@@ -106,6 +106,7 @@ body{background:radial-gradient(ellipse at 50% 4%,#153448,#030b13 64%);}
 <link rel="stylesheet" href="./assets/no-scroll-v041.css"/>
 <link rel="stylesheet" href="./assets/jardin-v05.css"/>
 <link rel="stylesheet" href="./assets/navigation-v051.css"/>
+<link rel="stylesheet" href="./assets/emplacements-v052.css"/>
 </head>
 <body><div id="root"></div>
 <script>
@@ -183,7 +184,7 @@ function gardenDashboard(){
  return `<div class="dashboard-main dashboard-garden garden-v05">
  <section class="garden-canvas" aria-label="Terrarium T-01">
    <div class="garden-window ${state.light==='nuit'?'night':''} ${state.humidity==='seche'?'dry':''}">
-    <img src="${IMAGES.garden}" alt="Biosphère tempérée du Berceau, jardin expérimental de la station orbitale"/>
+    <div class="garden-decor-empty" aria-label="Emplacement du décor du terrarium, à définir"></div>
     <div class="rainlights"></div>
     <span class="window-title">${state.edit?'MODE ÉDITION · GRILLE 3 × 4':'OBSERVATION · T-01'}</span>
     ${slots}
@@ -200,12 +201,18 @@ function gardenDashboard(){
  </div>`;
 }
 
+/* Les grandes illustrations restent disponibles dans la banque graphique mais
+   ne sont pas affichées : emplacements vides pour mesurer leur utilité. */
+function sceneSlot(section){
+ return `<div class="frame scene-slot" data-scene="${section}" role="group" aria-label="Emplacement vide réservé à une éventuelle illustration"></div>`;
+}
+
 function dashboard(){
  const section=state.screen;
  if(section==='garden')return gardenDashboard();
  const raw=section==='base'?base():section==='scan'?spectrumMarkup():section==='garden'?garden():section==='earth'?earth():codex();
  const parts=viewParts(raw);
- const part=i=>parts[i]?.outerHTML||'';
+ const part=i=>i===0&&['base','scan','earth'].includes(section)?sceneSlot(section):parts[i]?.outerHTML||'';
  const panel=activeView[section]||DEFAULT_VIEW[section];
  const box=html=>`<div class="viewport-panel">${html}</div>`;
  let body='';
