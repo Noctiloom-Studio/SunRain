@@ -20,6 +20,8 @@ for (const functionName of ['garden', 'codex', 'spectrumMarkup', 'earth', 'rende
 const images = html.match(/data:image\/webp;base64,/g) || [];
 assert(images.length >= 5, 'Illustrations WebP intégrées manquantes');
 assert(fs.existsSync(path.join(root, 'manifest.webmanifest')));
+assert(html.includes('assets/refonte-v04.css'), 'Feuille de style mobile v0.4 non chargee');
+assert(fs.existsSync(path.join(root, 'assets', 'refonte-v04.css')), 'Feuille de style responsive manquante');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
