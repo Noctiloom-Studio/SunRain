@@ -107,6 +107,7 @@ body{background:radial-gradient(ellipse at 50% 4%,#153448,#030b13 64%);}
 <link rel="stylesheet" href="./assets/jardin-v05.css"/>
 <link rel="stylesheet" href="./assets/navigation-v051.css"/>
 <link rel="stylesheet" href="./assets/emplacements-v052.css"/>
+<link rel="stylesheet" href="./assets/maquettes-v060.css"/>
 </head>
 <body><div id="root"></div>
 <script>
@@ -129,8 +130,8 @@ function goodSignal(){return Math.abs(getNearby().at-state.frequency)<=.55}
 function nav(){return `<nav class="nav" aria-label="Navigation principale">${[['base','Base'],['scan','Scan'],['garden','Jardin'],['earth','Terre'],['codex','Codex']].map(([id,name])=>`<button data-go="${id}" class="nav-btn ${state.screen===id?'active':''}" ${state.screen===id?'aria-current="page"':''}>${icon(id,state.screen===id?'#a0f1d2':'#a7b9cc',21)}<span>${name}</span></button>`).join('')}</nav>`}
 function resources(){return `<div class="resources"><div class="resource">${icon('battery','#a7e480',17)}<span class="r-info"><small>Piles</small><strong>${state.piles}</strong></span></div><div class="resource">${icon('data','#82ccf9',17)}<span class="r-info"><small>Données</small><strong>${state.data}</strong></span></div><div class="resource">${icon('biomass','#93d989',17)}<span class="r-info"><small>Biomasse</small><strong>${state.biomass}</strong></span></div></div>`}
 const SUBTITLES={base:['STATION ORBITALE','Recherche • Analyse • Conservation'],scan:['SCANNER ORBITAL','Réception des fréquences terrestres'],garden:['T-01 — LE BERCEAU','Biosphère tempérée • Simulation écologique'],earth:['TERRE — REFUGE 12','Les Hautes-Cuves • Liaison avec les survivants'],codex:['CODEX SCIENTIFIQUE','Organismes • Variantes • Archives']};
-function header(){const [t,sub]=SUBTITLES[state.screen]||SUBTITLES.base;return `<header class="header"><div class="head-row"><div><div class="brand">SUNRAIN</div><div class="station-label">ARCHE-07</div></div>${resources()}</div><div class="header-sub"><div class="back-title">${icon(state.screen,'#84e4c5',22)}</div><div><div class="module">${t}</div><div class="subline">${sub}</div></div>${state.screen==='garden'?`<button class="garden-info-shortcut" data-action="garden-tab" data-id="research">Infos</button>`:''}</div></header>`}
-function title(){return `<main class="title-screen"><div class="title-banner"><img src="${IMAGES.planet}" alt="Laboratoire spatial devant une Terre transformée"/><div class="title-overlay"><div class="title-name">SUNRAIN</div><div class="title-kicker">ARCHE-07 / PROGRAMME DE RESTAURATION</div></div><div class="art-overlay"><span class="tag green">SIGNAL ORBITAL ACTIF</span> <span class="tag">PROTOCOLE BIOLOGIQUE</span></div></div><div class="title-menu"><div class="tiny" style="color:#7ac8c7;letter-spacing:3px">LA TERRE A CHANGÉ</div><h2>La vie renaît.<br>Mais pour qui&nbsp;?</h2><p>Depuis votre laboratoire orbital, retrouvez les dernières formes de vie d'une planète qui ne veut plus de l'humanité.</p><div class="title-actions">${saveAvailable?`<button class="primary full" data-action="continue">${icon('radio','#c8fff1')} Reprendre la recherche</button>`:''}<button class="${saveAvailable?'secondary':'primary'} full" data-action="start">${icon('garden','#b8ebac')} ${saveAvailable?'Nouvelle partie':'Commencer la mission'}</button><button class="ghost full" data-action="demo">Mode découverte — Tout essayer</button></div><div class="title-foot">PROTOTYPE ERGONOMIQUE v0.4<br>Progression et coûts provisoires • Sauvegarde locale sur cet appareil</div></div></main>`}
+function header(){const [t,sub]=SUBTITLES[state.screen]||SUBTITLES.base;return `<header class="header"><div class="head-row"><div><div class="brand">SUNRAIN</div><div class="station-label">ARCHE-07</div></div>${resources()}</div><div class="header-sub"><div class="back-title">${icon(state.screen,'#84e4c5',22)}</div><div><div class="module">${t}</div><div class="subline">${sub}</div></div>${state.screen==='garden'?`<button class="garden-info-shortcut" data-action="garden-tab" data-id="research">Infos</button>`:state.screen==='scan'?`<button class="sr-header-action" data-action="sr-popup" data-id="archives">Archives</button>`:state.screen==='earth'?`<button class="sr-header-action" data-action="sr-popup" data-id="map">Carte</button>`:state.screen==='base'?`<span class="sr-pill">Niv. ${state.modules.bio}</span>`:state.screen==='codex'?`<span class="sr-pill active">${state.unlocked.length}/8</span>`:''}</div></header>`}
+function title(){return `<main class="title-screen"><div class="title-banner"><img src="${IMAGES.planet}" alt="Laboratoire spatial devant une Terre transformée"/><div class="title-overlay"><div class="title-name">SUNRAIN</div><div class="title-kicker">ARCHE-07 / PROGRAMME DE RESTAURATION</div></div><div class="art-overlay"><span class="tag green">SIGNAL ORBITAL ACTIF</span> <span class="tag">PROTOCOLE BIOLOGIQUE</span></div></div><div class="title-menu"><div class="tiny" style="color:#7ac8c7;letter-spacing:3px">LA TERRE A CHANGÉ</div><h2>La vie renaît.<br>Mais pour qui&nbsp;?</h2><p>Depuis votre laboratoire orbital, retrouvez les dernières formes de vie d'une planète qui ne veut plus de l'humanité.</p><div class="title-actions">${saveAvailable?`<button class="primary full" data-action="continue">${icon('radio','#c8fff1')} Reprendre la recherche</button>`:''}<button class="${saveAvailable?'secondary':'primary'} full" data-action="start">${icon('garden','#b8ebac')} ${saveAvailable?'Nouvelle partie':'Commencer la mission'}</button><button class="ghost full" data-action="demo">Mode découverte — Tout essayer</button></div><div class="title-foot">PROTOTYPE ERGONOMIQUE v0.6.0<br>Progression et coûts provisoires • Sauvegarde locale sur cet appareil</div></div></main>`}
 function base(){const mods=[['bio','Laboratoire biologique','Cultures et écosystèmes','garden'],['analyse',"Centre d'analyse",'Recherches et séquences','data'],['radio','Récepteur orbital','Scans et fréquences','scan'],['banque','Banque génétique','Collection permanente','codex']];let sel=mods.find(x=>x[0]===state.selectedModule)||mods[0];let lv=state.modules[sel[0]];return `<div class="frame"><img class="hero-art station-art" src="${IMAGES.station}" alt="Vue en coupe de la station ARCHE-07"/><div class="art-overlay"><span class="tag">ARCHE-07</span> <span class="tag green">SYSTÈMES ACTIFS</span></div></div><div class="notice green">${has('moss')?'La banque génétique contient votre première espèce.':'Mission initiale : capter une archive biologique à 63.00 MHz depuis le Scanner.'} <button data-go="scan" class="ghost mt8 full">Accéder au Scanner →</button></div><section class="card pad"><div class="section-head">${icon('gear','#68dada')} Modules de la station</div><div class="module-list">${mods.map(([id,n,d,i])=>`<button data-action="module" data-id="${id}" class="module-card ${state.selectedModule===id?'selected':''}">${icon(i,'#85d9c6',22)}<b>${n}</b><small>Niveau ${state.modules[id]} • ${d}</small><span class="meter"><i style="width:${(state.modules[id]/4)*100}%"></i></span></button>`).join('')}</div><div class="hsep"></div><div class="flex between center"><div><b class="regular">${sel[1]}</b><div class="tiny muted mt8">Niveau ${lv} / 4 • Coût test : 8 données</div></div><button class="secondary" data-action="upgrade" ${state.data<8||lv>=4?'disabled':''}>Améliorer</button></div></section><section class="card pad"><div class="section-head">${icon('book','#68dada')} Journal de la station</div><div class="small line-height">${state.missionDone?'Les Hautes-Cuves confirment une amélioration de leur procédé de filtration.':state.mara?'Un premier contact radio a été établi avec Mara Veyre, au Refuge 12.':'Le système de communication a détecté des archives biologiques dispersées.'}</div></section><div class="footer-note">Première maquette interactive • Les améliorations servent à tester les gestes et les panneaux.</div>`}
 function spectrumMarkup(){let s=getNearby();return `<div class="frame"><img src="${IMAGES.scannerworld}" class="hero-art scanner-art" alt="Terre dévastée, secteur R12"/><div class="art-overlay"><span class="tag">SECTEUR R12</span> <span class="tag">TORRENTS</span></div></div><section class="card pad"><div class="section-head">${icon('scan','#69e5d9')} Fréquences terrestres</div><div class="spectrum-box"><div class="hz" id="freq-display">${state.frequency.toFixed(2)} <small>MHz</small></div><canvas class="spectrum" id="spectrum" width="340" height="137" aria-label="Spectre des signaux radio"></canvas><div class="strength"><span class="muted">BANDE : TERRESTRE</span><strong id="signal-status">${goodSignal()?'SIGNAL STABLE':'RECHERCHE...'}</strong></div><input class="slider" aria-label="Fréquence radio en mégahertz" type="range" id="freq-slider" min="58" max="91" step="0.1" value="${state.frequency}"/><div class="flex between small muted"><span>58.0</span><span>74.5</span><span>91.0</span></div><div class="button-row mt10"><button class="secondary" data-action="autoscan">Balayage auto</button><button class="primary" id="decode" data-action="decode" ${goodSignal()?'':'disabled'}>Analyser le signal</button></div></div><div class="signal-preview"><div class="signal-icon">${icon(goodSignal()?getNearby().type==='mystere'?'data':'biomass':'radio','#86efcd',24)}</div><div class="grow"><div class="small" id="signal-label">${goodSignal()?s.label:'Cherchez une émission sur le spectre'}</div><div class="tiny muted mt8" id="signal-note">${goodSignal()?s.note:'Glissez le curseur pour explorer la bande.'}</div></div></div></section><section class="card pad"><div class="section-head">${icon('book','#6dd5d7')} Archives décodées</div><div class="signal-list">${state.decoded.length?state.decoded.map(id=>`<span class="signal-token">${id==='strange'?'SIGNAL ?':SPECIES[id]?.id||id} ✓</span>`).join(''):'<span class="small muted">Aucun signal analysé.</span>'}</div>${state.mara?`<div class="notice mt10">VEILLE-12 • Mara Veyre : « ARCHE, nous avons besoin de votre aide aux Hautes-Cuves. »</div><button class="secondary full mt8" data-go="earth">Consulter la transmission →</button>`:''}</section>`}
 function garden(){let locked=['moss','fern','fungus','algae','springtail','snail','glass'];let growers=['moss','fern','fungus','algae','glass'];return `<div class="frame"><div class="garden-window ${state.light==='nuit'?'night':''} ${state.humidity==='seche'?'dry':''}"><img src="${IMAGES.garden}" alt="Terrarium luxuriant pixel art observé depuis le laboratoire orbital"/><div class="rainlights"></div><span class="window-title">${state.edit?'MODE ÉDITION / 3 × 4':'OBSERVATION / VITRE PANORAMIQUE'}</span>${state.edit?`<div class="grid-overlay">${state.cells.map((id,i)=>`<button class="grid-plot ${id?'selected':''}" data-action="plot" data-slot="${i}" aria-label="Case ${i+1} : ${id?SPECIES[id].name:'vide'}">${id?`<img class="mini" src="${getAsset(SPECIES[id].img)}" alt=""/>`:''}</button>`).join('')}</div>`:state.cells.map((id,i)=>id?`<span class="placed-dot" style="left:${6+((i%3)+.5)*(88/3)}%;top:${19+(Math.floor(i/3)+.5)*(73/4)}%" title="${SPECIES[id].name}"><img src="${getAsset(SPECIES[id].img)}" alt=""/></span>`:'').join('')}<span class="seed-pop">${state.cells.filter(Boolean).length} / 12</span></div></div><div class="button-row"><button class="${state.edit?'secondary':'primary'}" data-action="observe">${icon('garden','#a0ebbd')} Observer</button><button class="${state.edit?'primary':'secondary'}" data-action="edit">${icon('gear','#8fd7dd')} Modifier</button></div><section class="card pad"><div class="section-head">${icon('sun','#e2b365')} Conditions expérimentales</div><div class="field-control"><div class="field"><label for="humidity">Humidité</label><select id="humidity"><option value="seche" ${state.humidity==='seche'?'selected':''}>Sèche</option><option value="moderee" ${state.humidity==='moderee'?'selected':''}>Moyenne</option><option value="humide" ${state.humidity==='humide'?'selected':''}>Élevée</option></select></div><div class="field"><label for="temperature">Température</label><select id="temperature"><option value="fraiche" ${state.temperature==='fraiche'?'selected':''}>Fraîche</option><option value="temperee" ${state.temperature==='temperee'?'selected':''}>Tempérée</option><option value="chaude" ${state.temperature==='chaude'?'selected':''}>Chaude</option></select></div><div class="field"><label for="light">Lumière</label><select id="light"><option value="jour" ${state.light==='jour'?'selected':''}>Jour</option><option value="nuit" ${state.light==='nuit'?'selected':''}>Nuit</option></select></div></div><p class="tiny muted line-height">Climat librement modifiable • Sans coût en piles.</p></section><section class="card pad"><div class="section-head">${icon('biomass','#9ddd90')} Banque biologique</div><div class="tiles">${locked.slice(speciesPage*4,speciesPage*4+4).map(id=>{const s=SPECIES[id];return `<button data-action="choose" data-id="${id}" class="species-button ${state.chosen===id?'active':''} ${!has(id)?'locked':''}"><img src="${getAsset(s.img)}" alt=""/><span>${has(id)?s.name:'???'}</span></button>`}).join('')}</div><div class="compact-pager"><button class="secondary" data-action="garden-page" data-id="${speciesPage-1}" ${speciesPage===0?'disabled':''}>‹ Précédents</button><span>${speciesPage+1} / ${Math.ceil(locked.length/4)}</span><button class="secondary" data-action="garden-page" data-id="${speciesPage+1}" ${speciesPage>=Math.ceil(locked.length/4)-1?'disabled':''}>Suivants ›</button></div><p class="tiny muted mt8">${state.edit?'Sélectionnez un organisme découvert, puis touchez une case. Touchez à nouveau pour retirer l’organisme.':'Activez « Modifier » pour placer les végétaux et champignons.'}</p></section><section class="card pad"><div class="section-head">${icon('data','#9de1e9')} Observation du laboratoire</div><div class="small line-height" id="garden-observation">${observationText()}</div>${!has('moss')?`<button class="secondary full mt10" data-go="scan">Rechercher d'abord la Mousse terrestre →</button>`:''}${state.cells.some(Boolean)?`<button class="secondary full mt10" data-action="inspect">Effectuer une observation (+2 données)</button>`:''}</section>`}
@@ -207,7 +208,208 @@ function sceneSlot(section){
  return `<div class="frame scene-slot" data-scene="${section}" role="group" aria-label="Emplacement vide réservé à une éventuelle illustration"></div>`;
 }
 
+
+/* SUNRAIN v0.6.0 — dispositions interactives derivees des maquettes.
+   Les cadres de decor restent volontairement vides. */
+let srCodexTop='organisms',srVariant='standard',srPopup='';
+function srTitle(iconName,title,color='#79dfd6'){
+ return `<div class="sr-panel-title">${icon(iconName,color,17)}<span>${title}</span></div>`;
+}
+function srEmpty(label=''){
+ return `<div class="sr-visual-slot" aria-label="Emplacement graphique vide">${label?`<span class="sr-visual-tag">${label}</span>`:''}</div>`;
+}
+function srMeter(percentage){
+ return `<div class="sr-mini-meter"><i style="width:${Math.max(0,Math.min(100,percentage))}%"></i></div>`;
+}
+function srBox(symbol,color='#8be4cb'){
+ return `<span class="sr-icon-box">${icon(symbol,color,18)}</span>`;
+}
+function srPopupHTML(){
+ if(!srPopup)return '';
+ const content=srPopup==='archives'
+   ?`<p>Archives décodées : ${state.decoded.length}. ${state.decoded.length?state.decoded.map(id=>SPECIES[id]?.name||'Signal inconnu').join(' • '):'Aucun signal archivé.'}</p>`
+   :srPopup==='map'
+   ?`<p>Carte du secteur R12 — Les Hautes-Cuves. Les cartes et drones seront ajoutés lors de l’extension dédiée.</p>`
+   :`<p>${observationText()}</p>`;
+ return `<div class="sr-modal-backdrop"><div class="sr-modal-panel">${srTitle('book',srPopup==='map'?'CARTE RÉGIONALE':srPopup==='archives'?'ARCHIVES SCIENTIFIQUES':'INFORMATIONS')}${content}<button class="sr-action primary" data-action="sr-close">Fermer</button></div></div>`;
+}
+function srBaseDashboard(){
+ const mods=[['bio','Laboratoire biologique','Cultures et écosystèmes','garden'],['analyse',"Centre d'analyse",'Études génétiques','data'],['radio','Récepteur orbital','Fréquences terrestres','scan'],['banque','Banque génétique','Archives permanentes','codex']];
+ const selected=mods.find(m=>m[0]===state.selectedModule)||mods[0];
+ const level=state.modules[selected[0]];
+ const cards=mods.map(([id,name,desc,symbol])=>{
+  const lv=state.modules[id];
+  return `<button class="sr-module ${state.selectedModule===id?'active':''}" data-action="module" data-id="${id}" aria-pressed="${state.selectedModule===id?'true':'false'}">
+    <div class="sr-module-line">${srBox(symbol,id==='bio'?'#9be7a3':'#86cfe3')}<div style="min-width:0"><div class="sr-module-name">${name}</div><small>Niveau ${lv}</small></div></div>
+    ${srMeter(lv/4*100)}
+   </button>`;
+ }).join('');
+ const journal=state.missionDone?'Le protocole de filtration a été transmis au Refuge 12.'
+ :state.mara?'Mara Veyre confirme la liaison radio avec ARCHE-07.'
+ :has('moss')?'Première archive biologique répertoriée dans la banque.'
+ :'Recherche initiale : capter l’archive BIO-001 à 63,00 MHz.';
+ return `<div class="sr-screen sr-base">
+ <div class="sr-base-context">
+  <div class="sr-context-planet">${icon('earth','#9adfee',20)}<div><b>TERRE</b><div class="sr-micro">Accalmie · Secteur R12</div></div></div>
+  <button class="sr-action" data-go="earth">Voir la Terre ›</button>
+ </div>
+ <section class="sr-base-stage sr-panel">
+  ${srTitle('base','MODULES DE LA STATION')}
+  ${srEmpty('PANORAMA ARCHE-07 · EMPLACEMENT RÉSERVÉ')}
+  <div class="sr-base-modules">${cards}</div>
+  <div class="sr-base-control sr-panel">
+   <div class="sr-small-text sr-ellipsis"><b>${selected[1]}</b><div class="sr-micro">Niv. ${level}/4 · coût 8 données</div></div>
+   <button class="sr-action primary" data-action="upgrade" ${state.data<8||level>=4?'disabled':''}>${icon('gear','#cbfff0',15)} Améliorer</button>
+  </div>
+ </section>
+ <section class="sr-journal sr-panel">
+  ${srTitle('book','JOURNAL DE LA STATION')}
+  <p class="sr-small-text sr-muted">${journal}</p>
+ </section>
+ ${srPopupHTML()}
+ </div>`;
+}
+function srScanDashboard(){
+ const near=getNearby(),found=goodSignal();
+ const detected=state.decoded.length;
+ const message=state.mara?'VEILLE-12 — Mara Veyre':'ARCHIVE SCIENTIFIQUE / R12';
+ const note=found?near.note:'Aucune fréquence stabilisée. Déplacez le curseur pour rechercher un signal.';
+ return `<div class="sr-screen sr-scan">
+ <section class="sr-scan-context sr-panel">
+  <div class="sr-visual-slot">
+   <div class="sr-season-tags"><span class="sr-pill active">${icon('water','#85d9fc',12)} Torrents</span><span class="sr-pill">Accalmie</span><span class="sr-pill amber">Fournaises</span></div>
+  </div>
+  <div class="sr-context-info"><b class="sr-small-text">SECTEUR R12</b><div class="sr-micro">Les Hautes-Cuves</div><span class="sr-good sr-micro">Liaison stable</span></div>
+ </section>
+ <section class="sr-scanner sr-panel">
+   <div class="sr-scanner-header">
+    <div class="sr-micro">BANDE : TERRESTRE<br>MODE : MANUEL<br>FILTRE : ACTIF</div>
+    <strong class="sr-freq" id="freq-display">${state.frequency.toFixed(2)} <small>MHz</small></strong>
+    <div class="sr-signal-data"><b id="signal-status" class="${found?'sr-good':'sr-amber'}">${found?'SIGNAL STABLE':'RECHERCHE...'}</b><br>QUALITÉ : ${found?'87':'—'} %</div>
+   </div>
+   <div class="sr-spectrum-frame"><canvas id="spectrum" width="340" height="137" aria-label="Spectre des signaux terrestres"></canvas></div>
+   <div class="sr-scan-range"><button class="sr-action" data-action="sr-step" data-id="-0.1" aria-label="Fréquence précédente">‹</button><input class="slider" id="freq-slider" type="range" min="58" max="91" step="0.1" value="${state.frequency}" aria-label="Régler la fréquence"/><button class="sr-action" data-action="sr-step" data-id="0.1" aria-label="Fréquence suivante">›</button></div>
+   <div class="sr-scan-controls">
+    <button class="sr-action" data-action="autoscan">${icon('scan','#8fd5e8',14)} Balayage auto</button>
+    <button class="sr-action primary" data-action="sr-tune">${icon('radio','#baffed',14)} Syntoniser</button>
+    <button id="decode" class="sr-action" data-action="decode" ${found?'':'disabled'}>${icon('data','#8fd4e5',14)} Analyser</button>
+   </div>
+ </section>
+ <section class="sr-scan-current sr-panel">
+  ${srTitle('radio','TRANSMISSION ACTUELLE')}
+  <div class="sr-transmission-row">
+   ${srBox('scan','#8fd6d9')}
+   <div class="sr-transmission-body"><b id="signal-label" class="sr-small-text">${found?near.label:message}</b><div class="sr-micro sr-amber">${state.frequency.toFixed(2)} MHz · ${found?'Signal détecté':'Réception en veille'}</div><p id="signal-note">${note}</p></div>
+   <button class="sr-action" data-go="earth">${icon('earth','#8ae2d9',16)}</button>
+  </div>
+ </section>
+ <section class="sr-scan-rewards sr-panel">
+  ${srTitle('book','RÉSULTATS D’ANALYSE')}
+  <div class="sr-reward-row">
+   <div class="sr-reward">${icon('biomass','#8fe1a1',17)}<span>Génétique<br><b class="sr-good">${detected} arch.</b></span></div>
+   <div class="sr-reward">${icon('book','#8edbf8',17)}<span>Archives<br><b class="sr-amber">Données</b></span></div>
+   <div class="sr-reward">${icon('data','#d8b6f2',17)}<span>Mystères<br><b>À explorer</b></span></div>
+  </div>
+ </section>
+ ${srPopupHTML()}
+ </div>`;
+}
+function srEarthDashboard(){
+ const decoded=['moss','fungus','algae'].filter(has).length;
+ const stable=state.humidity==='humide'&&['moss','fungus','algae'].every(id=>state.cells.includes(id));
+ const count=decoded+(stable?1:0)+(state.missionDone?1:0);
+ const speech=state.missionDone?'Le protocole a amélioré notre préfiltration. Merci, ARCHE.'
+  :state.mara?'Nos filtres saturent. Envoyez-nous vos analyses dès que possible.'
+  :'Ici Refuge 12. Quelqu’un reçoit-il encore nos appels ?';
+ return `<div class="sr-screen sr-earth">
+ <section class="sr-earth-region sr-panel">
+  <div class="sr-earth-env">
+   <div class="sr-env-line">${icon('water','#8cd4fa',16)} Torrents</div>
+   <div class="sr-env-line">${icon('sun','#e5a967',16)} 14 °C</div>
+   <div class="sr-env-line">${icon('data','#70cbf8',16)} Eaux hautes</div>
+   <div class="sr-env-line">${icon('biomass','#9bdc83',16)} Reprise</div>
+  </div>
+  ${srEmpty('REFUGE 12 — VUE RÉSERVÉE')}
+ </section>
+ <section class="sr-mara sr-panel">
+  ${srTitle('radio','VEILLE-12 · MARA VEYRE')}
+  <div class="sr-mara-main">
+   ${srBox('radio','#7fcde1')}
+   <div class="sr-mara-text">
+    <b class="sr-small-text">Mara Veyre <span class="sr-muted">/ Responsable radio</span></b>
+    <div class="sr-micro sr-good">${state.mara?'LIAISON ÉTABLIE':'SIGNAL EN ATTENTE'}</div><p>« ${speech} »</p>
+   </div>
+   ${!state.mara?`<button class="sr-action primary" data-action="contact">Contacter</button>`:''}
+  </div>
+ </section>
+ <section class="sr-contract sr-panel">
+  <div class="sr-subline">${srTitle('book',"L'EAU DES MORTS")}<span class="sr-pill amber">Contrat principal</span></div>
+  <div class="sr-contract-main">
+   ${srEmpty('APERÇU CONTRAT')}
+   <div class="sr-contract-text">
+    <b class="sr-small-text">Filtration biologique</b><p>Archives de mousse, mycélium et microalgues, puis culture humide.</p>
+    <div class="sr-progress-pair"><span>${count} / 5 étapes</span><span class="sr-good">${count*20} %</span></div>
+    ${srMeter(count*20)}
+    <button class="sr-action primary" data-action="protocol" ${!state.mara||!stable||state.missionDone?'disabled':''}>${state.missionDone?'Protocole envoyé ✓':'Transmettre le protocole ›'}</button>
+   </div>
+  </div>
+ </section>
+ <div class="sr-earth-bottom">
+  <section class="sr-panel">${srTitle('earth','EXPLORATION')}<div class="sr-micro">Les Hautes-Cuves · Secteur R12</div>${srMeter(35)}<button class="sr-action" data-action="sr-popup" data-id="map">${icon('earth','#9de8e2',14)} Carte de la zone</button></section>
+  <section class="sr-panel">${srTitle('data','DÉCOUVERTES')}<div class="sr-discoveries"><div class="sr-discovery-item">${icon('biomass','#a2e9a9',16)}<span>Biologie</span></div><div class="sr-discovery-item">${icon('book','#9bcbed',16)}<span>Archives</span></div><div class="sr-discovery-item">${icon('data','#c6c2ef',16)}<span>Indices</span></div></div></section>
+ </div>
+ ${srPopupHTML()}
+ </div>`;
+}
+function srCodexDashboard(){
+ const ids=Object.keys(SPECIES).filter(id=>state.tab==='all'||(state.tab==='rare'?['glass','nodule'].includes(id):SPECIES[id].group===state.tab));
+ const pages=Math.max(1,Math.ceil(ids.length/8));
+ codexPage=Math.min(codexPage,pages-1);
+ const displayed=ids.slice(codexPage*8,codexPage*8+8);
+ const selected=SPECIES[state.codexEntry]||SPECIES.moss,known=has(state.codexEntry);
+ const major=[['organisms','Organismes','biomass'],['resources','Ressources','earth'],['archives','Archives','book'],['mysteries','Mystères','data']].map(([id,label,ic])=>`<button data-action="sr-codex-top" data-id="${id}" class="${srCodexTop===id?'active':''}">${icon(ic,'#91d9ce',14)} ${label}</button>`).join('');
+ const filters=[['all','Tous'],['vegetal','Végétaux'],['fongique','Fongiques'],['faunique','Faune'],['rare','Rares']].map(([id,label])=>`<button class="${state.tab===id?'active':''}" data-action="filter" data-id="${id}">${label}</button>`).join('');
+ const tiles=srCodexTop==='organisms'
+ ?displayed.map(id=>{
+   const sp=SPECIES[id],active=state.codexEntry===id,unlocked=has(id);
+   return `<button class="sr-species ${active?'active':''} ${!unlocked?'locked':''}" data-action="entry" data-id="${id}" aria-label="${unlocked?sp.name:'Organisme inconnu'}"><span class="sr-species-slot">${icon(sp.group==='fongique'?'earth':sp.group==='faunique'?'garden':'biomass',unlocked?sp.color:'#537582',19)}</span><span class="sr-species-name">${unlocked?sp.name:'???'}</span></button>`;
+  }).join('')
+ :`<div class="sr-panel sr-codex-message">${srTitle('book',srCodexTop==='resources'?'RESSOURCES SCIENTIFIQUES':srCodexTop==='archives'?'ARCHIVES RESTAURÉES':'MYSTÈRES')}<p>${srCodexTop==='resources'?'Piles · Données · Biomasse. Les fiches de ressources seront progressivement enrichies.':srCodexTop==='archives'?`${state.decoded.length} archives retrouvées à partir des signaux terrestres.`:'Certains signaux et organismes demeurent inconnus.'}</p></div>`;
+ const variants=[['standard','Standard'],['gold','Variante dorée'],['red','Variante rouge'],['unknown','Variante ???']].map(([id,label])=>`<button data-action="sr-variant" data-id="${id}" class="sr-variant ${srVariant===id?'active':''}">${label}</button>`).join('');
+ return `<div class="sr-screen sr-codex">
+ <div class="sr-codex-progress sr-panel">${srTitle('book','DÉCOUVERTES')}${srMeter(state.unlocked.length/8*100)}<b class="sr-small-text">${state.unlocked.length}/8</b></div>
+ <nav class="sr-codex-main-tabs" aria-label="Sections du Codex">${major}</nav>
+ <nav class="sr-filters" aria-label="Catégories biologiques">${filters}</nav>
+ <div class="sr-species-grid">${tiles}</div>
+ <div class="sr-species-footer"><button class="sr-action" data-action="codex-page" data-id="${codexPage-1}" ${codexPage===0?'disabled':''}>‹</button><small>${srCodexTop==='organisms'?`Organismes · ${codexPage+1}/${pages}`:'Répertoire scientifique'}</small><button class="sr-action" data-action="codex-page" data-id="${codexPage+1}" ${codexPage>=pages-1?'disabled':''}>›</button></div>
+ <section class="sr-species-detail sr-panel">
+  <div class="sr-subline">${srTitle('biomass',known?selected.name:'ORGANISME INCONNU')}<span class="sr-pill ${known?'active':''}">${selected.id}</span></div>
+  <div class="sr-detail-main">
+    ${srEmpty('APERÇU ESPÈCE')}
+    <div class="sr-detail-copy">
+     <div class="sr-micro">${known?selected.group.toUpperCase():'NON IDENTIFIÉ'}</div>
+     <p>${known?selected.bio:'Décodez de nouvelles séquences au Scanner pour identifier cet organisme.'}</p>
+     <div class="sr-micro sr-good">${known?selected.need:'Conditions inconnues'}</div>
+    </div>
+  </div>
+ </section>
+ <section class="sr-codex-variants sr-panel">
+  ${srTitle('data','VARIANTES · NOTES · UTILISATIONS')}
+  <div class="sr-variants-row">${variants}</div>
+ </section>
+ ${srPopupHTML()}
+ </div>`;
+}
+function premiumDashboard(){
+ if(state.screen==='base')return srBaseDashboard();
+ if(state.screen==='scan')return srScanDashboard();
+ if(state.screen==='earth')return srEarthDashboard();
+ if(state.screen==='codex')return srCodexDashboard();
+ return gardenDashboard();
+}
+
 function dashboard(){
+ return premiumDashboard();
  const section=state.screen;
  if(section==='garden')return gardenDashboard();
  const raw=section==='base'?base():section==='scan'?spectrumMarkup():section==='garden'?garden():section==='earth'?earth():codex();
@@ -246,7 +448,13 @@ function render(resetScroll=false){let root=document.getElementById('root');let 
 function drawSpectrum(){let canvas=document.getElementById('spectrum');if(!canvas)return;let ctx=canvas.getContext('2d');let W=340,H=137;ctx.clearRect(0,0,W,H);ctx.fillStyle='#071924';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#224d5a';ctx.lineWidth=.7;for(let y=15;y<H;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}for(let x=20;x<W;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}const fn=x=>{let f=58+(x/W)*33;let b=11+Math.abs(Math.sin(x*.17)*12)+Math.abs(Math.sin(x*.09+1.2)*16);for(let s of SIGNALS){let w=s.type==='mystere'?20:36;b+=Math.max(0,1-Math.abs(f-s.at)/1.1)*w}return Math.min(112,b)};ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=2){ctx.lineTo(x,H-8-fn(x))}ctx.lineTo(W,H);let gr=ctx.createLinearGradient(0,30,0,H);gr.addColorStop(0,'#42e5b49f');gr.addColorStop(1,'#14515a30');ctx.fillStyle=gr;ctx.fill();ctx.strokeStyle='#45bfae';ctx.lineWidth=1.4;ctx.stroke();let x=(state.frequency-58)/33*W;ctx.strokeStyle='#ffb767';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();ctx.fillStyle='#ffdb8d';ctx.fillRect(x-4,5,8,4)}
 function updateRadio(){let display=document.getElementById('freq-display');if(!display)return;let s=getNearby(),found=goodSignal();display.innerHTML=`${state.frequency.toFixed(2)} <small>MHz</small>`;document.getElementById('signal-status').textContent=found?'SIGNAL STABLE':'RECHERCHE...';document.getElementById('signal-label').textContent=found?s.label:'Cherchez une émission sur le spectre';document.getElementById('signal-note').textContent=found?s.note:'Glissez le curseur pour explorer la bande.';document.getElementById('decode').disabled=!found;drawSpectrum()}
 function detect(){if(state.humidity==='humide'&&adjacent('moss','algae')&&!has('glass')){addUnlocked('glass');state.data+=10;toast('Découverte ! Mousse de Verre ajoutée au Codex.')} }
-function action(act,id,slot){switch(act){case 'garden-tab':if(['species','substrate','climate','research'].includes(id)){activeView.garden=id;render()}break;case 'garden-page':speciesPage=Math.max(0,Math.min(1,Number(id)||0));render();break;case 'codex-page':codexPage=Math.max(0,Number(id)||0);render();break;case 'view-section':if(['base','scan','garden','earth','codex'].includes(state.screen)){activeView[state.screen]=id;render();}break;case 'start': if(saveAvailable&&!confirm('Recommencer depuis le début et remplacer la sauvegarde locale ?'))return;state=defaultState();state.started=true;saveAvailable=true;go('base');toast('Mission lancée. Recherchez la fréquence 63.00 MHz.');break;case 'continue':state.started=true;go('base');break;case 'demo':state=defaultState();state.started=true;saveAvailable=true;state.unlocked=['moss','fern','fungus','algae','springtail','snail'];state.decoded=['moss','fern','fungus','algae','springtail','snail'];state.mara=true;state.cells[0]='moss';state.cells[1]='algae';state.cells[4]='fungus';state.cells[6]='fern';state.humidity='humide';state.biomass=110;state.data=45;go('garden');toast('Mode découverte : espèces, réglages et écrans accessibles.');break;case 'module':state.selectedModule=id;render();break;case 'upgrade':if(state.data>=8&&state.modules[state.selectedModule]<4){state.data-=8;state.modules[state.selectedModule]++;render();toast('Module amélioré (règles provisoires).')}break;case 'autoscan':{let target=SIGNALS.find(s=>!state.decoded.includes(s.id))||SIGNALS[0];state.frequency=target.at;render();toast('Fréquence détectée : '+target.at.toFixed(2)+' MHz');break}case 'decode':{if(!goodSignal())return;let s=getNearby();if(state.decoded.includes(s.id)){toast('Signal déjà archivé.');return}state.decoded.push(s.id);state.data+=6;if(s.id!=='strange')addUnlocked(s.id);if(s.id==='algae')state.mara=true;render();toast(s.id==='strange'?'Résonance inconnue conservée dans le Codex.':SPECIES[s.id].name+' restauré dans la banque génétique.');break}case 'edit':state.edit=true;render();break;case 'observe':state.edit=false;render();break;case 'choose':if(!has(id)){toast('Cette espèce doit d’abord être découverte au Scanner.');return}if(SPECIES[id].group==='faunique'){toast('Les petites créatures se déplaceront automatiquement dans une version ultérieure.');return}state.chosen=id;state.edit=true;render();break;case 'plot':{if(!state.edit)return;if(!has(state.chosen)){toast('Sélectionnez un organisme découvert.');return}let i=Number(slot);if(!Number.isInteger(i)||i<0||i>=12)return;if(state.cells[i]===state.chosen){state.cells[i]=null;state.biomass+=2}else if(state.biomass>=4){state.cells[i]=state.chosen;state.biomass-=4}else{toast('Biomasse insuffisante pour cette culture.');return}detect();render();break}case 'inspect':if(!state.cells.some(Boolean))return;state.data+=2;detect();render();toast('Observation enregistrée : +2 données.');break;case 'contact':state.mara=true;render();toast('Liaison établie avec VEILLE-12.');break;case 'protocol':{let ok=state.mara&&['moss','fungus','algae'].every(id=>state.cells.includes(id))&&state.humidity==='humide';if(!ok)return;state.missionDone=true;state.piles+=3;state.data+=8;render();toast('Le Refuge 12 confirme la réception du protocole.');break}case 'filter':state.tab=id;codexPage=0;activeView.codex='collection';render();break;case 'entry':state.codexEntry=id;activeView.codex='detail';render();break;}}
+function action(act,id,slot){switch(act){
+case 'sr-popup':srPopup=id;render();break;
+case 'sr-close':srPopup='';render();break;
+case 'sr-step':state.frequency=Math.max(58,Math.min(91,Math.round((state.frequency+Number(id))*10)/10));render();break;
+case 'sr-tune':state.frequency=getNearby().at;render();toast('Fréquence syntonisée : '+state.frequency.toFixed(2)+' MHz');break;
+case 'sr-codex-top':if(['organisms','resources','archives','mysteries'].includes(id)){srCodexTop=id;render()}break;
+case 'sr-variant':srVariant=id;render();break;case 'garden-tab':if(['species','substrate','climate','research'].includes(id)){activeView.garden=id;render()}break;case 'garden-page':speciesPage=Math.max(0,Math.min(1,Number(id)||0));render();break;case 'codex-page':codexPage=Math.max(0,Number(id)||0);render();break;case 'view-section':if(['base','scan','garden','earth','codex'].includes(state.screen)){activeView[state.screen]=id;render();}break;case 'start': if(saveAvailable&&!confirm('Recommencer depuis le début et remplacer la sauvegarde locale ?'))return;state=defaultState();state.started=true;saveAvailable=true;go('base');toast('Mission lancée. Recherchez la fréquence 63.00 MHz.');break;case 'continue':state.started=true;go('base');break;case 'demo':state=defaultState();state.started=true;saveAvailable=true;state.unlocked=['moss','fern','fungus','algae','springtail','snail'];state.decoded=['moss','fern','fungus','algae','springtail','snail'];state.mara=true;state.cells[0]='moss';state.cells[1]='algae';state.cells[4]='fungus';state.cells[6]='fern';state.humidity='humide';state.biomass=110;state.data=45;go('garden');toast('Mode découverte : espèces, réglages et écrans accessibles.');break;case 'module':state.selectedModule=id;render();break;case 'upgrade':if(state.data>=8&&state.modules[state.selectedModule]<4){state.data-=8;state.modules[state.selectedModule]++;render();toast('Module amélioré (règles provisoires).')}break;case 'autoscan':{let target=SIGNALS.find(s=>!state.decoded.includes(s.id))||SIGNALS[0];state.frequency=target.at;render();toast('Fréquence détectée : '+target.at.toFixed(2)+' MHz');break}case 'decode':{if(!goodSignal())return;let s=getNearby();if(state.decoded.includes(s.id)){toast('Signal déjà archivé.');return}state.decoded.push(s.id);state.data+=6;if(s.id!=='strange')addUnlocked(s.id);if(s.id==='algae')state.mara=true;render();toast(s.id==='strange'?'Résonance inconnue conservée dans le Codex.':SPECIES[s.id].name+' restauré dans la banque génétique.');break}case 'edit':state.edit=true;render();break;case 'observe':state.edit=false;render();break;case 'choose':if(!has(id)){toast('Cette espèce doit d’abord être découverte au Scanner.');return}if(SPECIES[id].group==='faunique'){toast('Les petites créatures se déplaceront automatiquement dans une version ultérieure.');return}state.chosen=id;state.edit=true;render();break;case 'plot':{if(!state.edit)return;if(!has(state.chosen)){toast('Sélectionnez un organisme découvert.');return}let i=Number(slot);if(!Number.isInteger(i)||i<0||i>=12)return;if(state.cells[i]===state.chosen){state.cells[i]=null;state.biomass+=2}else if(state.biomass>=4){state.cells[i]=state.chosen;state.biomass-=4}else{toast('Biomasse insuffisante pour cette culture.');return}detect();render();break}case 'inspect':if(!state.cells.some(Boolean))return;state.data+=2;detect();render();toast('Observation enregistrée : +2 données.');break;case 'contact':state.mara=true;render();toast('Liaison établie avec VEILLE-12.');break;case 'protocol':{let ok=state.mara&&['moss','fungus','algae'].every(id=>state.cells.includes(id))&&state.humidity==='humide';if(!ok)return;state.missionDone=true;state.piles+=3;state.data+=8;render();toast('Le Refuge 12 confirme la réception du protocole.');break}case 'filter':state.tab=id;codexPage=0;activeView.codex='collection';render();break;case 'entry':state.codexEntry=id;activeView.codex='detail';render();break;}}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-go],[data-action]');if(!b)return;let target=b.getAttribute('data-go');if(target){go(target);return}action(b.getAttribute('data-action'),b.getAttribute('data-id'),b.getAttribute('data-slot'))});
 document.addEventListener('input',e=>{if(e.target.id==='freq-slider'){state.frequency=parseFloat(e.target.value);updateRadio()}});
 document.addEventListener('change',e=>{if(e.target.id==='freq-slider'){save();return}if(['humidity','temperature','light'].includes(e.target.id)){state[e.target.id]=e.target.value;detect();render()}});
