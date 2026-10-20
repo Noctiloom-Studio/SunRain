@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.6.0 — première refonte du Jardin T-01**
+**Prototype interactif v0.7.0 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.6.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.7.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,14 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.7.0 — Jardin T-01, maquette simplifiée
+
+Le Jardin reprend la **nouvelle maquette épurée** validée : identité ARCHE-07, bouton Infos iconographique, un grand emplacement de terrarium vide (sans décor), quatre indicateurs climatiques permanents, onglets Organismes/Substrat/Conditions, quatre cartes biologiques et deux boutons Mode édition / Observer. Les cartes d'espèces sont simplifiées : une seule légende, vignette et indication de présence en culture/banque ; les petits traits lumineux distinguent les organismes archivés de ceux déjà cultivés, **sans créer de nouvelle mécanique de croissance**.
+
+La grille 3 × 4 n'apparaît qu'en édition et les sprites plantés restent visibles en observation. Le marqueur central « Terrarium / Décor à venir » apparaît uniquement lorsque la biosphère est vide ; il ne se superpose pas aux organismes. Les scènes des autres écrans restent inchangées et sans grandes illustrations.
+
+Tests d'ergonomie réalisés dans Chromium sur 320 × 570, 348 × 694 et 390 × 844 : pas de défilement ni débordement ; changements d'onglets, climat, cases, modes et navigation vérifiés. La validation finale reste à faire sur téléphone Android réel.
 
 ## v0.6.0 — Dispositions validées des cinq maquettes
 
