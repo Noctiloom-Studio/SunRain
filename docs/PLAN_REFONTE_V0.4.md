@@ -1,6 +1,6 @@
 # SUNRAIN — Plan de refonte ergonomique v0.4
 
-> État : travaux en cours sur la branche `refonte/v0.4-safe-area-maquettes`. La version 0.3.1 de `main` reste intacte.
+> État : refonte v0.4 en cours, désormais directement sur `main`. La première correction Android des encoches est intégrée ; la refonte graphique reste à faire.
 
 ## Objectif
 
@@ -8,10 +8,10 @@ Transformer le prototype Web/Android en interface fidèle aux **cinq maquettes v
 
 ## Phase 0 — Protection de l'existant
 
-- Travailler sur une branche dédiée et faire relire les différences avant fusion vers `main`.
+- Conformément au choix du créateur, travailler et pousser **directement sur `main`**, avec des commits en français. Ne créer de branche que sur demande explicite.
 - Conserver les clés de sauvegarde locales et les formats de données.
 - Garder les cinq destinations Base / Scan / Jardin / Terre / Codex et les actions existantes.
-- Générer l'APK sur la branche / PR, puis tester avant fusion.
+- Générer l'APK automatiquement après les commits sur `main`, vérifier les workflows et tester les mises à jour sans effacer les sauvegardes.
 
 ## Phase 1 — Support mobile et écran entier (priorité absolue)
 
@@ -59,8 +59,8 @@ Aucun drone jouable, aucune capsule, aucune mécanique multijoueur, aucun change
 
 ## État de la branche
 
-- [x] Correction native Android des marges d'encoche/barres sur API 35+
+- [x] Correction native Android des marges d'encoche/barres sur API 35+, compilée sur GitHub et fusionnée dans `main` (validation sur appareil réel encore nécessaire)
 - [ ] Ajustement des safe areas du client Web/PWA
 - [ ] Recomposition graphique des cinq écrans
 - [ ] Tests d'ergonomie sur le téléphone réel et captures de contrôle
-- [ ] APK v0.4 validé et fusion dans main
+- [ ] APK v0.4 avec la refonte graphique, testé sur appareil réel et validé
