@@ -150,3 +150,14 @@ html,body,#root,.shell {overscroll-behavior:none}
  .viewport-panel .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
  .viewport-panel .species-button img{height:34px}
 }
+
+/* v0.4.2 : pagination des collections pour améliorer la lisibilité sans scrolling. */
+.viewport-panel .compact-pager {display:flex;align-items:center;justify-content:space-between;gap:6px;flex:0 0 auto;min-height:32px;margin-top:6px}
+.viewport-panel .compact-pager span{font-size:11px;color:#b3d7d5;min-width:35px;text-align:center}
+.viewport-panel .compact-pager button{flex:1;min-height:32px;padding:4px 7px;font-size:clamp(10px,2.6vw,12px)}
+.dashboard-codex .viewport-panel .codex-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
+.dashboard-codex .viewport-panel .codex-entry{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}
+.dashboard-codex .viewport-panel .codex-entry img{height:clamp(52px,13vh,114px);object-fit:contain}
+.dashboard-codex .viewport-panel .codex-entry .name{font-size:clamp(10px,2.75vw,13px)}
+@media(max-height:760px){.dashboard-codex .viewport-panel .codex-entry img{height:clamp(47px,12vh,82px)!important}}
+@media(max-height:610px){.dashboard-codex .viewport-panel .codex-entry img{height:clamp(30px,10vh,58px)!important}}
