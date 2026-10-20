@@ -1,0 +1,51 @@
+/* SUNRAIN v0.5.1 — navigation basse compacte sur les cinq écrans.
+   Les boutons gardent une cible tactile de 48 px, le contenu descend de 3 px
+   et l'espace ainsi gagné retourne au tableau de bord, notamment au terrarium. */
+
+/* L'APK réserve déjà les zones du système côté Android (WindowInsets).
+   Ne pas appliquer ces marges une deuxième fois dans la WebView. */
+html.sunrain-native-insets{
+  --safe-top:0px;
+  --safe-right:0px;
+  --safe-bottom:0px;
+  --safe-left:0px;
+}
+html.sunrain-native-insets .nav{padding-bottom:0}
+
+/* Taille et alignement communs aux cinq destinations. */
+.shell:has(.dashboard-content) .nav-btn{
+  height:48px;
+  min-height:48px;
+  padding:3px 1px 2px;
+  gap:2px;
+  font-size:10px;
+  line-height:1.15;
+  justify-content:center;
+}
+.shell:has(.dashboard-content) .nav-btn .px-icon{
+  width:19px!important;
+  height:19px!important;
+  max-width:19px;
+  max-height:19px;
+}
+.shell:has(.dashboard-content) .nav-btn>.px-icon,
+.shell:has(.dashboard-content) .nav-btn>span{
+  position:relative;
+  top:3px;
+}
+.shell:has(.dashboard-content) .nav-btn>span{
+  line-height:1.15;
+  white-space:nowrap;
+}
+.shell:has(.dashboard-content) .nav{
+  flex:0 0 auto;
+  min-height:0;
+}
+@media(max-height:590px){
+  .shell:has(.dashboard-content) .nav-btn{
+    height:46px;
+    min-height:46px;
+  }
+  .shell:has(.dashboard-content) .nav-btn>.px-icon,
+  .shell:has(.dashboard-content) .nav-btn>span{top:2px}
+}
