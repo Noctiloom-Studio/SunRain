@@ -136,3 +136,15 @@
  .sr-codex-simple .simple-tabs button{font-size:9px}
  .sr-earth-simple .simple-climate span{font-size:9px;padding:3px}
 }
+
+/* Dernière passe : respirations équilibrées, sans panneaux artificiellement étirés. */
+.sr-earth-simple>.simple-frame{flex-basis:clamp(158px,31dvh,270px)}
+.sr-earth-simple .simple-contract{justify-content:space-between}
+.sr-earth-simple .simple-contract-main{flex:0 1 auto;min-height:55px}
+.sr-codex-simple .simple-codex-card{justify-content:center;gap:7px}
+.sr-codex-simple .simple-codex-portrait{flex:0 0 clamp(82px,16dvh,136px)}
+.sr-codex-simple .simple-codex-portrait img{object-fit:cover;object-position:center 68%}
+@media(max-height:610px){
+ .sr-earth-simple>.simple-frame{flex-basis:clamp(85px,22dvh,123px)}
+ .sr-codex-simple .simple-codex-portrait{flex-basis:clamp(42px,10dvh,65px)}
+}
