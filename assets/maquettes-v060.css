@@ -1,0 +1,179 @@
+
+/* SUNRAIN v0.6.0 — cinq interfaces construites sur les maquettes approuvees.
+   Uniquement l'interface, pas d'illustration de fond ; zones a reserver visibles.
+   La WebView conserve les WindowInsets et la barre de navigation v0.5.1. */
+:root{--sr-panel:#071c2b;--sr-plate:#0b2939;--sr-edge:#397485;--sr-aqua:#7be7db;--sr-amber:#f0bc71}
+.content.dashboard-content{padding:6px 9px 6px!important;overflow:hidden!important;min-height:0!important}
+.sr-screen{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;min-width:0;gap:clamp(4px,.7dvh,7px);overflow:hidden}
+.sr-panel{min-width:0;min-height:0;border:1px solid var(--sr-edge);border-radius:5px;background:linear-gradient(160deg,#102b3c,#071c2c 70%);box-shadow:inset 0 0 0 1px #42778829,0 2px 8px #0007;padding:clamp(6px,1.8vw,10px);overflow:hidden}
+.sr-panel-title{color:#7fe7df;font-weight:bold;text-transform:uppercase;letter-spacing:.7px;display:flex;align-items:center;gap:6px;font-size:clamp(10px,2.9vw,13px);line-height:1.2;min-width:0;flex:0 0 auto}
+.sr-panel-title .px-icon{width:17px!important;height:17px!important;flex:0 0 17px}
+.sr-panel-title>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-panel .sr-micro{font-size:clamp(9px,2.35vw,11px);line-height:1.3;color:#b2d1d5}
+.sr-muted{color:#93afbb}.sr-pale{color:#bce3de}.sr-good{color:#7ceaa9}.sr-amber{color:var(--sr-amber)}
+.sr-subline{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:0}
+.sr-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #407b86;border-radius:3px;font-size:clamp(8px,2.2vw,10px);background:#0b3140;color:#c5ece7;white-space:nowrap}
+.sr-pill.active{border-color:#55dbbd;background:#0d4747;color:#bcfff0}
+.sr-pill.amber{border-color:#a47943;color:#f4ca89}
+.sr-action{min-width:0;min-height:32px;padding:5px 8px;border:1px solid #438895;border-radius:4px;background:linear-gradient(#113a4b,#0b283b);font-size:clamp(10px,2.55vw,12px);color:#e1f5ef;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.sr-action .px-icon{width:15px!important;height:15px!important}
+.sr-action.primary{background:linear-gradient(#156c69,#0b4547);border-color:#5bddc7}
+.sr-action:disabled{opacity:.42}
+.sr-visual-slot{display:flex;flex:1 1 0;min-height:0;border:1px solid #2b5268;border-radius:4px;background:linear-gradient(150deg,#061725,#091d2a);position:relative;overflow:hidden}
+.sr-visual-slot:before{content:"";position:absolute;inset:5px;border:1px dashed #39617542;pointer-events:none}
+.sr-visual-tag{position:absolute;z-index:1;bottom:6px;left:7px;color:#648797;font-size:9px;letter-spacing:.2px}
+.sr-mini-meter{height:5px;width:100%;border:1px solid #376577;border-radius:4px;overflow:hidden;background:#061928}
+.sr-mini-meter>i{display:block;height:100%;background:linear-gradient(90deg,#2ca8ba,#6ff0b6)}
+.sr-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-height:0}
+.sr-icon-box{height:31px;width:31px;flex:0 0 31px;display:flex;align-items:center;justify-content:center;border:1px solid #457688;background:#0a3040;border-radius:4px}
+.sr-icon-box .px-icon{width:18px!important;height:18px!important}
+.sr-small-text{font-size:clamp(9px,2.45vw,12px);line-height:1.3}
+.sr-ellipsis{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-progress-pair{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:10px;color:#b5d4d6}
+
+/* BASE : hub de la station, modules situes dans la composition,
+   journal en bas comme sur la reference. */
+.sr-base .sr-base-context{flex:0 0 clamp(33px,5.7dvh,49px);display:flex;align-items:stretch;gap:6px}
+.sr-base .sr-context-planet{display:flex;align-items:center;gap:7px;min-width:0;flex:1;background:#0b293a;border:1px solid #39687b;border-radius:4px;padding:4px 8px;font-size:clamp(10px,2.4vw,12px)}
+.sr-base .sr-context-planet .px-icon{flex-shrink:0}
+.sr-base .sr-base-stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px}
+.sr-base .sr-base-stage .sr-visual-slot{flex:0 0 clamp(40px,7dvh,70px);align-items:center;justify-content:flex-end;padding:5px}
+.sr-base .sr-base-stage .sr-visual-slot span{position:relative;z-index:1}
+.sr-base .sr-base-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;flex:1 1 0;min-height:0}
+.sr-base .sr-module{border:1px solid #407588;border-radius:4px;background:linear-gradient(150deg,#102d3c,#081e2d);padding:7px;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:space-around;align-items:stretch;gap:3px;text-align:left}
+.sr-base .sr-module.active{border-color:#5ee1c7;background:linear-gradient(#14524f,#0a2d39)}
+.sr-base .sr-module-line{display:flex;align-items:center;gap:7px;min-height:0}
+.sr-base .sr-module-name{font-size:clamp(10px,2.75vw,13px);font-weight:bold;line-height:1.2;overflow:hidden}
+.sr-base .sr-module small{font-size:clamp(8px,2.3vw,10px);color:#b8d0d6}
+.sr-base .sr-module .sr-mini-meter{height:4px}
+.sr-base .sr-base-control{flex:0 0 clamp(40px,6dvh,53px);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px}
+.sr-base .sr-base-control>div{min-width:0}
+.sr-base .sr-journal{flex:0 0 clamp(53px,9dvh,73px);display:flex;flex-direction:column;justify-content:center;gap:5px}
+.sr-base .sr-journal p{margin:0;max-height:2.6em;overflow:hidden;line-height:1.25}
+
+/* SCAN : poste radio, spectre domine la composition,
+   commandes, transmission et recompenses visibles simultanement. */
+.sr-scan .sr-scan-context{flex:0 0 clamp(52px,9dvh,82px);display:flex;gap:6px;align-items:stretch}
+.sr-scan .sr-scan-context .sr-visual-slot{flex:1}
+.sr-scan .sr-season-tags{display:flex;flex-direction:column;justify-content:center;gap:3px;position:relative;z-index:2;background:#0b2735c7;min-width:100px;padding:5px}
+.sr-scan .sr-scan-context .sr-context-info{flex:0 0 90px;text-align:right;display:flex;justify-content:center;flex-direction:column;gap:2px}
+.sr-scan .sr-scanner{flex:1 1 0;min-height:170px;display:flex;flex-direction:column;gap:5px;padding:7px 9px}
+.sr-scan .sr-scanner-header{display:grid;grid-template-columns:1fr 1.45fr 1fr;align-items:center;gap:5px;flex:0 0 auto}
+.sr-scan .sr-freq{font-size:clamp(23px,7.1vw,34px);color:#7ff5e2;text-align:center;white-space:nowrap;letter-spacing:1px}
+.sr-scan .sr-freq small{font-size:10px;color:#c4e6e5;letter-spacing:0}
+.sr-scan .sr-signal-data{text-align:right;font-size:clamp(8px,2.35vw,11px);line-height:1.35}
+.sr-scan .sr-spectrum-frame{flex:1 1 0;min-height:56px;display:flex;position:relative;flex-direction:column;overflow:hidden;background:#061925;border:1px solid #276276}
+.sr-scan .sr-spectrum-frame canvas{flex:1 1 0;min-height:0;height:100%!important;width:100%!important;max-height:none!important;object-fit:fill;margin:0!important}
+.sr-scan .sr-scan-range{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.sr-scan .sr-scan-range input{flex:1;width:0;margin:4px 0;height:20px}
+.sr-scan .sr-scan-range button{min-width:27px;height:29px;font-size:20px;padding:0 3px}
+.sr-scan .sr-scan-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:0 0 auto}
+.sr-scan .sr-scan-controls .sr-action{min-height:32px;padding:4px 2px;font-size:clamp(9px,2.25vw,11px)}
+.sr-scan .sr-scan-current{flex:0 0 clamp(76px,12dvh,109px);display:flex;flex-direction:column;gap:5px}
+.sr-scan .sr-transmission-row{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.sr-scan .sr-transmission-row .sr-icon-box{width:36px;height:36px;flex-basis:36px}
+.sr-scan .sr-transmission-body{flex:1;min-width:0;overflow:hidden}
+.sr-scan .sr-transmission-body p{margin:4px 0 0;font-size:clamp(9px,2.4vw,11px);line-height:1.25;max-height:2.5em;overflow:hidden}
+.sr-scan .sr-scan-rewards{flex:0 0 clamp(50px,8dvh,71px);display:flex;flex-direction:column;gap:4px}
+.sr-scan .sr-reward-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1;min-height:0}
+.sr-scan .sr-reward{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid #2c6276;border-radius:3px;font-size:clamp(8px,2.3vw,10px);min-width:0}
+.sr-scan .sr-reward .px-icon{width:18px!important;height:18px!important;flex:0 0 18px}
+
+/* TERRE : bande environnement, transmission, contrat, decouvertes
+   dans la meme vue, avec reserve d'image. */
+.sr-earth .sr-earth-region{flex:0 0 clamp(93px,17dvh,151px);display:flex;gap:6px}
+.sr-earth .sr-earth-region .sr-visual-slot{flex:1 1 auto}
+.sr-earth .sr-earth-env{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-around;gap:3px;flex:0 0 110px;min-width:0}
+.sr-earth .sr-env-line{display:flex;align-items:center;gap:5px;font-size:clamp(9px,2.4vw,11px)}
+.sr-earth .sr-env-line .px-icon{width:16px!important;height:16px!important}
+.sr-earth .sr-mara{flex:0 0 clamp(86px,14dvh,120px);display:flex;flex-direction:column;gap:4px}
+.sr-earth .sr-mara-main{display:flex;align-items:stretch;gap:7px;flex:1;min-height:0}
+.sr-earth .sr-mara-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sr-earth .sr-mara-text p{font-size:clamp(9px,2.4vw,11px);line-height:1.3;margin:0;max-height:3.9em;overflow:hidden}
+.sr-earth .sr-contract{flex:1 1 0;min-height:95px;display:flex;flex-direction:column;gap:5px}
+.sr-earth .sr-contract-main{flex:1;min-height:0;display:flex;gap:7px;align-items:stretch}
+.sr-earth .sr-contract-main .sr-visual-slot{flex:0 0 28%;max-width:110px}
+.sr-earth .sr-contract-text{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.sr-earth .sr-contract-text p{font-size:clamp(9px,2.5vw,11px);margin:0;line-height:1.25;max-height:2.5em;overflow:hidden}
+.sr-earth .sr-earth-bottom{flex:0 0 clamp(80px,14dvh,120px);display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
+.sr-earth .sr-earth-bottom>.sr-panel{display:flex;flex-direction:column;gap:5px}
+.sr-earth .sr-earth-bottom .sr-action{margin-top:auto;min-height:27px}
+.sr-earth .sr-discoveries{display:flex;gap:4px;flex:1;min-height:0}
+.sr-earth .sr-discovery-item{flex:1;min-width:0;display:flex;align-items:center;flex-direction:column;gap:3px;justify-content:center;border:1px solid #2f6676;background:#082536;font-size:clamp(8px,2.2vw,10px);text-align:center}
+.sr-earth .sr-discovery-item .px-icon{width:18px!important;height:18px!important}
+
+/* CODEX : categories + sous filtres + grille d'especes + fiche detaillee
+   + variantes comme la maquette, sans illustration ni scrolling. */
+.sr-codex .sr-codex-progress{flex:0 0 clamp(26px,4dvh,35px);display:flex;align-items:center;gap:6px}
+.sr-codex .sr-codex-progress .sr-mini-meter{flex:1}
+.sr-codex .sr-codex-main-tabs{flex:0 0 clamp(33px,5dvh,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.sr-codex .sr-codex-main-tabs button,.sr-codex .sr-filters button{min-width:0;padding:3px;border:1px solid #427888;border-radius:3px;background:#0b2b3a;font-size:clamp(9px,2.5vw,11px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-codex .sr-codex-main-tabs button.active,.sr-codex .sr-filters button.active{border-color:#67e5c8;color:#c4fff0;background:#155651}
+.sr-codex .sr-codex-main-tabs .px-icon{width:15px!important;height:15px!important}
+.sr-codex .sr-filters{flex:0 0 clamp(26px,4.3dvh,35px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.sr-codex .sr-species-grid{flex:1 1 0;min-height:105px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+.sr-codex .sr-species{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;min-width:0;min-height:0;border:1px solid #356b7b;border-radius:4px;background:#0a2737;padding:4px 2px}
+.sr-codex .sr-species.active{border-color:#71eacb;background:#11504a}
+.sr-codex .sr-species.locked{opacity:.58}
+.sr-codex .sr-species-slot{width:100%;flex:1 1 auto;min-height:10px;border:1px solid #274d5d;border-radius:2px;background:#071d2a;display:flex;align-items:center;justify-content:center}
+.sr-codex .sr-species-slot .px-icon{width:19px!important;height:19px!important;opacity:.72}
+.sr-codex .sr-species-name{font-size:clamp(8px,2.1vw,10px);line-height:1.16;text-align:center;max-height:2.35em;overflow:hidden}
+.sr-codex .sr-species-footer{flex:0 0 23px;display:flex;align-items:center;gap:7px}
+.sr-codex .sr-species-footer .sr-action{min-height:23px;padding:2px 6px}
+.sr-codex .sr-species-footer small{font-size:10px;color:#b1d2d1}
+.sr-codex .sr-species-detail{flex:0 0 clamp(97px,17dvh,140px);display:flex;flex-direction:column;gap:5px}
+.sr-codex .sr-detail-main{display:flex;gap:7px;flex:1;min-height:0}
+.sr-codex .sr-detail-main .sr-visual-slot{flex:0 0 28%;max-width:105px}
+.sr-codex .sr-detail-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;justify-content:center}
+.sr-codex .sr-detail-copy p{margin:0;color:#b5d4d9;font-size:clamp(9px,2.45vw,11px);line-height:1.25;max-height:4.9em;overflow:hidden}
+.sr-codex .sr-codex-variants{flex:0 0 clamp(47px,8dvh,65px);display:flex;flex-direction:column;gap:4px}
+.sr-codex .sr-variants-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1;min-height:0}
+.sr-codex .sr-variant{display:flex;align-items:center;justify-content:center;border:1px solid #3c6b78;background:#082536;border-radius:3px;color:#b5d6d3;font-size:clamp(8px,2.2vw,10px);min-width:0}
+.sr-codex .sr-variant.active{border-color:#68e4cc;color:#e6fff6;background:#11524e}
+
+/* L'en-tete reprend le bloc titre des maquettes, avec actions a droite. */
+.shell:has(.sr-screen) .header-sub>div:nth-child(2){flex:1 1 auto;min-width:0}
+.sr-header-action{flex:0 0 auto;min-height:31px;padding:5px 7px;border:1px solid #4a8695;border-radius:4px;background:#0f3444;font-size:clamp(9px,2.6vw,12px)}
+@media(max-height:710px){
+ .sr-base .sr-base-stage .sr-visual-slot{flex-basis:30px}
+ .sr-base .sr-base-context{flex-basis:29px}
+ .sr-base .sr-journal{flex-basis:44px}
+ .sr-scan .sr-scan-context{flex-basis:42px}
+ .sr-scan .sr-scan-current{flex-basis:66px}
+ .sr-scan .sr-scan-rewards{flex-basis:47px}
+ .sr-scan .sr-scanner{min-height:135px}
+ .sr-earth .sr-earth-region{flex-basis:74px}
+ .sr-earth .sr-mara{flex-basis:75px}
+ .sr-earth .sr-contract{min-height:76px}
+ .sr-earth .sr-earth-bottom{flex-basis:72px}
+ .sr-codex .sr-codex-progress{flex-basis:24px}
+ .sr-codex .sr-codex-main-tabs{flex-basis:30px}
+ .sr-codex .sr-filters{flex-basis:24px}
+ .sr-codex .sr-species-detail{flex-basis:90px}
+ .sr-codex .sr-codex-variants{flex-basis:43px}
+}
+@media(max-height:590px){
+ .sr-base .sr-base-stage .sr-visual-slot{display:none}
+ .sr-base .sr-base-modules{gap:3px}
+ .sr-base .sr-module{padding:4px}
+ .sr-base .sr-journal{flex-basis:38px}
+ .sr-scan .sr-scan-context{flex-basis:34px}
+ .sr-scan .sr-scanner{min-height:110px}
+ .sr-scan .sr-scan-rewards{flex-basis:39px}
+ .sr-scan .sr-scan-current{flex-basis:56px}
+ .sr-scan .sr-transmission-body p{display:none}
+ .sr-earth .sr-earth-region{flex-basis:60px}
+ .sr-earth .sr-mara{flex-basis:61px}
+ .sr-earth .sr-contract{min-height:66px}
+ .sr-earth .sr-earth-bottom{flex-basis:60px}
+ .sr-codex .sr-species-detail{flex-basis:75px}
+ .sr-codex .sr-codex-variants{flex-basis:33px}
+ .sr-codex .sr-species-grid{min-height:75px}
+}
+@media(max-width:355px){
+ .sr-screen{gap:3px}
+ .sr-scan .sr-scan-context .sr-context-info{flex-basis:70px}
+ .sr-scan .sr-scan-range .sr-action{min-width:24px}
+ .sr-earth .sr-earth-env{flex-basis:92px}
+ .sr-codex .sr-codex-variants{font-size:8px}
+}
