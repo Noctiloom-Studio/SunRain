@@ -76,6 +76,20 @@ assert(gardenSection.includes('class="garden-decor-empty"'), 'Emplacement du dé
 assert(!gardenSection.includes('<img src="${IMAGES.garden}"'), 'Illustration de fond toujours visible dans le Jardin');
 assert(gardenSection.includes('class="grid-overlay"'), 'Grille du Jardin masquée');
 assert(gardenSection.includes('class="garden-organism'), 'Collection biologique masquée');
+// SUNRAIN v0.6.0 : les quatre autres ecrans partagent un design dense,
+// chaque fonction preserve les commandes deja approuvees.
+const scheme=fs.readFileSync(path.join(root,'assets','maquettes-v060.css'),'utf8');
+assert(html.includes('assets/maquettes-v060.css'), 'Interface premium non chargee');
+for(const fn of ['srBaseDashboard','srScanDashboard','srEarthDashboard','srCodexDashboard','premiumDashboard']){
+ assert(html.includes('function '+fn+'()'), 'Ecran manque : '+fn);
+}
+for(const rule of ['.sr-base-stage','.sr-scanner','.sr-earth-region','.sr-species-grid','.sr-modal-backdrop']){
+ assert(scheme.includes(rule), 'Regle graphique manquante : '+rule);
+}
+for(const act of ["case 'sr-tune':","case 'sr-step':","case 'sr-popup':","case 'sr-codex-top':"]){
+ assert(html.includes(act), 'Action perdue : '+act);
+}
+assert(html.includes('return premiumDashboard()'), 'Interface premium non branchee');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
