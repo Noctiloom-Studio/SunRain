@@ -33,6 +33,12 @@ assert(html.includes("case 'codex-page':"), 'Navigation paginee du Codex manquan
 assert(html.includes('speciesPage*4'), 'Pagination des organismes non active');
 assert(html.includes('codexPage*4'), 'Pagination des fiches scientifiques non active');
 assert(noScrollCSS.includes('.compact-pager'), 'Controle de pagination non stylise');
+assert(noScrollCSS.includes('flex:0 0 var(--scene-height)!important'), 'Illustrations non fixees entre onglets');
+for (const screen of ['base','scan','earth','garden']) {
+  assert(noScrollCSS.includes('.dashboard-' + screen + '{--scene-height:'), 'Hauteur illustree non definie : '+screen);
+}
+assert(noScrollCSS.includes('@media(max-height:610px)'), 'Adaptation des petits ecrans absente');
+
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
