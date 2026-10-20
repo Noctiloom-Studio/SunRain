@@ -1,0 +1,187 @@
+/* SUNRAIN Jardin T-01 — refonte de structure v0.5.
+   Zones constantes : terrarium, climat, onglets, collection, modes.
+   Le Jardin ne dépend plus de la hauteur des panneaux secondaires. */
+.dashboard-garden.garden-v05{
+  display:flex; flex-direction:column; min-height:0; height:100%;
+  gap:clamp(4px,.8dvh,8px);overflow:hidden;
+}
+.garden-v05 .garden-canvas{
+  position:relative;flex:1 1 0;min-height:0;overflow:hidden;
+  border:2px solid #397e8c;border-radius:7px;background:#081924;
+  box-shadow:inset 0 0 0 2px #142f41,0 0 13px #020a12;
+}
+.garden-v05 .garden-canvas:before{
+  content:"";position:absolute;inset:4px;z-index:3;
+  pointer-events:none;border:1px solid #78afa756;
+}
+.garden-v05 .garden-window{
+  position:relative;width:100%;height:100%!important;max-height:none!important;
+  min-height:0!important;aspect-ratio:auto!important;border:0;
+}
+.garden-v05 .garden-window>img{
+  height:100%;width:100%;object-fit:cover;object-position:center 50%;
+  image-rendering:auto;
+}
+.garden-v05 .garden-window .window-title{
+  top:8px;left:9px;font-size:clamp(9px,2.5vw,12px);
+  background:#071e2be5;border:1px solid #4d928e;color:#d0f3e3;
+  max-width:calc(100% - 65px);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.garden-v05 .garden-window .seed-pop{
+  right:10px;bottom:9px;z-index:4;background:#072b32d9;
+  border:1px solid #68afa1;color:#d1fff0;font-size:11px;
+}
+.garden-v05 .garden-window .grid-overlay{z-index:4;top:19%;bottom:8%}
+.garden-v05 .garden-window .placed-dot{z-index:2}
+.garden-v05 .garden-climate-bar{
+  flex:0 0 clamp(46px,7.3dvh,61px);min-height:0;
+  display:grid;grid-template-columns:1fr 1fr 1fr .9fr;gap:2px;
+  border:1px solid #386778;border-radius:6px;overflow:hidden;
+  background:linear-gradient(#0b2c3a,#051b2b);
+}
+.garden-v05 .garden-climate-stat{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  gap:clamp(3px,.8vw,7px);min-width:0;padding:4px 3px;
+  border:0;border-right:1px solid #2e6171;border-radius:0;
+  background:linear-gradient(180deg,#123c47,#0a2536);
+  color:#d7f1e9;text-align:left;
+}
+.garden-v05 .garden-climate-stat:last-child{border-right:0}
+.garden-v05 .garden-climate-stat .px-icon{
+  width:clamp(15px,4.2vw,21px)!important;
+  height:clamp(15px,4.2vw,21px)!important;
+}
+.garden-v05 .garden-climate-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.garden-v05 .garden-climate-copy small{
+  color:#9abcc5;font-size:clamp(8px,2vw,10px);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.garden-v05 .garden-climate-copy b{
+  font-size:clamp(10px,2.6vw,13px);line-height:1;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.garden-v05 .garden-climate-stat:focus-visible,
+.garden-v05 .garden-subnav button:focus-visible{outline:2px solid #ffe29b;outline-offset:-2px}
+.garden-v05 .garden-subnav{
+  flex:0 0 clamp(33px,5.6dvh,43px);display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0;
+}
+.garden-v05 .garden-subnav button{
+  min-width:0;border:1px solid #357686;border-radius:5px;
+  background:linear-gradient(180deg,#0c2b3e,#071d30);
+  color:#bdd8e0;display:flex;align-items:center;justify-content:center;
+  gap:5px;padding:5px 3px;font-size:clamp(10px,2.55vw,12px);
+  white-space:nowrap;
+}
+.garden-v05 .garden-subnav button.active{
+  background:linear-gradient(180deg,#115e5d,#0a4046);
+  border-color:#72e9cf;color:#e5fff8;
+  box-shadow:inset 0 2px 0 #55ead0;
+}
+.garden-v05 .garden-subnav .px-icon{width:16px!important;height:16px!important}
+.garden-v05 .garden-selection{
+  flex:0 0 clamp(99px,16.7dvh,137px);
+  min-height:0;overflow:hidden;
+  border:1px solid #326979;border-radius:6px;
+  background:linear-gradient(160deg,#10303d,#071d2b);
+  box-shadow:inset 0 0 0 1px #386c7a33;
+  padding:6px;
+}
+.garden-v05 .garden-collection{
+  display:grid;grid-template-columns:25px minmax(0,1fr) 25px;
+  gap:5px;align-items:stretch;height:100%;min-height:0;
+}
+.garden-v05 .garden-page-arrow{
+  height:100%;width:25px;padding:0;
+  border:1px solid #295c71;border-radius:3px;
+  background:#0a2b3b;color:#9cebdc;font-size:22px;
+}
+.garden-v05 .garden-page-arrow:disabled{color:#315966}
+.garden-v05 .garden-collection-items{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;height:100%;min-width:0;min-height:0;
+}
+.garden-v05 .garden-organism{
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:2px;min-width:0;min-height:0;
+  padding:4px 2px;border:1px solid #326778;border-radius:4px;
+  background:linear-gradient(180deg,#0e2c3c,#071c2b);
+  color:#e5f3ed;
+}
+.garden-v05 .garden-organism.active{
+  border:1px solid #69e8d0;background:linear-gradient(#115554,#0a2c37);
+  box-shadow:inset 0 0 0 1px #64e8c455;
+}
+.garden-v05 .garden-organism.locked{opacity:.55}
+.garden-v05 .garden-organism img{
+  display:block;flex:1 1 0;min-height:22px;
+  width:100%;max-height:66px;object-fit:contain;
+  image-rendering:pixelated;background:#051923;
+}
+.garden-v05 .garden-organism small{
+  color:#c5e4e0;font-size:clamp(8px,2vw,10px);
+  line-height:1.1;min-height:1.1em;
+  white-space:normal;overflow:hidden;
+  text-align:center;max-width:100%;
+}
+.garden-v05 .garden-organism .garden-count{
+  color:#74e1aa;font-size:clamp(8px,2vw,10px);
+  font-variant-numeric:tabular-nums;
+}
+.garden-v05 .garden-mode-bar{
+  flex:0 0 clamp(37px,6.1dvh,48px);
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;min-height:0;
+}
+.garden-v05 .garden-mode-bar button{
+  min-height:0;height:100%;padding:5px 6px;border-radius:5px;
+  font-size:clamp(11px,2.7vw,13px);gap:7px;
+}
+.garden-v05 .garden-mode-bar .px-icon{width:18px!important;height:18px!important}
+.garden-v05 .garden-conditions,.garden-v05 .garden-substrate,.garden-v05 .garden-inspection{
+  height:100%;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.garden-v05 .garden-conditions-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+}
+.garden-v05 .garden-conditions-grid label{
+  display:flex;flex-direction:column;gap:3px;color:#a8cdd3;
+  font-size:clamp(9px,2.2vw,11px);min-width:0;
+}
+.garden-v05 .garden-conditions-grid select{
+  width:100%;min-width:0;min-height:34px;
+  border:1px solid #428a8c;border-radius:4px;background:#0e3543;
+  color:#e7faf0;padding:5px 2px;font-size:clamp(11px,2.7vw,14px);
+}
+.garden-v05 .garden-conditions-note,.garden-v05 .garden-substrate p,
+.garden-v05 .garden-inspection p{
+  margin:0;color:#acc8c9;font-size:clamp(10px,2.5vw,12px);
+  line-height:1.3;
+}
+.garden-v05 .garden-inspection button,.garden-v05 .garden-substrate button{
+  min-height:31px;font-size:clamp(10px,2.5vw,12px);padding:5px;
+}
+.garden-v05 .garden-substrate b,.garden-v05 .garden-inspection b{
+  font-size:clamp(11px,2.75vw,13px);color:#91e8d9;
+}
+.shell:has(.garden-v05) .header-sub{gap:6px}
+.shell:has(.garden-v05) .header-sub>div:nth-child(2){flex:1 1 auto;min-width:0}
+.garden-info-shortcut{
+  flex:0 0 auto;min-height:32px;padding:5px 7px;border:1px solid #3b7e90;
+  border-radius:4px;background:#102c42;color:#c4f0ee;
+  font-size:clamp(10px,2.7vw,12px);
+}
+@media(max-height:710px){
+  .garden-v05 .garden-selection{flex-basis:98px}
+  .garden-v05 .garden-climate-bar{flex-basis:44px}
+  .garden-v05 .garden-subnav{flex-basis:33px}
+  .garden-v05 .garden-mode-bar{flex-basis:37px}
+}
+@media(max-height:590px){
+  .garden-v05 .garden-selection{flex-basis:88px}
+  .garden-v05 .garden-climate-bar{flex-basis:40px}
+  .garden-v05 .garden-subnav{flex-basis:31px}
+  .garden-v05 .garden-mode-bar{flex-basis:35px}
+  .garden-v05 .garden-organism img{max-height:37px}
+}
