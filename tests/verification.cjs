@@ -65,6 +65,17 @@ assert(navCss.includes('top:3px'), 'Decalage des icones absent');
 assert(navCss.includes('html.sunrain-native-insets'), 'Protection des marges natives absente');
 const androidActivity=fs.readFileSync(path.join(root,'android','app','src','main','java','fr','sunrain','app','MainActivity.java'),'utf8');
 assert(androidActivity.includes("classList.add('sunrain-native-insets')"), 'WebView ne neutralise pas le double inset');
+// v0.5.2 : les grandes illustrations sont remplacées par des espaces vides,
+// sans sacrifier la grille ni les images d'organismes utiles au gameplay.
+assert(html.includes('assets/emplacements-v052.css'), 'Feuille de style des emplacements absente');
+assert(fs.existsSync(path.join(root,'assets','emplacements-v052.css')), 'Emplacements CSS non trouvés');
+assert(html.includes('function sceneSlot(section)'), 'Emplacements des écrans Base/Scan/Terre manquants');
+assert(html.includes("['base','scan','earth'].includes(section)?sceneSlot(section)"), 'Zones vides non utilisées');
+const gardenSection=html.split('function gardenDashboard()')[1].split('function sceneSlot(section)')[0];
+assert(gardenSection.includes('class="garden-decor-empty"'), 'Emplacement du décor T-01 manquant');
+assert(!gardenSection.includes('<img src="${IMAGES.garden}"'), 'Illustration de fond toujours visible dans le Jardin');
+assert(gardenSection.includes('class="grid-overlay"'), 'Grille du Jardin masquée');
+assert(gardenSection.includes('class="garden-organism'), 'Collection biologique masquée');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
