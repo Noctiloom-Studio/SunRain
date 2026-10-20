@@ -3,6 +3,10 @@ package fr.sunrain.app;
 import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
+import android.graphics.Insets;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -30,7 +34,29 @@ public final class MainActivity extends Activity {
                 return !url.startsWith("file:///android_asset/");
             }
         });
-        setContentView(game);
+        // Sur Android 15+ (API 35), les applications ciblant SDK 35
+        // dessinent sous les barres systeme par defaut. La WebView ne doit
+        // jamais passer sous l'encoche, la barre d'etat ou la navigation.
+        FrameLayout safeContainer = new FrameLayout(this);
+        safeContainer.setBackgroundColor(Color.rgb(6, 19, 31));
+        safeContainer.setClipToPadding(true);
+        safeContainer.addView(game, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
+
+        if (Build.VERSION.SDK_INT >= 35) {
+            safeContainer.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets safe = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                return insets;
+            });
+        }
+
+        setContentView(safeContainer);
+        if (Build.VERSION.SDK_INT >= 35) {
+            safeContainer.requestApplyInsets();
+        }
         game.loadUrl("file:///android_asset/index.html");
     }
 
