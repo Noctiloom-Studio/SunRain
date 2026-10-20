@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.5.2 — première refonte du Jardin T-01**
+**Prototype interactif v0.6.0 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.5.2**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.6.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,19 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.6.0 — Dispositions validées des cinq maquettes
+
+Cette version reconstruit l'interface des **cinq sections** directement sur `main`, en privilégiant la densité et les proportions des maquettes approuvées :
+- Base : contexte terrestre, modules de laboratoire intégrés au hub, sélection, amélioration et journal.
+- Scanner : contexte du secteur et saisons, grande courbe de fréquences, réglage précis, balayage, syntonisation, décodage, transmission et résultats.
+- Jardin : grand terrarium T-01, climat permanent, onglets biologiques, collection et modes de placement et observation.
+- Terre : Refuge 12, conditions environnementales, transmission VEILLE-12, contrat *L'Eau des morts*, exploration et découvertes.
+- Codex : progression scientifique, onglets et catégories, grille de huit organismes paginée, fiche sélectionnée et variantes.
+
+**Aucune nouvelle image de scène n'est affichée.** Les endroits prévus pour les illustrations restent vides ; les icônes pixel art et les sprites nécessaires au gameplay du Jardin restent en place. La navigation du bas et les `WindowInsets` Android sont inchangés. Les écrans ne défilent pas verticalement. Les commandes déjà présentes restent reliées au jeu, y compris les sauvegardes locales.
+
+La version n'est **pas** encore un rendu graphique pixel-perfect. La création des cadres et composants illustrés individuels viendra ensuite, sans casser les interactions existantes.
 
 ## v0.5.2 — Évaluation des zones illustrées
 
