@@ -1,0 +1,65 @@
+/* SUNRAIN 0.9.6 — gabarit commun et commandes lisibles sur téléphone. */
+.shell{height:100dvh;min-height:0}
+.header{flex:0 0 auto;padding:8px 12px 7px}
+.head-row{flex-wrap:nowrap;align-items:center}
+.head-row>div:first-child{flex:0 1 132px;min-width:94px}
+.brand{font:800 clamp(18px,5vw,21px)/1.05 ui-sans-serif,system-ui,sans-serif;letter-spacing:.4px}
+.station-label{font:600 10px/1.1 ui-sans-serif,system-ui,sans-serif;letter-spacing:1px}
+.resources{display:flex;width:auto;min-width:0;gap:4px;margin:0}
+.resource{min-width:0;min-height:38px;gap:3px;padding:3px 5px}
+.resource .r-info small{display:none}
+.resource .r-info strong{font:700 14px/1 ui-sans-serif,system-ui,sans-serif}
+.header .resource .sunrain-icon{width:21px;height:21px}
+.header-sub{margin-top:5px;gap:9px}
+.header-sub .module,.shell:has(.garden-simple) .header-sub .module{font:800 clamp(15px,4vw,17px)/1.15 ui-sans-serif,system-ui,sans-serif;letter-spacing:.2px}
+.header-sub .subline,.shell:has(.garden-simple) .header-sub .subline{font:500 12px/1.2 ui-sans-serif,system-ui,sans-serif}
+.back-title{padding:5px 6px}
+.content.dashboard-content{min-height:0;overflow-y:auto;padding:8px;gap:8px}
+.nav{flex:0 0 auto;min-height:65px}
+.nav .nav-btn{min-height:60px;gap:3px}
+.nav .nav-btn span{font:600 12px/1.1 ui-sans-serif,system-ui,sans-serif}
+.nav .nav-btn .sunrain-icon{width:27px;height:27px}
+
+/* Les décors occupent leur zone, sans bloquer les commandes. */
+.sr-simple>.simple-scene{background-image:linear-gradient(180deg,#04162611,#04162655),var(--scene)!important;background-size:cover!important;background-position:center!important}
+.sr-simple>.simple-scene .frame-mark,.sr-simple>.simple-scene .frame-label,.sr-simple>.simple-scene .frame-sub{display:none}
+.sr-simple .simple-title{font-size:clamp(14px,3.7vw,16px)}
+.sr-simple .simple-secondary,.sr-simple .simple-meta{font-size:clamp(11px,3vw,13px);line-height:1.25}
+.sr-simple .simple-btn{min-height:43px;font-size:clamp(13px,3.5vw,15px)}
+.sr-simple .simple-item-name{font-size:clamp(13px,3.5vw,15px)}
+.sr-simple .simple-item-level{font-size:11px}
+.sr-simple .simple-tabs button{font-size:clamp(11px,3vw,13px);min-height:39px}
+.sr-simple .simple-context-row{display:none}
+.sr-base-simple>.simple-frame,.sr-earth-simple>.simple-frame{flex-basis:clamp(145px,27dvh,240px)}
+.sr-codex-simple .simple-detail-art{background:#071d2b;min-width:95px}
+.sr-codex-simple .simple-detail-art .garden-sprite{display:block;width:100%;height:100%;max-height:130px;image-rendering:pixelated}
+.sr-codex-simple .simple-codex-card small{font-size:12px}
+
+/* Le terrarium reste l'action principale : douze cases et une réserve. */
+.garden-simple>.garden-canvas{min-height:205px;flex:1 1 auto}
+.garden-finished .garden-window .grid-overlay{top:14%;bottom:5%;left:5%;right:5%}
+.garden-finished .grid-plot{border:1px solid #5cb6bc99;background:#071d21a0}
+.garden-finished .grid-plot:after{font-size:23px;color:#9addd7b5}
+.garden-finished .garden-window .window-title{font-size:12px;max-width:calc(100% - 16px)}
+.garden-finished .garden-occupancy{flex-basis:23px;min-height:23px;font:600 12px/1 ui-sans-serif,system-ui,sans-serif}
+.garden-finished .garden-occupancy b{font:800 13px/1 ui-sans-serif,system-ui,sans-serif}
+.garden-simple .garden-climate-bar{flex-basis:55px!important;gap:4px}
+.garden-finished .garden-climate-stat[data-climate="light"]{display:none}
+.garden-finished .garden-climate-copy small{font-size:11px}
+.garden-finished .garden-climate-copy b{font:750 15px/1 ui-sans-serif,system-ui,sans-serif}
+.garden-simple .garden-subnav{flex-basis:42px!important}
+.garden-simple .garden-subnav button{font-size:12px;gap:4px}
+.garden-simple .garden-selection{flex-basis:clamp(120px,17dvh,145px)!important;padding:5px!important}
+.garden-simple .garden-organism{gap:2px;padding:3px 1px}
+.garden-simple .garden-organism-portrait{height:clamp(46px,7.3dvh,61px)}
+.garden-finished .garden-organism small{font-size:clamp(11px,3vw,13px);line-height:1.1}
+.garden-finished .garden-organism .garden-count{font-size:10px}
+.garden-finished .garden-feedback{flex-basis:24px;font-size:11px}
+.garden-finished .garden-actions-three button{min-height:45px;font-size:13px}
+.garden-finished .garden-actions-three .garden-analyze small{font-size:10px}
+
+@media(max-height:700px){
+ .garden-simple>.garden-canvas{flex:0 0 210px}
+ .garden-simple .garden-selection{flex-basis:126px!important}
+ .sr-base-simple>.simple-frame,.sr-earth-simple>.simple-frame{flex-basis:140px}
+}
