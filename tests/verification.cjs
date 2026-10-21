@@ -102,7 +102,7 @@ for(const rule of ['.garden-placeholder','.garden-organism-portrait','.garden-cl
 assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide superposee aux plantes');
 const gardenReadable=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
 assert(!gardenReadable.includes('garden-life-meter'), 'La fausse jauge de croissance est encore presente');
-for (const label of ['À découvrir','Non placé','À venir','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Conseils de culture']) {
+for (const label of ['À découvrir','Non placé','présent','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Conseils de culture']) {
  assert(gardenReadable.includes(label), 'Information utile au joueur manquante : '+label);
 }
 assert(gardenReadable.includes('cases occupées sur 12'), 'Compteur des cases non explicite');
@@ -208,6 +208,9 @@ assert(!pixelCss.includes('.dashboard-base')&&!pixelCss.includes('.dashboard-sca
 const swSource=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
 assert(swSource.includes('jardin-pixelart-v092.js')&&swSource.includes('jardin-pixelart-v092.css')&&swSource.includes('icons-v093.js')&&swSource.includes('maquette-v093.css'),'Cache hors ligne incomplet');
 
+assert(html.includes('assets/mobile-v096.css') && fs.existsSync(path.join(root,'assets','mobile-v096.css')), 'Gabarit mobile absent');
+assert(html.includes("adjacent('snail','fern')"), 'Variante issue de la faune absente');
+assert(!html.includes('Les animaux ne peuvent pas encore être placés.'), 'Placement de la faune encore bloqué');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
