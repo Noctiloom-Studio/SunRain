@@ -11,7 +11,7 @@ function gardenBotanicalFrames(id,w,h,asset,maskId,uid){
  const cropId=maskId+'-top',baseId=maskId+'-base';
  const offsets=id==='fern'?[0,-1,1,0]:[0,-1,1,0];
  const heights=id==='fern'?[0,0,-1,0]:[0,-1,-1,0];
- return `<clipPath id="${cropId}"><rect x="0" y="0" width="${w}" height="${split}"/></clipPath><clipPath id="${baseId}"><rect x="0" y="${split}" width="${w}" height="${h-split}"/></clipPath></defs><g mask="url(#${maskId})"${id==='fern'?` clip-path="url(#${maskId}-clean)"`:''}><image x="0" y="0" width="${w}" height="${h}" href="${asset}" clip-path="url(#${baseId})"/>${offsets.map((dx,i)=>`<g class="garden-frame garden-frame-${i}" clip-path="url(#${cropId})"><image x="${dx}" y="${heights[i]}" width="${w}" height="${h}" href="${asset}"/></g>`).join('')}</g>`;
+ return `<clipPath id="${cropId}"><rect x="0" y="0" width="${w}" height="${split}"/></clipPath><clipPath id="${baseId}"><rect x="0" y="${split}" width="${w}" height="${h-split}"/></clipPath></defs><g${id==='fern'?` clip-path="url(#${maskId}-clean)"`:''}><image x="0" y="0" width="${w}" height="${h}" href="${asset}" mask="url(#${maskId})" clip-path="url(#${baseId})"/>${offsets.map((dx,i)=>`<g class="garden-frame garden-frame-${i}" clip-path="url(#${cropId})"><g transform="translate(${dx} ${heights[i]})"><image x="0" y="0" width="${w}" height="${h}" href="${asset}" mask="url(#${maskId})"/></g></g>`).join('')}</g>`;
 }
 /* Tête et antennes bougent dans leur zone ; coquille et corps restent fixes. */
 function gardenAnimalFrames(id,w,h,asset,maskId){
@@ -32,5 +32,6 @@ function gardenSprite(id,uid){
   :(id==='snail'||id==='springtail')
   ?gardenAnimalFrames(id,w,h,asset,maskId)
   :`</defs><image x="0" y="0" width="${w}" height="${h}" href="${asset}" mask="url(#${maskId})" style="image-rendering:pixelated"/>`;
- return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/></mask>${id==='fern'?`<clipPath id="${maskId}-clean"><path d="M0 0 H78 V31 H${w} V${h} H0 Z"/></clipPath>`:''}${frames}</svg>`;
+ return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/></mask>${id==='fern'?`<clipPath id="${maskId}-clean"><path d="M0 0 H74 V22 H${w} V${h} H0 Z"/></clipPath>`:''}${frames}</svg>`;
 }
+
