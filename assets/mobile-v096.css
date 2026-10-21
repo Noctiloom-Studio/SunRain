@@ -28,13 +28,13 @@
 }
 .nav .nav-btn:nth-child(1):before{background-position-x:0%}
 .nav .nav-btn:nth-child(2):before{background-position-x:25%}
-.nav .nav-btn:nth-child(3):before{background-position-x:50%}
+.nav .nav-btn:nth-child(3):before{background-position-x:52%}
 .nav .nav-btn:nth-child(4):before{background-position-x:75%}
 .nav .nav-btn:nth-child(5):before{background-position-x:100%}
 .header .back-title:before{width:34px;height:34px}
 .shell:has(.sr-base-simple) .header .back-title:before{background-position-x:0%}
 .shell:has(.sr-scan-simple) .header .back-title:before{background-position-x:25%}
-.shell:has(.garden-finished) .header .back-title:before{background-position-x:50%}
+.shell:has(.garden-finished) .header .back-title:before{background-position-x:52%}
 .shell:has(.sr-earth-simple) .header .back-title:before{background-position-x:75%}
 .shell:has(.sr-codex-simple) .header .back-title:before{background-position-x:100%}
 
@@ -77,12 +77,30 @@
 .garden-simple>.garden-canvas{min-height:205px;flex:1 1 auto}
 .garden-finished .garden-window .grid-overlay{top:14%;bottom:5%;left:5%;right:5%}
 .garden-finished .grid-plot{border:1px solid #5cb6bc99;background:#071d21a0}
+.garden-finished .garden-window .grid-plot{position:relative;display:block;overflow:hidden}
+.garden-finished .garden-window .grid-plot.selected:after{display:none}
+.garden-finished .garden-window .grid-plot .garden-sprite{
+ position:absolute;left:50%;top:50%;width:72%;height:82%;
+ min-width:0;min-height:0;max-width:72%;max-height:82%;
+ transform:translate(-50%,-50%);overflow:hidden;
+}
 .garden-finished .grid-plot:after{font-size:23px;color:#9addd7b5}
 .garden-finished .garden-window .window-title{font-size:12px;max-width:calc(100% - 16px)}
 .garden-finished .garden-occupancy{flex-basis:23px;min-height:23px;font:600 12px/1 ui-sans-serif,system-ui,sans-serif}
 .garden-finished .garden-occupancy b{font:800 13px/1 ui-sans-serif,system-ui,sans-serif}
-.garden-simple .garden-climate-bar{flex-basis:55px!important;gap:4px}
+.garden-simple .garden-climate-bar{flex-basis:55px!important;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .garden-finished .garden-climate-stat[data-climate="light"]{display:none}
+.garden-finished .garden-climate-stat{
+ flex-direction:row;justify-content:center;align-items:center;gap:5px;
+ padding:4px 3px;min-width:0;text-align:left;
+}
+.garden-finished .garden-climate-stat[data-climate="temperature"]:before,
+.garden-finished .garden-climate-stat[data-climate="humidity"]:before{
+ position:static;top:auto;left:auto;right:auto;bottom:auto;
+ width:25px;height:25px;min-width:25px;
+}
+.garden-finished .garden-climate-stat[data-climate="period"] .garden-pixel-icon{width:25px;height:25px;flex:none}
+.garden-finished .garden-climate-copy{align-items:flex-start;min-width:0}
 .garden-finished .garden-climate-copy small{font-size:11px}
 .garden-finished .garden-climate-copy b{font:750 15px/1 ui-sans-serif,system-ui,sans-serif}
 .garden-simple .garden-subnav{flex-basis:42px!important}
