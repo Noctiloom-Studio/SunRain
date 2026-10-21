@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.9.0 — finition graphique du Jardin T-01**
+**Prototype interactif v0.9.1 — finition graphique du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.9.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.9.1**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,17 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.9.1 — Ergonomie et compte rendu du Jardin
+
+Correctifs suite aux retours d'utilisation :
+- L'indicateur **Température** utilise un véritable pictogramme de thermomètre distinct du soleil de **Lumière**.
+- Le compteur **n/12 cases** est déplacé en haut à droite du caisson, en dehors des boutons de plantation.
+- **Analyser** devient le troisième bouton permanent à côté de **Placer** et **Observer**, avec son gain explicite **+2 données**. Il est désactivé si aucune culture n'est plantée. L'analyse conserve exactement la même mécanique qu'avant.
+- Une ligne **Journal d'actions** compacte et permanente affiche directement dans le Jardin les retours des plantations, retraits, réglages, analyses et découvertes. Les notifications flottantes continuent d'exister sur les autres écrans, mais plus sur le Jardin.
+- Le bouton Analyse a été retiré de la fiche de conseils ouverte par « Infos », afin d'éviter les commandes en double.
+
+La navigation basse, les trois onglets, le format des sauvegardes, la grille 3 × 4 et l'absence de scrolling sont inchangés.
 
 ## v0.9.0 — Refonte graphique qualitative du Jardin
 
