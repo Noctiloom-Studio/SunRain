@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.8.2 — première refonte du Jardin T-01**
+**Prototype interactif v0.9.0 — finition graphique du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.8.2**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.9.0**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,18 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.9.0 — Refonte graphique qualitative du Jardin
+
+Cette passe est **strictement visuelle** : le Jardin conserve son ergonomie, ses boutons, ses trois onglets, la grille de culture 3 × 4 et son fonctionnement sans défilement ni perte de sauvegarde.
+
+- **Terrarium** : châssis métallique multicouche, quatre angles techniques, vitre et discret éclairage intérieur. Aucune illustration de scène n'est ajoutée ; le décor reste volontairement vide.
+- **Ambiances** : légère différence lumineuse jour/nuit et selon l'humidité. Les effets sont non interactifs et la pulsation de la lampe disparaît si l'utilisateur demande la réduction des animations.
+- **Organismes** : cartes avec états réels (placé, non placé, à découvrir, faune à venir), encadrements et contrastes harmonisés. Aucune jauge de croissance artificielle.
+- **Climat** : quatre mini-cartes différenciées par leurs icônes et valeurs ; un toucher ouvre toujours l'onglet Conditions.
+- **Contrôles** : boutons Placer / Observer à relief discret et états actifs mieux visibles. L'en-tête et la barre basse conservent leurs dimensions.
+
+L'identité visuelle suit le modèle approuvé : bleu nuit, cyan, vert biologique et touches d'ambre. Les ressources artistiques finales seront ajoutées séparément après validation.
 
 ## v0.8.2 — Clarification des textes du Jardin
 
