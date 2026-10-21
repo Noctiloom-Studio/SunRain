@@ -189,7 +189,7 @@ for(const species of ['moss','fern','fungus','springtail','snail','algae']){
 for(const k of ["gardenIcon(symbol,22)","gardenSprite(sp.img,'card-'+id)","gardenSprite(SPECIES[id].img,'grid-'+i)","gardenSprite(SPECIES[id].img,'observe-'+i)","gardenIcon('analyze',22)"]){
  assert(garden90.includes(k),'Jardin HD mal relié : '+k);
 }
-assert(html.includes("state.screen==='garden'?gardenIcon(id,21)"),'Icônes de navigation du Jardin non intégrées');
+assert(html.includes("icon(id==='garden'?'sprout':id"),'Icônes communes de navigation non intégrées');
 assert(pixelCss.includes('prefers-reduced-motion:reduce'),'Absence de respect des animations réduites');
 assert(pixelJs.includes('function gardenBotanicalFrames('),'Poses biologiques absentes');
 assert(pixelCss.includes('garden93-frame'),'Animation des poses absente');
