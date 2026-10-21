@@ -102,7 +102,7 @@ for(const rule of ['.garden-placeholder','.garden-organism-portrait','.garden-cl
 assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide superposee aux plantes');
 const gardenReadable=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
 assert(!gardenReadable.includes('garden-life-meter'), 'La fausse jauge de croissance est encore presente');
-for (const label of ['À découvrir','Non placé','Faune · à venir','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Analyser les cultures']) {
+for (const label of ['À découvrir','Non placé','À venir','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Analyser les cultures']) {
  assert(gardenReadable.includes(label), 'Information utile au joueur manquante : '+label);
 }
 assert(gardenReadable.includes('cases occupées sur 12'), 'Compteur des cases non explicite');
