@@ -111,6 +111,7 @@ body{background:radial-gradient(ellipse at 50% 4%,#153448,#030b13 64%);}
 <link rel="stylesheet" href="./assets/jardin-simplifie-v070.css"/>
 <link rel="stylesheet" href="./assets/interfaces-epurees-v080.css"/>
 <link rel="stylesheet" href="./assets/jardin-finition-v090.css"/>
+<link rel="stylesheet" href="./assets/jardin-retours-v091.css"/>
 </head>
 <body><div id="root"></div>
 <script>
@@ -209,7 +210,7 @@ function gardenDashboard(){
     <span class="garden-lightbar" aria-hidden="true"></span>
     ${state.edit||state.cells.some(Boolean)?'':`<div class="garden-placeholder"><span class="corners"></span><b>TERRARIUM VIDE</b><small>${state.unlocked.length?'Choisissez une espèce pour commencer':'Découvrez des espèces au Scanner'}</small></div>`}
     <div class="rainlights"></div>
-    <span class="window-title">${state.edit?(has(state.chosen)?`À PLACER : ${SPECIES[state.chosen].name}`:'CHOISISSEZ UNE ESPÈCE DÉCOUVERTE'):'OBSERVATION · GRILLE MASQUÉE'}</span>
+    <span class="window-title">${state.edit?(has(state.chosen)?`À PLACER : ${SPECIES[state.chosen].name}`:'CHOISISSEZ UNE ESPÈCE DÉCOUVERTE'):'OBSERVATION · T-01'}</span>
     ${slots}
     <span class="seed-pop" aria-label="${planted} cases occupées sur 12">${planted}/12 cases</span>
    </div>
