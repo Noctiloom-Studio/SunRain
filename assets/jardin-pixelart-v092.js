@@ -15,10 +15,23 @@ function gardenIcon(name,size=22){
  }
  return `<svg class="garden-pixel-icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 18 18" shape-rendering="crispEdges">${pixels.join('')}</svg>`;
 }
+/* Quatre poses découpées dans l'illustration source : pied fixe, cime animée.
+   Les images et le masque restent identiques aux visuels approuvés. */
+function gardenBotanicalFrames(id,w,h,asset,maskId,uid){
+ const split=id==='fern'?69:61;
+ const cropId=maskId+'-top',baseId=maskId+'-base';
+ const offsets=id==='fern'?[0,-2,1,-1]:[0,-1,1,0];
+ const heights=id==='fern'?[0,0,-1,0]:[0,-1,-1,0];
+ return `<clipPath id="${cropId}"><rect x="0" y="0" width="${w}" height="${split}"/></clipPath><clipPath id="${baseId}"><rect x="0" y="${split}" width="${w}" height="${h-split}"/></clipPath></defs><g mask="url(#${maskId})"><image x="0" y="0" width="${w}" height="${h}" href="${asset}" clip-path="url(#${baseId})"/>${offsets.map((dx,i)=>`<g class="garden-frame garden-frame-${i}" clip-path="url(#${cropId})"><image x="${dx}" y="${heights[i]}" width="${w}" height="${h}" href="${asset}"/></g>`).join('')}</g>`;
+}
 function gardenSprite(id,uid){
  const s=GARDEN_ALPHA_MASKS[id];
  if(!s)return `<span class="garden-sprite-unknown" aria-hidden="true">?</span>`;
  const [w,h,viewBox,mask]=s;
  const maskId='gpx-'+String(uid).replace(/[^a-zA-Z0-9_-]/g,'');
- return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/></mask></defs><image x="0" y="0" width="${w}" height="${h}" href="${getAsset(id)}" mask="url(#${maskId})" style="image-rendering:pixelated"/></svg>`;
+ const asset=getAsset(id);
+ const frames=(id==='moss'||id==='fern')
+  ?gardenBotanicalFrames(id,w,h,asset,maskId,uid)
+  :`</defs><image x="0" y="0" width="${w}" height="${h}" href="${asset}" mask="url(#${maskId})" style="image-rendering:pixelated"/>`;
+ return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/></mask>${frames}</svg>`;
 }

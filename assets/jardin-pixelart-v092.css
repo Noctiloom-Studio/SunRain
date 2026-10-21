@@ -139,3 +139,32 @@
  .garden-finished .garden-subnav .garden-pixel-icon{width:16px;height:16px}
  .garden-finished .garden-actions-three .garden-pixel-icon{width:17px;height:17px}
 }
+
+/* BIO-001 / BIO-002 : quatre poses pixelisées, pied fixe et cime issue de
+   l'illustration validée. Une seule pose est visible à chaque instant. */
+.garden-finished .garden-sprite .garden-frame{opacity:0}
+.garden-finished .garden-sprite .garden-frame-0{opacity:1}
+@keyframes garden93-frame{
+ 0%,24.99%{opacity:1}
+ 25%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .garden-finished .garden-sprite-moss,
+ .garden-finished .garden-sprite-fern{animation:none}
+ .garden-finished .garden-sprite-moss .garden-frame{
+  animation:garden93-frame 5.2s steps(1,end) infinite;
+ }
+ .garden-finished .garden-sprite-moss .garden-frame-1{animation-delay:-3.9s}
+ .garden-finished .garden-sprite-moss .garden-frame-2{animation-delay:-2.6s}
+ .garden-finished .garden-sprite-moss .garden-frame-3{animation-delay:-1.3s}
+ .garden-finished .garden-sprite-fern .garden-frame{
+  animation:garden93-frame 6.4s steps(1,end) infinite;
+ }
+ .garden-finished .garden-sprite-fern .garden-frame-1{animation-delay:-4.8s}
+ .garden-finished .garden-sprite-fern .garden-frame-2{animation-delay:-3.2s}
+ .garden-finished .garden-sprite-fern .garden-frame-3{animation-delay:-1.6s}
+}
+@media(prefers-reduced-motion:reduce){
+ .garden-finished .garden-sprite .garden-frame{animation:none!important}
+ .garden-finished .garden-sprite .garden-frame:not(.garden-frame-0){opacity:0!important}
+}

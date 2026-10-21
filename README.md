@@ -33,7 +33,7 @@ L'écran **Jardin T-01** est la seule interface modifiée. **Aucune refonte des 
 - Assets de finition regroupés dans `assets/jardin-pixelart-v092.js` et `assets/jardin-pixelart-v092.css`. Les sprites continuent de fonctionner hors ligne sur Android.
 - Dans les portraits d'espèces non illustrées, afficher une silhouette inconnue plutôt qu'une fausse image de mousse.
 
-**Limite actuelle :** il s'agit de microanimations de silhouettes, pas encore de feuilles d'animation image par image ; l'amélioration reste volontairement discrète jusqu'à la validation des sprites.
+**Passe suivante :** BIO-001 et BIO-002 disposent maintenant de quatre poses discrètes construites à partir des illustrations validées, avec pied fixe et cime animée. Les autres espèces conservent leurs microanimations. Une véritable planche de sprites dessinés image par image et les états jeune / mature / dormant restent à produire.
 
 ## v0.9.1 — Ergonomie et compte rendu du Jardin
 

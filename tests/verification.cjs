@@ -191,6 +191,9 @@ for(const k of ["gardenIcon(symbol,22)","gardenSprite(sp.img,'card-'+id)","garde
 }
 assert(html.includes("state.screen==='garden'?gardenIcon(id,21)"),'Icônes de navigation du Jardin non intégrées');
 assert(pixelCss.includes('prefers-reduced-motion:reduce'),'Absence de respect des animations réduites');
+assert(pixelJs.includes('function gardenBotanicalFrames('),'Poses biologiques absentes');
+assert(pixelCss.includes('garden93-frame'),'Animation des poses absente');
+assert(pixelCss.includes('.garden-frame:not(.garden-frame-0){opacity:0!important}'),'Animation reduite sans pose fixe');
 assert(!pixelCss.includes('.dashboard-base')&&!pixelCss.includes('.dashboard-scan')&&!pixelCss.includes('.dashboard-earth')&&!pixelCss.includes('.dashboard-codex'),'Modification interdite d un autre écran');
 const swSource=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
 assert(swSource.includes('jardin-pixelart-v092.js')&&swSource.includes('jardin-pixelart-v092.css'),'Cache hors ligne incomplet');
