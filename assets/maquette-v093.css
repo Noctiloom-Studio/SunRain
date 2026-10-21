@@ -46,3 +46,7 @@
  .garden-finished .garden-subnav .garden-pixel-icon{width:21px;height:21px}
  .garden-finished .garden-mode-bar .garden-pixel-icon{width:22px;height:22px}
 }
+@media(max-height:610px){
+ .nav .nav-btn .sunrain-icon{width:24px;height:24px}
+ .garden-finished .garden-climate-stat .garden-pixel-icon{width:22px;height:22px}
+}
