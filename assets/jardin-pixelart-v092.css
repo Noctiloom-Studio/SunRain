@@ -168,3 +168,22 @@
  .garden-finished .garden-sprite .garden-frame{animation:none!important}
  .garden-finished .garden-sprite .garden-frame:not(.garden-frame-0){opacity:0!important}
 }
+
+/* Les animaux gardent la coquille et le corps immobiles dans leur case.
+   Seule la tête (ou les antennes) alterne entre quatre poses. */
+@media(prefers-reduced-motion:no-preference){
+ .garden-finished .garden-sprite-snail,
+ .garden-finished .garden-sprite-springtail{animation:none!important;transform:none!important}
+ .garden-finished .garden-sprite-snail .garden-frame{
+  animation:garden93-frame 8s steps(1,end) infinite;
+ }
+ .garden-finished .garden-sprite-snail .garden-frame-1{animation-delay:-6s}
+ .garden-finished .garden-sprite-snail .garden-frame-2{animation-delay:-4s}
+ .garden-finished .garden-sprite-snail .garden-frame-3{animation-delay:-2s}
+ .garden-finished .garden-sprite-springtail .garden-frame{
+  animation:garden93-frame 5.6s steps(1,end) infinite;
+ }
+ .garden-finished .garden-sprite-springtail .garden-frame-1{animation-delay:-4.2s}
+ .garden-finished .garden-sprite-springtail .garden-frame-2{animation-delay:-2.8s}
+ .garden-finished .garden-sprite-springtail .garden-frame-3{animation-delay:-1.4s}
+}

@@ -193,10 +193,20 @@ assert(html.includes("state.screen==='garden'?gardenIcon(id,21)"),'Icônes de na
 assert(pixelCss.includes('prefers-reduced-motion:reduce'),'Absence de respect des animations réduites');
 assert(pixelJs.includes('function gardenBotanicalFrames('),'Poses biologiques absentes');
 assert(pixelCss.includes('garden93-frame'),'Animation des poses absente');
+assert(pixelJs.includes('gardenAnimalFrames('),'Animations animales localisées manquantes');
+assert(pixelJs.includes('maskId}-clean'),'Détourage de la fougère incomplet');
+assert(pixelCss.includes('.garden-sprite-snail,.')||pixelCss.includes('.garden-sprite-snail,\n'),'Escargot encore déplacé entier');
+const icons93=fs.readFileSync(path.join(root,'assets','icons-v093.js'),'utf8');
+const css93=fs.readFileSync(path.join(root,'assets','maquette-v093.css'),'utf8');
+new vm.Script(icons93,{filename:'icons-v093.js'});
+for(const symbol of ['flask','receiver','dna','journal','play','wave','target','rain','cube','map','compass','fungus','paw','sprout'])assert(icons93.includes(symbol+':'),'Pictogramme absent : '+symbol);
+assert(html.includes('assets/icons-v093.js')&&html.includes('assets/maquette-v093.css'),'Habillage des cinq vues non chargé');
+assert(html.includes("function icon(name,color='currentColor',size=18){return sunrainIcon(name,size)}"),'Anciennes icônes monochromes encore utilisées');
+assert(html.includes("gardenSprite(s.img,'codex-'+id)"),'Images du Codex non détourées');
 assert(pixelCss.includes('.garden-frame:not(.garden-frame-0){opacity:0!important}'),'Animation reduite sans pose fixe');
 assert(!pixelCss.includes('.dashboard-base')&&!pixelCss.includes('.dashboard-scan')&&!pixelCss.includes('.dashboard-earth')&&!pixelCss.includes('.dashboard-codex'),'Modification interdite d un autre écran');
 const swSource=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
-assert(swSource.includes('jardin-pixelart-v092.js')&&swSource.includes('jardin-pixelart-v092.css'),'Cache hors ligne incomplet');
+assert(swSource.includes('jardin-pixelart-v092.js')&&swSource.includes('jardin-pixelart-v092.css')&&swSource.includes('icons-v093.js')&&swSource.includes('maquette-v093.css'),'Cache hors ligne incomplet');
 
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
