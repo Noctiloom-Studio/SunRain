@@ -161,7 +161,7 @@ for(const rule of ['.garden-window .seed-pop','.garden-feedback','.garden-action
 assert(html.includes("thermometer:['001110000'"),'Pictogramme de thermometre manquant');
 const jardin91=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
 assert(jardin91.includes("['thermometer','#f1b865','Temp.'"),'Temperature encore affichee avec l icone du soleil');
-assert(jardin91.includes("['sun','#e8bf6e','Lumière'"),'Icône de lumiere non conservee');
+assert(jardin91.includes("['light','#e8bf6e','Lumière'"),'Icône de lumière HD absente');
 assert(jardin91.includes('class="garden-feedback" id="garden-feedback"'),'Zone de retour des actions absente');
 assert(jardin91.includes('garden-mode-bar garden-actions-three'),'Trois commandes absentes');
 assert(jardin91.includes('data-action="inspect"'),'Analyse absente des boutons permanents');
@@ -170,6 +170,31 @@ assert(jardin91.includes('aria-label="${planted} cases occupées sur 12"'),'Comp
 assert(!jardin91.includes('Observer les cultures · +2 données'),'Ancien bouton d analyse conserve');
 assert(html.includes("if(state.screen==='garden'){\n  gardenFeedback=msg;"),'Notifications Jardin toujours flottantes');
 assert(html.includes("case 'inspect':if(!state.cells.some(Boolean))"),'Analyse sans cultures non protegee');
+// SUNRAIN v0.9.2 : seules les illustrations du Jardin sont remasterisées.
+const pixelJsPath=path.join(root,'assets','jardin-pixelart-v092.js');
+const pixelCssPath=path.join(root,'assets','jardin-pixelart-v092.css');
+assert(fs.existsSync(pixelJsPath)&&fs.existsSync(pixelCssPath),'Assets pixel art Jardin manquants');
+assert(html.includes('assets/jardin-pixelart-v092.js'),'Script pixel art Jardin non charge');
+assert(html.includes('assets/jardin-pixelart-v092.css'),'CSS pixel art Jardin non charge');
+const pixelJs=fs.readFileSync(pixelJsPath,'utf8');
+const pixelCss=fs.readFileSync(pixelCssPath,'utf8');
+new vm.Script(pixelJs,{filename:'jardin-pixelart-v092.js'});
+for(const id of ['thermometer','humidity','light','period','organisms','substrate','conditions','place','observe','analyze','battery','data','biomass','base','scan','garden','earth','codex']){
+ assert(pixelJs.includes('"'+id+'":'),'Pictogramme HD manquant : '+id);
+}
+for(const species of ['moss','fern','fungus','springtail','snail','algae']){
+ assert(pixelJs.includes('"'+species+'":['),'Masque de détourage absent : '+species);
+ assert(pixelCss.includes('garden-sprite-'+species),'Animation/visuel espèce absent : '+species);
+}
+for(const k of ["gardenIcon(symbol,22)","gardenSprite(sp.img,'card-'+id)","gardenSprite(SPECIES[id].img,'grid-'+i)","gardenSprite(SPECIES[id].img,'observe-'+i)","gardenIcon('analyze',22)"]){
+ assert(garden90.includes(k),'Jardin HD mal relié : '+k);
+}
+assert(html.includes("state.screen==='garden'?gardenIcon(id,21)"),'Icônes de navigation du Jardin non intégrées');
+assert(pixelCss.includes('prefers-reduced-motion:reduce'),'Absence de respect des animations réduites');
+assert(!pixelCss.includes('.dashboard-base')&&!pixelCss.includes('.dashboard-scan')&&!pixelCss.includes('.dashboard-earth')&&!pixelCss.includes('.dashboard-codex'),'Modification interdite d un autre écran');
+const swSource=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
+assert(swSource.includes('jardin-pixelart-v092.js')&&swSource.includes('jardin-pixelart-v092.css'),'Cache hors ligne incomplet');
+
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
