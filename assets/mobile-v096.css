@@ -46,6 +46,26 @@
 .sr-simple .simple-btn{min-height:43px;font-size:clamp(13px,3.5vw,15px)}
 .sr-simple .simple-item-name{font-size:clamp(13px,3.5vw,15px)}
 .sr-simple .simple-item-level{font-size:11px}
+/* Icônes de modules et instruments dessinées pour cette interface. */
+.sr-base-simple .simple-item>.sunrain-icon,.resource:first-child>.sunrain-icon{display:none}
+.sr-base-simple .simple-item:before,.resource:first-child:before,
+.garden-finished .garden-climate-stat[data-climate="temperature"]:before,
+.garden-finished .garden-climate-stat[data-climate="humidity"]:before{
+ content:"";display:block;flex:0 0 auto;width:42px;height:42px;
+ background-image:url('./ui-pixel-v096.webp');background-size:400% 200%;
+ background-repeat:no-repeat;image-rendering:pixelated;
+}
+.sr-base-simple .simple-item:nth-child(1):before{background-position:0% 0%}
+.sr-base-simple .simple-item:nth-child(2):before{background-position:33.333% 0%}
+.sr-base-simple .simple-item:nth-child(3):before{background-position:66.667% 0%}
+.sr-base-simple .simple-item:nth-child(4):before{background-position:100% 0%}
+.resource:first-child:before{width:25px;height:25px;background-position:100% 100%}
+.garden-finished .garden-climate-stat[data-climate="temperature"]>.garden-pixel-icon,
+.garden-finished .garden-climate-stat[data-climate="humidity"]>.garden-pixel-icon{display:none}
+.garden-finished .garden-climate-stat[data-climate="temperature"]:before,
+.garden-finished .garden-climate-stat[data-climate="humidity"]:before{width:29px;height:29px}
+.garden-finished .garden-climate-stat[data-climate="temperature"]:before{background-position:0% 100%}
+.garden-finished .garden-climate-stat[data-climate="humidity"]:before{background-position:33.333% 100%}
 .sr-simple .simple-tabs button{font-size:clamp(11px,3vw,13px);min-height:39px}
 .sr-simple .simple-context-row{display:none}
 .sr-base-simple>.simple-frame,.sr-earth-simple>.simple-frame{flex-basis:clamp(145px,27dvh,240px)}
