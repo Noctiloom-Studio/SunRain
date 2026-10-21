@@ -125,6 +125,28 @@ assert(html.includes('id="decode"'), 'Commande analyse manquante');
 assert(html.includes('data-action="protocol"'), 'Transmission du protocole absente');
 assert(html.includes('data-action="sr-popup" data-id="codex"'), 'Fiche detaillee du Codex inaccessible');
 assert(html.includes('function gardenDashboard()'), 'Jardin existant non preserve');
+
+ // SUNRAIN v0.9.0 : finition graphique sans changements de mecanique.
+const finishPath=path.join(root,'assets','jardin-finition-v090.css');
+assert(fs.existsSync(finishPath),'Feuille de finition du Jardin manquante');
+assert(html.includes('assets/jardin-finition-v090.css'),'Feuille v0.9 non reliee au jeu');
+const finishCSS=fs.readFileSync(finishPath,'utf8');
+for(const selector of ['.garden-finished>.garden-canvas','.garden-glass','.garden-bezel-corner','.garden-organism[data-status="placed"]','.garden-mode-bar button.primary','.garden-climate-stat']){
+ assert(finishCSS.includes(selector),'Finition graphique non integree : '+selector);
+}
+const garden90=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
+assert(garden90.includes('garden-v05 garden-simple garden-finished'),'Jardin v0.9 non actif');
+assert(garden90.includes('class="garden-glass"'),'Verre de terrarium absent');
+assert(garden90.includes('class="garden-bezel-corner tl"'),'Chassis technique absent');
+assert(garden90.includes('data-status='),'Etats reels des organismes non relies');
+assert(garden90.includes('data-climate='),'Cartes climatiques non reliees');
+assert(garden90.includes('class="grid-overlay"'),'Grille 3x4 introuvable');
+assert(!garden90.includes('IMAGES.garden'),'Ancien fond decoratif restaure par erreur');
+assert(!garden90.includes('garden-life-meter'),'Fausse jauge de croissance restauree');
+assert(garden90.includes('cases occupées sur 12'),'Compteur explicite perdu');
+assert(garden90.includes('Placer</button>')&&garden90.includes('Observer</button>'),'Modes de jeu perdus');
+assert(!finishCSS.includes('overflow-y:scroll'),'Defilement vertical introduit par erreur');
+assert(finishCSS.includes('prefers-reduced-motion'),'Animations sans controle de mouvement');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
