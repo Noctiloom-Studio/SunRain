@@ -326,3 +326,9 @@
  .garden-finished .garden-organism{gap:2px;padding:3px 2px}
  .garden-finished .garden-window .window-title{font-size:9px}
 }
+
+/* v0.9.1 — Compteur hors grille : aucun recouvrement de case. */
+.garden-finished .garden-occupancy{flex:0 0 17px;min-height:17px;display:flex;justify-content:space-between;align-items:center;padding:0 6px;background:#0a2835;border:1px solid #376d79;border-radius:3px;color:#9bbdc6;font:500 10px/1 ui-sans-serif,system-ui,sans-serif}
+.garden-finished .garden-occupancy b{color:#c5f3dd;font:700 10px/1 ui-monospace,monospace}
+.garden-finished .garden-window .seed-pop{display:none!important}
+@media(max-height:600px){.garden-finished .garden-occupancy{flex-basis:14px;min-height:14px;font-size:9px}.garden-finished .garden-occupancy b{font-size:9px}}
