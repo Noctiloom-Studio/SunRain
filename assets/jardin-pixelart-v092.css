@@ -1,0 +1,141 @@
+/* SUNRAIN 0.9.2 — Finitions pixel art HD, exclusivement sur le Jardin T-01.
+   Visuels issus des maquettes approuvées, détourage et microanimations sans décor rajouté. */
+
+/* Pictogrammes à pixels nets, mêmes gabarits et couleurs que la maquette. */
+.garden-finished .garden-pixel-icon{
+ display:block;flex:0 0 auto;width:clamp(18px,4.9vw,23px);height:clamp(18px,4.9vw,23px);
+ overflow:visible;shape-rendering:crispEdges;
+ filter:drop-shadow(0 1px 0 #03121d);
+}
+.garden-finished .garden-climate-stat .garden-pixel-icon{
+ width:clamp(17px,5vw,23px);height:clamp(17px,5vw,23px);
+ filter:drop-shadow(0 0 3px #6bc7c044);
+}
+.garden-finished .garden-subnav .garden-pixel-icon{
+ width:clamp(16px,4.7vw,21px);height:clamp(16px,4.7vw,21px);
+}
+.garden-finished .garden-mode-bar .garden-pixel-icon{
+ width:clamp(17px,4.8vw,23px);height:clamp(17px,4.8vw,23px);
+}
+.garden-finished .garden-actions-three .garden-analyze .garden-pixel-icon{
+ filter:drop-shadow(0 0 3px #66bbef77);
+}
+
+/* Silhouettes : le SVG masque réellement le fond des anciens portraits.
+   Les formes sont détourées sur pixels source, aucun cadre/texte intégré. */
+.garden-finished .garden-organism-portrait{
+ display:block;position:relative;
+ background:
+  radial-gradient(ellipse at 50% 85%,#184d43 0%,#0b2f39 36%,#061827 90%)!important;
+ border:1px solid #326e75!important;isolation:isolate;
+}
+.garden-finished .garden-organism-portrait:before{
+ content:"";position:absolute;left:4px;right:4px;bottom:8%;height:14%;
+ border-radius:50%;background:#5aca9222;filter:blur(6px);pointer-events:none;
+}
+.garden-finished .garden-organism-portrait .garden-sprite{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ max-height:none;object-fit:contain;
+ overflow:visible;image-rendering:pixelated;
+ filter:drop-shadow(0 2px 2px #000c);
+ transform-origin:50% 85%;
+ pointer-events:none;
+}
+.garden-finished .garden-organism-portrait .garden-sprite-fallback{
+ object-fit:contain;object-position:center 35%;
+}
+.garden-finished .garden-organism[data-status="locked"] .garden-sprite{
+ opacity:.3;filter:grayscale(1) brightness(.55);
+ animation:none!important;
+}
+.garden-finished .garden-organism[data-status="locked"] .garden-organism-portrait:before{display:none}
+.garden-finished .garden-organism.active .garden-organism-portrait{
+ border-color:#87edbd!important;box-shadow:inset 0 0 0 1px #3eae8e44,0 0 7px #4bdbaa36;
+}
+.garden-finished .garden-organism .garden-sprite-unknown{
+ display:grid;place-items:center;width:100%;height:100%;font:bold 26px/1 ui-monospace,monospace;
+ color:#7894a0;text-shadow:0 1px 6px #31526e;
+}
+
+/* Grille : le sprite transparent ne cache plus le contour de sa case. */
+.garden-finished .garden-window .grid-plot{
+ display:grid;place-items:center;isolation:isolate;overflow:hidden;
+}
+.garden-finished .garden-window .grid-plot .garden-sprite{
+ width:90%;height:90%;max-height:none;
+ display:block;overflow:visible;image-rendering:pixelated;pointer-events:none;
+ transform-origin:50% 86%;
+ filter:drop-shadow(0 1px 2px #06181bd4);
+}
+.garden-finished .garden-window .placed-dot{
+ display:grid;place-items:center;
+ width:clamp(35px,9.7vw,45px);height:clamp(35px,9.7vw,45px);
+ margin-left:calc(clamp(35px,9.7vw,45px)/-2);
+ margin-top:calc(clamp(35px,9.7vw,45px)/-2);
+ background:transparent!important;border:0!important;
+ box-shadow:none!important;overflow:visible;
+}
+.garden-finished .garden-window .placed-dot .garden-sprite{
+ width:118%;height:118%;
+ display:block;overflow:visible;image-rendering:pixelated;
+ transform-origin:50% 86%;
+ filter:drop-shadow(0 2px 3px #020f17ec) drop-shadow(0 0 5px #92dc9c2a);
+}
+
+/* Images biologiques animées par type, sans déplacement de leurs cases.
+   Animation volontairement pixellisée / discrète. */
+@keyframes garden92-sway{
+ 0%,100%{transform:translateX(0) rotate(0)}
+ 25%{transform:translateX(-1px) rotate(-1deg)}
+ 75%{transform:translateX(1px) rotate(1deg)}
+}
+@keyframes garden92-fern{
+ 0%,100%{transform:translateX(0) rotate(-1deg)}
+ 50%{transform:translateX(1px) rotate(1.2deg)}
+}
+@keyframes garden92-fungi{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-1px) scale(1.015)}
+}
+@keyframes garden92-crawl{
+ 0%,100%{transform:translateX(-1px) translateY(0)}
+ 50%{transform:translateX(1px) translateY(-1px)}
+}
+@keyframes garden92-spring{
+ 0%,35%,100%{transform:translateY(0)}
+ 40%,50%{transform:translateY(-2px)}
+ 55%,65%{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .garden-finished .garden-sprite-moss,.garden-finished .garden-sprite-algae{
+  animation:garden92-sway 5.4s steps(5,end) infinite;
+ }
+ .garden-finished .garden-sprite-fern{
+  animation:garden92-fern 6.2s steps(6,end) infinite;
+ }
+ .garden-finished .garden-sprite-fungus{
+  animation:garden92-fungi 7.4s steps(4,end) infinite;
+ }
+ .garden-finished .garden-sprite-snail{
+  animation:garden92-crawl 8.5s steps(4,end) infinite;
+ }
+ .garden-finished .garden-sprite-springtail{
+  animation:garden92-spring 4.1s steps(5,end) infinite;
+ }
+ .garden-finished .garden-organism.active .garden-sprite{
+  filter:drop-shadow(0 2px 2px #0009) drop-shadow(0 0 4px #71edba74);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .garden-finished .garden-sprite{animation:none!important;transform:none!important;transition:none!important}
+}
+
+/* Ne pas sacrifier la lisibilité ni agrandir les zones fixes sur mobile. */
+@media(max-height:730px){
+ .garden-finished .garden-organism-portrait .garden-sprite{height:100%}
+ .garden-finished .garden-climate-stat .garden-pixel-icon{width:18px;height:18px}
+}
+@media(max-width:345px){
+ .garden-finished .garden-subnav .garden-pixel-icon{width:16px;height:16px}
+ .garden-finished .garden-actions-three .garden-pixel-icon{width:17px;height:17px}
+}
