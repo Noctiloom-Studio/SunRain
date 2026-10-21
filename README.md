@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.9.3 — icônes HD des cinq vues et animation du Jardin T-01**
+**Prototype interactif v0.9.4 — pictogrammes détaillés de la maquette**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.9.3**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.9.4**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,10 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.9.4 — Icônes redessinées à la taille de la maquette
+
+Les pictogrammes des cinq vues sont redessinés sur une grille transparente de 32 × 32 unités avec plusieurs tons, contours et détails propres à leur fonction : maison, antenne, plantule, globe, livre, ressources, modules, climat, scanner et catégories biologiques. Leur taille à l'écran augmente dans les en-têtes, boutons et navigation, sans agrandir les zones de commande ni réintroduire le défilement. Les silhouettes ne reprennent plus les petites formes monochromes du prototype.
 
 ## v0.9.3 — Ajustements à la maquette des cinq vues
 
