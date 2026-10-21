@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.9.1 — finition graphique du Jardin T-01**
+**Prototype interactif v0.9.2 — pictogrammes HD et organismes animés du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.9.1**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.9.2**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,19 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.9.2 — Jardin pixel art 2D HD (écran Jardin exclusivement)
+
+L'écran **Jardin T-01** est la seule interface modifiée. **Aucune refonte des quatre autres écrans** avant validation finale du Jardin.
+
+- Icônes dessinées en mosaïques de pixels 2D (18 pictogrammes : climat, onglets, modes, analyse, en-tête, ressources, barre inférieure du Jardin). Palette inspirée des dernières maquettes : bleu glacé, cyan, vert botanique et ambre.
+- Six illustrations biologiques existantes détournées par masques de luminance dédiés, sans réexport destructif des illustrations sources : mousse, fougère, mycélium, collembole, escargot, algue. Les fonds et les textes qui faisaient partie des anciennes images ne s'affichent plus sur les cartes et dans les cases.
+- Microanimations CSS distinctes suivant l'espèce, avec pas d'animation si « réduire les animations » est activé.
+- Aucun changement des mécaniques, du stockage, de la grille 3 × 4, du compteur hors cases, des réglages, du journal d'action ou de la hauteur de la navigation.
+- Assets de finition regroupés dans `assets/jardin-pixelart-v092.js` et `assets/jardin-pixelart-v092.css`. Les sprites continuent de fonctionner hors ligne sur Android.
+- Dans les portraits d'espèces non illustrées, afficher une silhouette inconnue plutôt qu'une fausse image de mousse.
+
+**Limite actuelle :** il s'agit de microanimations de silhouettes, pas encore de feuilles d'animation image par image ; l'amélioration reste volontairement discrète jusqu'à la validation des sprites.
 
 ## v0.9.1 — Ergonomie et compte rendu du Jardin
 
