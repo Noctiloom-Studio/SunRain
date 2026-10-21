@@ -110,6 +110,7 @@ body{background:radial-gradient(ellipse at 50% 4%,#153448,#030b13 64%);}
 <link rel="stylesheet" href="./assets/maquettes-v060.css"/>
 <link rel="stylesheet" href="./assets/jardin-simplifie-v070.css"/>
 <link rel="stylesheet" href="./assets/interfaces-epurees-v080.css"/>
+<link rel="stylesheet" href="./assets/jardin-finition-v090.css"/>
 </head>
 <body><div id="root"></div>
 <script>
@@ -163,17 +164,18 @@ function gardenDashboard(){
  const humidity={seche:'30 %',moderee:'55 %',humide:'70 %'}[state.humidity]||'55 %';
  const phase=state.light==='nuit'?'Nuit':'Jour';
  const envRow=[
-  ['sun','#f1b865','Temp.',temperature],
-  ['water','#73d6fa','Humidité',humidity],
-  ['sun','#e8bf6e','Lumière',state.light==='nuit'?'Faible':'Modérée'],
-  ['radio','#85d9df','Période',phase]
- ].map(([symbol,color,name,value])=>`<button class="garden-climate-stat" type="button" data-action="garden-tab" data-id="climate" aria-label="Modifier ${name} : ${value}">${icon(symbol,color,18)}<span class="garden-climate-copy"><small>${name}</small><b>${value}</b></span></button>`).join('');
+  ['sun','#f1b865','Temp.',temperature,'temperature'],
+  ['water','#73d6fa','Humidité',humidity,'humidity'],
+  ['sun','#e8bf6e','Lumière',state.light==='nuit'?'Faible':'Modérée','light'],
+  ['radio','#85d9df','Période',phase,'period']
+ ].map(([symbol,color,name,value,kind])=>`<button class="garden-climate-stat" data-climate="${kind}" type="button" data-action="garden-tab" data-id="climate" aria-label="Modifier ${name} : ${value}">${icon(symbol,color,18)}<span class="garden-climate-copy"><small>${name}</small><b>${value}</b></span></button>`).join('');
  const slots=state.edit
   ?`<div class="grid-overlay">${state.cells.map((id,i)=>`<button class="grid-plot ${id?'selected':''}" data-action="plot" data-slot="${i}" aria-label="Case ${i+1} : ${id?SPECIES[id].name:'vide'}">${id?`<img class="mini" src="${getAsset(SPECIES[id].img)}" alt=""/>`:''}</button>`).join('')}</div>`
   :state.cells.map((id,i)=>id?`<span class="placed-dot" style="left:${6+((i%3)+.5)*(88/3)}%;top:${19+(Math.floor(i/3)+.5)*(73/4)}%" title="${SPECIES[id].name}"><img src="${getAsset(SPECIES[id].img)}" alt=""/></span>`:'').join('');
  const entries=organisms.slice(speciesPage*4,speciesPage*4+4).map(id=>{
   const sp=SPECIES[id],available=has(id),number=state.cells.filter(x=>x===id).length;
-  return `<button data-action="choose" data-id="${id}" class="garden-organism ${available&&state.edit&&state.chosen===id?'active':''} ${!available?'locked':''}" aria-pressed="${state.chosen===id?'true':'false'}"><span class="garden-organism-portrait"><img src="${getAsset(sp.img)}" alt=""/></span><small>${available?sp.name:'???'}</small><span class="garden-count">${!available?'À découvrir':sp.group==='faunique'?'Faune · à venir':number?`${number} placé${number>1?'s':''}`:'Non placé'}</span></button>`;
+  const status=!available?'locked':sp.group==='faunique'?'fauna':number?'placed':'available';
+  return `<button data-action="choose" data-id="${id}" data-status="${status}" class="garden-organism ${available&&state.edit&&state.chosen===id?'active':''} ${!available?'locked':''}" aria-pressed="${state.chosen===id?'true':'false'}"><span class="garden-organism-portrait"><img src="${getAsset(sp.img)}" alt=""/></span><small>${available?sp.name:'???'}</small><span class="garden-count">${!available?'À découvrir':sp.group==='faunique'?'Faune · à venir':number?`${number} placé${number>1?'s':''}`:'Non placé'}</span></button>`;
  }).join('');
  const card=tab==='climate'
  ? `<div class="garden-conditions"><div class="garden-conditions-grid"><label>Humidité<select id="humidity"><option value="seche" ${state.humidity==='seche'?'selected':''}>Sèche</option><option value="moderee" ${state.humidity==='moderee'?'selected':''}>Moyenne</option><option value="humide" ${state.humidity==='humide'?'selected':''}>Élevée</option></select></label><label>Température<select id="temperature"><option value="fraiche" ${state.temperature==='fraiche'?'selected':''}>Fraîche</option><option value="temperee" ${state.temperature==='temperee'?'selected':''}>Tempérée</option><option value="chaude" ${state.temperature==='chaude'?'selected':''}>Chaude</option></select></label><label>Période<select id="light"><option value="jour" ${state.light==='jour'?'selected':''}>Jour (modéré)</option><option value="nuit" ${state.light==='nuit'?'selected':''}>Nuit (faible)</option></select></label></div><p class="garden-conditions-note">Simulation libre, sans pénalité.</p></div>`
@@ -184,16 +186,20 @@ function gardenDashboard(){
  :`<div class="garden-collection"><button class="garden-page-arrow" data-action="garden-page" data-id="${speciesPage-1}" ${speciesPage===0?'disabled':''} aria-label="Organismes précédents">‹</button><div class="garden-collection-items">${entries}</div><button class="garden-page-arrow" data-action="garden-page" data-id="${speciesPage+1}" ${speciesPage===Math.ceil(organisms.length/4)-1?'disabled':''} aria-label="Organismes suivants">›</button></div>`;
  const tabs=[['species','Organismes','biomass'],['substrate','Substrat','earth'],['climate','Conditions','gear']]
  .map(([id,label,glyph])=>`<button type="button" data-action="garden-tab" data-id="${id}" class="${tab===id?'active':''}" aria-pressed="${tab===id?'true':'false'}">${icon(glyph,'#8fdac9',17)}<span>${label}</span></button>`).join('');
- return `<div class="dashboard-main dashboard-garden garden-v05 garden-simple">
+ return `<div class="dashboard-main dashboard-garden garden-v05 garden-simple garden-finished">
  <section class="garden-canvas" aria-label="Terrarium T-01">
-   <div class="garden-window ${state.light==='nuit'?'night':''} ${state.humidity==='seche'?'dry':''}">
-    <div class="garden-decor-empty" aria-label="Emplacement du décor du terrarium, à définir"></div>
+   <div class="garden-window ${state.light==='nuit'?'night':''} ${state.humidity==='seche'?'dry':''} ${state.humidity==='humide'?'humid':''}">
+    <div class="garden-decor-empty" aria-label="Emplacement du futur décor du terrarium"></div>
+    <div class="garden-glass" aria-hidden="true"></div>
+    <span class="garden-lightbar" aria-hidden="true"></span>
     ${state.edit||state.cells.some(Boolean)?'':`<div class="garden-placeholder"><span class="corners"></span><b>TERRARIUM VIDE</b><small>${state.unlocked.length?'Choisissez une espèce pour commencer':'Découvrez des espèces au Scanner'}</small></div>`}
     <div class="rainlights"></div>
     <span class="window-title">${state.edit?(has(state.chosen)?`À PLACER : ${SPECIES[state.chosen].name}`:'CHOISISSEZ UNE ESPÈCE DÉCOUVERTE'):'OBSERVATION · GRILLE MASQUÉE'}</span>
     ${slots}
     <span class="seed-pop" aria-label="${planted} cases occupées sur 12">${planted}/12 cases</span>
    </div>
+   <span class="garden-bezel-corner tl" aria-hidden="true"></span><span class="garden-bezel-corner tr" aria-hidden="true"></span>
+   <span class="garden-bezel-corner bl" aria-hidden="true"></span><span class="garden-bezel-corner br" aria-hidden="true"></span>
  </section>
  <section class="garden-climate-bar" aria-label="Conditions biologiques">${envRow}</section>
  <nav class="garden-subnav" aria-label="Rubriques du Jardin">${tabs}</nav>
