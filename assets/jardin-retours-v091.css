@@ -1,0 +1,130 @@
+/* SUNRAIN v0.9.1 — ergonomie Jardin : repères sans collision,
+   troisième commande Analyser et compte-rendu intégré. */
+
+/* Le compteur s'affiche dans le bandeau supérieur, hors des 12 cases. */
+.garden-finished .garden-window .seed-pop{
+ top:11px!important;
+ bottom:auto!important;
+ right:13px!important;
+ padding:3px 6px;
+ z-index:6;
+ background:#082936ef;
+ border:1px solid #4e9e97;
+ color:#d3f7eb;
+ font:700 clamp(9px,2.45vw,11px)/1.15 ui-monospace,monospace;
+ letter-spacing:0;
+ white-space:nowrap;
+}
+.garden-finished .garden-window .window-title{
+ max-width:calc(100% - 117px);
+ padding:3px 5px;
+}
+.garden-finished .garden-window .grid-overlay{
+ top:19%;
+ bottom:8%;
+}
+
+/* Nouveau journal d'actions permanent, directement dans la page. */
+.garden-finished .garden-feedback{
+ flex:0 0 clamp(24px,3.8dvh,30px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+ min-height:0;
+ padding:3px 8px;
+ border:1px solid #356a79;
+ border-left:3px solid #5ca4a8;
+ border-radius:5px;
+ background:linear-gradient(90deg,#0c2938,#082332 75%);
+ color:#b9d5d6;
+ font:500 clamp(10px,2.6vw,12px)/1.15 ui-sans-serif,system-ui,sans-serif;
+ white-space:normal;
+ text-wrap:balance;
+ text-align:center;
+ overflow:hidden;
+ box-shadow:inset 0 1px 0 #a0d7d115;
+}
+.garden-finished .garden-feedback.has-message{
+ border-left-color:#69dfb1;
+ color:#d5f8e8;
+ background:linear-gradient(90deg,#10403e,#0a2838 80%);
+}
+
+/* Trois actions au même niveau, aucun bouton flottant supplémentaire. */
+.garden-finished .garden-mode-bar.garden-actions-three{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:clamp(4px,1.6vw,7px);
+}
+.garden-finished .garden-actions-three button{
+ width:100%;
+ min-width:0;
+ min-height:40px;
+ padding:4px 3px;
+ gap:clamp(3px,1.2vw,6px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:clamp(10px,2.75vw,13px);
+ white-space:nowrap;
+}
+.garden-finished .garden-actions-three .garden-analyze{
+ border-color:#438aa1;
+ background:linear-gradient(#124657,#0b3045);
+}
+.garden-finished .garden-actions-three .garden-analyze:not(:disabled):active{
+ background:#1d6672;
+}
+.garden-finished .garden-actions-three .garden-analyze:disabled{
+ opacity:.46;
+ filter:saturate(.65);
+ cursor:default;
+}
+.garden-finished .garden-actions-three .garden-analyze span{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:1px;
+ line-height:1.05;
+}
+.garden-finished .garden-actions-three .garden-analyze small{
+ color:#7fd8c9;
+ font:600 clamp(9px,2.25vw,10px)/1.1 ui-sans-serif,system-ui;
+ letter-spacing:0;
+}
+.garden-finished .garden-actions-three button .px-icon{
+ flex:0 0 auto;
+ width:clamp(15px,4.4vw,19px)!important;
+ height:clamp(15px,4.4vw,19px)!important;
+}
+
+/* Le 3e bouton étant permanent, l'ancien panneau Infos se limite aux conseils. */
+.garden-finished .garden-inspection{
+ text-align:left;
+ padding:3px 5px;
+}
+.garden-finished .garden-inspection p{
+ margin:0;
+ display:-webkit-box;
+ -webkit-line-clamp:4;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
+}
+
+/* Les formats très compacts reçoivent toujours des informations lisibles. */
+@media(max-height:730px){
+ .garden-finished .garden-feedback{flex-basis:24px;padding:2px 5px;font-size:10px}
+ .garden-finished .garden-window .seed-pop{top:8px!important;right:9px!important;font-size:9px}
+ .garden-finished .garden-window .window-title{max-width:calc(100% - 112px)}
+}
+@media(max-height:600px){
+ .garden-finished .garden-feedback{flex-basis:20px;font-size:9px;padding:1px 4px}
+ .garden-finished .garden-window .seed-pop{top:5px!important;right:7px!important;padding:2px 4px;font-size:8px}
+ .garden-finished .garden-window .window-title{top:5px;left:7px;max-width:calc(100% - 100px);padding:2px 4px}
+ .garden-finished .garden-actions-three button{min-height:35px;gap:3px}
+ .garden-finished .garden-actions-three .garden-analyze small{font-size:8px}
+}
+@media(max-width:345px){
+ .garden-finished .garden-actions-three button{font-size:10px;padding:3px 2px}
+ .garden-finished .garden-actions-three .garden-analyze span{align-items:flex-start}
+}
