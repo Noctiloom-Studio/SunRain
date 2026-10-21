@@ -144,6 +144,8 @@ assert(garden90.includes('class="grid-overlay"'),'Grille 3x4 introuvable');
 assert(!garden90.includes('IMAGES.garden'),'Ancien fond decoratif restaure par erreur');
 assert(!garden90.includes('garden-life-meter'),'Fausse jauge de croissance restauree');
 assert(garden90.includes('cases occupées sur 12'),'Compteur explicite perdu');
+assert(garden90.includes('class="garden-occupancy"'),'Compteur hors grille absent');
+assert(!garden90.includes('class="seed-pop"'),'Compteur masque encore une case de plantation');
 assert(garden90.includes('<span>Placer</span></button>')&&garden90.includes('<span>Observer</span></button>'),'Modes de jeu perdus');
 assert(!finishCSS.includes('overflow-y:scroll'),'Defilement vertical introduit par erreur');
 assert(finishCSS.includes('prefers-reduced-motion'),'Animations sans controle de mouvement');
