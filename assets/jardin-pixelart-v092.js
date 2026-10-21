@@ -32,5 +32,5 @@ function gardenSprite(id,uid){
   :(id==='snail'||id==='springtail')
   ?gardenAnimalFrames(id,w,h,asset,maskId)
   :`</defs><image x="0" y="0" width="${w}" height="${h}" href="${asset}" mask="url(#${maskId})" style="image-rendering:pixelated"/>`;
- return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/></mask>${id==='fern'?`<clipPath id="${maskId}-clean"><path d="M0 0 H74 V22 H${w} V${h} H0 Z"/></clipPath>`:''}${frames}</svg>`;
+ return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/></mask>${id==='fern'?`<clipPath id="${maskId}-clean"><path d="M0 0 H78 V31 H${w} V${h} H0 Z"/></clipPath>`:''}${frames}</svg>`;
 }
