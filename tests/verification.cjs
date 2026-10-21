@@ -46,7 +46,7 @@ assert(html.includes("if(section==='garden')return gardenDashboard()"), 'Le Jard
 assert(html.includes("case 'garden-tab':"), 'Onglets du Jardin non connectes');
 assert(html.includes('class="garden-climate-bar"'), 'Barre climatique permanente manquante');
 assert(html.includes('class="garden-subnav"'), 'Sous-navigation du Jardin manquante');
-assert(html.includes('class="garden-mode-bar"'), 'Modes Observer/Editer manquants');
+assert(html.includes('class="garden-mode-bar garden-actions-three"'), 'Modes Placer/Observer/Analyser manquants');
 assert(html.includes('class="grid-overlay"'), 'Grille de plantation 3x4 manquante');
 assert(html.includes('assets/jardin-v05.css'), 'Style du Jardin absent dans le HTML');
 const gardenCssPath=path.join(root,'assets','jardin-v05.css');
@@ -102,7 +102,7 @@ for(const rule of ['.garden-placeholder','.garden-organism-portrait','.garden-cl
 assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide superposee aux plantes');
 const gardenReadable=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
 assert(!gardenReadable.includes('garden-life-meter'), 'La fausse jauge de croissance est encore presente');
-for (const label of ['À découvrir','Non placé','À venir','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Analyser les cultures']) {
+for (const label of ['À découvrir','Non placé','À venir','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Conseils de culture']) {
  assert(gardenReadable.includes(label), 'Information utile au joueur manquante : '+label);
 }
 assert(gardenReadable.includes('cases occupées sur 12'), 'Compteur des cases non explicite');
@@ -144,7 +144,7 @@ assert(garden90.includes('class="grid-overlay"'),'Grille 3x4 introuvable');
 assert(!garden90.includes('IMAGES.garden'),'Ancien fond decoratif restaure par erreur');
 assert(!garden90.includes('garden-life-meter'),'Fausse jauge de croissance restauree');
 assert(garden90.includes('cases occupées sur 12'),'Compteur explicite perdu');
-assert(garden90.includes('Placer</button>')&&garden90.includes('Observer</button>'),'Modes de jeu perdus');
+assert(garden90.includes('<span>Placer</span></button>')&&garden90.includes('<span>Observer</span></button>'),'Modes de jeu perdus');
 assert(!finishCSS.includes('overflow-y:scroll'),'Defilement vertical introduit par erreur');
 assert(finishCSS.includes('prefers-reduced-motion'),'Animations sans controle de mouvement');
 
