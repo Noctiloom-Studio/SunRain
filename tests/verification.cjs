@@ -147,6 +147,27 @@ assert(garden90.includes('cases occupées sur 12'),'Compteur explicite perdu');
 assert(garden90.includes('Placer</button>')&&garden90.includes('Observer</button>'),'Modes de jeu perdus');
 assert(!finishCSS.includes('overflow-y:scroll'),'Defilement vertical introduit par erreur');
 assert(finishCSS.includes('prefers-reduced-motion'),'Animations sans controle de mouvement');
+
+// SUNRAIN v0.9.1 : retours UX sur temperature, compteur et analyse.
+const jardin91CssPath=path.join(root,'assets','jardin-retours-v091.css');
+assert(fs.existsSync(jardin91CssPath),'Feuille correctrice Jardin absente');
+assert(html.includes('assets/jardin-retours-v091.css'),'CSS v0.9.1 non charge');
+const jardin91Css=fs.readFileSync(jardin91CssPath,'utf8');
+for(const rule of ['.garden-window .seed-pop','.garden-feedback','.garden-actions-three','.garden-analyze']){
+ assert(jardin91Css.includes(rule),'Regle Jardin 0.9.1 absente : '+rule);
+}
+assert(html.includes("thermometer:['001110000'"),'Pictogramme de thermometre manquant');
+const jardin91=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
+assert(jardin91.includes("['thermometer','#f1b865','Temp.'"),'Temperature encore affichee avec l icone du soleil');
+assert(jardin91.includes("['sun','#e8bf6e','Lumière'"),'Icône de lumiere non conservee');
+assert(jardin91.includes('class="garden-feedback" id="garden-feedback"'),'Zone de retour des actions absente');
+assert(jardin91.includes('garden-mode-bar garden-actions-three'),'Trois commandes absentes');
+assert(jardin91.includes('data-action="inspect"'),'Analyse absente des boutons permanents');
+assert(jardin91.includes('+2 données'),'Gain de l analyse non affiche');
+assert(jardin91.includes('aria-label="${planted} cases occupées sur 12"'),'Compteur des cases modifie');
+assert(!jardin91.includes('Observer les cultures · +2 données'),'Ancien bouton d analyse conserve');
+assert(html.includes("if(state.screen==='garden'){\n  gardenFeedback=msg;"),'Notifications Jardin toujours flottantes');
+assert(html.includes("case 'inspect':if(!state.cells.some(Boolean))"),'Analyse sans cultures non protegee');
 assert(fs.existsSync(path.join(root, 'assets', 'sunrain-icon.svg')));
 new vm.Script(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'));
 console.log('SUNRAIN : syntaxe JavaScript, 5 écrans et images intégrées vérifiés.');
