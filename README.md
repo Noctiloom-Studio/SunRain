@@ -1,10 +1,10 @@
 # SUNRAIN
 
-**Prototype interactif v0.8.1 — première refonte du Jardin T-01**
+**Prototype interactif v0.8.2 — première refonte du Jardin T-01**
 
 SUNRAIN est un jeu de restauration biologique et d'exploration scientifique se déroulant après une transformation profonde de la Terre. Depuis la station orbitale **ARCHE-07**, le joueur reconstitue des archives génétiques, étudie des cultures et communique avec le **Refuge 12**.
 
-Le dépôt contient le prototype **v0.8.1**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
+Le dépôt contient le prototype **v0.8.2**, cinq vues plein écran et une application Android hors ligne. Le Jardin T-01 a été recomposé d'après sa maquette de référence ; les quatre autres vues restent à harmoniser progressivement.
 
 ## Tester immédiatement dans un navigateur
 
@@ -21,6 +21,19 @@ Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucu
 Depuis la v0.4.1, les cinq écrans tiennent dans la zone visible du téléphone, sans scrolling vertical. Les **onglets internes** donnent accès aux commandes et informations secondaires : Modules/Journal, Fréquences/Archives, Organismes/Climat/Analyses, Contrat/Mara/Exploration, Collection/Fiche BIO/Archives. La v0.4.2 agrandit les organismes en proposant **quatre vignettes par page** dans le Jardin et le Codex.
 
 La WebView Android prend en charge les marges de sécurité des appareils à encoche. La refonte de certains assets graphiques n'est pas encore complète ; les maquettes artistiques validées restent notre référence.
+
+## v0.8.2 — Clarification des textes du Jardin
+
+Le Jardin conserve exactement sa disposition épurée. Les explications tiennent dans les zones déjà prévues, sans ajouter de panneau, d'image ni de scrolling :
+
+- **Placer / Observer** distinguent immédiatement les deux modes. Quand le placement est actif, le terrarium précise quelle espèce est sélectionnée ou invite à découvrir un organisme.
+- **0/12 cases** explique clairement que le chiffre compte les emplacements occupés, et non le nombre d'animaux.
+- **Non placé, 2 placés, À découvrir, Faune · à venir** distinguent les organismes identifiés, présents dans le terrarium, inconnus et les petites créatures non encore jouables.
+- La **fausse jauge verte de croissance** est retirée : elle ne représentait aucune mécanique réelle.
+- **Période : Jour/Nuit** remplace l'ambigu « Cycle » (l'éclairage suit le choix manuel). La commande d'observation scientifique est nommée **Analyser les cultures**, pour ne pas la confondre avec le mode Observer.
+- Les textes provisoires de développement sont remplacés par des indications utiles pour le joueur : « Terrarium vide », « Découvrez des espèces au Scanner », etc.
+
+Les règles du jeu et le format des sauvegardes restent inchangés.
 
 ## v0.8.0 — Les cinq vues épurées
 
