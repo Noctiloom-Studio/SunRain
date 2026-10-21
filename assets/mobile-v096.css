@@ -19,6 +19,24 @@
 .nav .nav-btn{min-height:60px;gap:3px}
 .nav .nav-btn span{font:600 12px/1.1 ui-sans-serif,system-ui,sans-serif}
 .nav .nav-btn .sunrain-icon{width:27px;height:27px}
+/* Cinq pictogrammes peints sur une planche transparente commune. */
+.nav .nav-btn>.sunrain-icon,.header .back-title>.sunrain-icon{display:none}
+.nav .nav-btn:before,.header .back-title:before{
+ content:"";display:block;flex:0 0 auto;width:40px;height:40px;
+ background-image:url('./nav-pixel-v096.webp');background-repeat:no-repeat;
+ background-size:500% auto;background-position-y:center;image-rendering:pixelated;
+}
+.nav .nav-btn:nth-child(1):before{background-position-x:0%}
+.nav .nav-btn:nth-child(2):before{background-position-x:25%}
+.nav .nav-btn:nth-child(3):before{background-position-x:50%}
+.nav .nav-btn:nth-child(4):before{background-position-x:75%}
+.nav .nav-btn:nth-child(5):before{background-position-x:100%}
+.header .back-title:before{width:34px;height:34px}
+.shell:has(.sr-base-simple) .header .back-title:before{background-position-x:0%}
+.shell:has(.sr-scan-simple) .header .back-title:before{background-position-x:25%}
+.shell:has(.garden-finished) .header .back-title:before{background-position-x:50%}
+.shell:has(.sr-earth-simple) .header .back-title:before{background-position-x:75%}
+.shell:has(.sr-codex-simple) .header .back-title:before{background-position-x:100%}
 
 /* Les décors occupent leur zone, sans bloquer les commandes. */
 .sr-simple>.simple-scene{background-image:linear-gradient(180deg,#04162611,#04162655),var(--scene)!important;background-size:cover!important;background-position:center!important}
