@@ -212,11 +212,12 @@ function gardenDashboard(){
     <div class="rainlights"></div>
     <span class="window-title">${state.edit?(has(state.chosen)?`À PLACER : ${SPECIES[state.chosen].name}`:'CHOISISSEZ UNE ESPÈCE DÉCOUVERTE'):'OBSERVATION · T-01'}</span>
     ${slots}
-    <span class="seed-pop" aria-label="${planted} cases occupées sur 12">${planted}/12 cases</span>
+    
    </div>
    <span class="garden-bezel-corner tl" aria-hidden="true"></span><span class="garden-bezel-corner tr" aria-hidden="true"></span>
    <span class="garden-bezel-corner bl" aria-hidden="true"></span><span class="garden-bezel-corner br" aria-hidden="true"></span>
  </section>
+ <div class="garden-occupancy" aria-label="${planted} cases occupées sur 12"><span>Occupation du terrarium</span><b>${planted}/12 cases</b></div>
  <section class="garden-climate-bar" aria-label="Conditions biologiques">${envRow}</section>
  <nav class="garden-subnav" aria-label="Rubriques du Jardin">${tabs}</nav>
  <section class="garden-selection" aria-live="polite">${card}</section>
