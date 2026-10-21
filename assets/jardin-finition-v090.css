@@ -1,0 +1,328 @@
+/* SUNRAIN v0.9.0 — Jardin T-01, habillage graphique de production.
+   Aucun nouveau décor illustré : le caisson reste volontairement vide.
+   La mise en page, les modes de jeu, les sauvegardes et la zone tactile sont conservés. */
+
+:root{
+  --j90-metal:#173949;
+  --j90-metal-dark:#071a28;
+  --j90-aqua:#76dcd4;
+  --j90-aqua-dim:#427e8d;
+  --j90-green:#83e0b0;
+  --j90-amber:#e8bb77;
+  --j90-white:#def5ee;
+}
+
+/* Finition du module, sans agrandir le header. */
+.shell:has(.garden-finished) .header{
+  background:linear-gradient(180deg,#061621 0%,#0a2938 95%);
+  box-shadow:inset 0 1px 0 #77c3c017,0 2px 0 #04111a;
+}
+.shell:has(.garden-finished) .header-sub{
+  background:linear-gradient(90deg,#0b283540,#092d382b);
+}
+.shell:has(.garden-finished) .back-title{
+  border-color:#4b8b98;
+  background:linear-gradient(145deg,#164353,#092535);
+  box-shadow:inset 0 1px 0 #99d4cb20,inset 0 -2px 0 #03141f;
+  border-radius:5px;
+}
+.shell:has(.garden-finished) .resource{
+  border-color:#33667a;
+  background:linear-gradient(160deg,#153d49,#092737 74%);
+  box-shadow:inset 0 1px 0 #ade9ce19,inset 0 -2px 0 #061c29;
+}
+.shell:has(.garden-finished) .garden-info-shortcut{
+  background:linear-gradient(145deg,#123b4b,#092434);
+  border:1px solid #4b8592;
+  box-shadow:inset 0 1px 0 #acd8cc18,0 1px 0 #020d13;
+}
+.shell:has(.garden-finished) .garden-info-shortcut:active{background:#16515b}
+
+/* Châssis extérieur, cadre technique et joint d'étanchéité. */
+.garden-finished>.garden-canvas{
+  border:2px solid #356c7a!important;
+  border-radius:8px!important;
+  background:linear-gradient(160deg,#284b56,#0e2e3b 17%,#061d2b 82%,#1c414f)!important;
+  box-shadow:
+    inset 0 0 0 1px #a3d4cd33,
+    inset 0 0 0 5px #082331,
+    inset 0 0 0 7px #326376aa,
+    0 2px 0 #06121d,
+    0 6px 15px #0008!important;
+}
+.garden-finished>.garden-canvas:before{
+  inset:8px!important;
+  border:1px solid #7ac7b359!important;
+  border-radius:3px;
+  box-shadow:inset 0 0 0 1px #0a2b3878;
+  pointer-events:none;
+  z-index:3;
+}
+.garden-finished .garden-window{
+  margin:0;
+  width:100%;
+  height:100%!important;
+  border-radius:6px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 52% 80%,#103d45 0%,#092a38 37%,#061825 88%)!important;
+}
+.garden-finished .garden-decor-empty{
+  background:transparent!important;
+}
+.garden-finished .garden-window.night{
+  background:radial-gradient(ellipse at 49% 76%,#102d40,#061a2b 58%,#040e1e 97%)!important;
+}
+.garden-finished .garden-window.dry{
+  background:radial-gradient(ellipse at 50% 84%,#323022,#11292e 40%,#061826 95%)!important;
+}
+.garden-finished .garden-window.night.dry{
+  background:radial-gradient(ellipse at 55% 80%,#222b33,#0a1b2d 50%,#050e1b 95%)!important;
+}
+.garden-finished .garden-window.humid:not(.night):not(.dry){
+  background:radial-gradient(ellipse at 49% 82%,#104342,#0b2e37 42%,#061a27 94%)!important;
+}
+
+/* Verre : gradients très légers, totalement indépendants de l'image et des zones de jeu. */
+.garden-finished .garden-glass{
+  position:absolute;inset:9px;z-index:2;pointer-events:none;border-radius:4px;
+  border-top:1px solid #a8d9d02b;border-left:1px solid #87c5d11a;
+  background:
+    linear-gradient(112deg,transparent 0%,#b3eff00a 12%,transparent 27%,transparent 69%,#6abacc08 86%,transparent),
+    linear-gradient(180deg,#b1f5e70b 0%,transparent 30%,transparent 78%,#020f1b52 100%);
+  box-shadow:inset 0 0 15px #55baba0c;
+}
+.garden-finished .garden-glass:after{
+  content:"";position:absolute;left:22%;right:22%;bottom:6px;height:1px;
+  background:linear-gradient(90deg,transparent,#75c9c42d,transparent);
+}
+.garden-finished .garden-lightbar{
+  pointer-events:none;position:absolute;z-index:2;left:22%;right:22%;top:7px;
+  height:2px;border-radius:50%;
+  background:linear-gradient(90deg,transparent,#7ce6cc70,#d7fff2a6,#7ce6cc70,transparent);
+  box-shadow:0 2px 12px #61d8b54a;
+  opacity:.78;
+}
+.garden-finished .garden-window.night .garden-lightbar{opacity:.27}
+.garden-finished .garden-window.dry .garden-lightbar{background:linear-gradient(90deg,transparent,#e2b07066,transparent)}
+.garden-finished .garden-bezel-corner{
+  position:absolute;z-index:7;pointer-events:none;width:19px;height:19px;
+  border:2px solid #6693a0;
+  filter:drop-shadow(0 1px 0 #05131c);
+}
+.garden-finished .garden-bezel-corner:after{
+  content:"";position:absolute;width:3px;height:3px;border:1px solid #4f8593;border-radius:50%;background:#102e3c;
+}
+.garden-finished .garden-bezel-corner.tl{top:3px;left:3px;border-right:0;border-bottom:0;border-radius:5px 0 0 0}
+.garden-finished .garden-bezel-corner.tl:after{top:4px;left:4px}
+.garden-finished .garden-bezel-corner.tr{top:3px;right:3px;border-left:0;border-bottom:0;border-radius:0 5px 0 0}
+.garden-finished .garden-bezel-corner.tr:after{top:4px;right:4px}
+.garden-finished .garden-bezel-corner.bl{bottom:3px;left:3px;border-right:0;border-top:0;border-radius:0 0 0 5px}
+.garden-finished .garden-bezel-corner.bl:after{bottom:4px;left:4px}
+.garden-finished .garden-bezel-corner.br{bottom:3px;right:3px;border-left:0;border-top:0;border-radius:0 0 5px 0}
+.garden-finished .garden-bezel-corner.br:after{bottom:4px;right:4px}
+.garden-finished .garden-window .window-title{
+  z-index:5;top:12px;left:13px;
+  border:1px solid #4c8993;color:#b0e5da;
+  background:#071f2ee8;
+  box-shadow:0 1px 0 #0c3b47,inset 0 1px 0 #9de6e815;
+  font-family:ui-sans-serif,system-ui,sans-serif;
+  font-size:clamp(9px,2.35vw,11px);
+  font-weight:700;letter-spacing:.4px;
+}
+.garden-finished .garden-window .seed-pop{
+  right:14px;bottom:12px;
+  background:#06292fdc;border:1px solid #4e9e97;
+  color:#c8f4e6;
+  box-shadow:inset 0 1px 0 #8ff8c628;
+  padding:4px 6px;border-radius:4px;
+  font-family:ui-monospace,monospace;letter-spacing:0;
+}
+.garden-finished .garden-placeholder{
+  color:#6db9c1;letter-spacing:.9px;
+  text-shadow:0 1px 3px #020e18;
+}
+.garden-finished .garden-placeholder .corners{border-color:#4c9daa70;opacity:.65}
+.garden-finished .garden-placeholder small{color:#7395a5}
+
+/* Les sprites restent au-dessus du verre, sans cadre qui masque les pixels. */
+.garden-finished .garden-window .placed-dot{z-index:4;border:1px solid #65ceb365!important;background:#061c2394!important;box-shadow:0 0 13px #5be8b022!important}
+.garden-finished .garden-window .grid-overlay{z-index:5;top:19%;bottom:8%}
+.garden-finished .garden-window .grid-plot{border:1px solid #78c6ad8d;background:#134f4836}
+.garden-finished .garden-window .grid-plot:focus-visible{outline:2px solid #e5c98e;outline-offset:-3px}
+.garden-finished .garden-window .grid-plot:active{background:#58e0b359}
+
+/* Mini-cartes climatiques, quatre colonnes préservées. */
+.garden-finished .garden-climate-stat{
+  border:1px solid #345e71!important;
+  background:linear-gradient(170deg,#113546 0%,#082532 85%)!important;
+  box-shadow:inset 0 1px 0 #a4f1df18,inset 0 -2px 0 #041a29,0 1px 0 #071723;
+  position:relative;overflow:hidden;
+}
+.garden-finished .garden-climate-stat:before{
+  content:"";position:absolute;top:0;left:26%;right:26%;height:1px;
+  background:linear-gradient(90deg,transparent,#72d4cd66,transparent);
+}
+.garden-finished .garden-climate-stat[data-climate="temperature"] .px-icon{filter:drop-shadow(0 0 3px #e9bb7655)}
+.garden-finished .garden-climate-stat[data-climate="humidity"] .px-icon{filter:drop-shadow(0 0 3px #75dcff55)}
+.garden-finished .garden-climate-stat[data-climate="light"] .px-icon{filter:drop-shadow(0 0 3px #f3cb7750)}
+.garden-finished .garden-climate-stat[data-climate="period"] .px-icon{filter:drop-shadow(0 0 3px #9ccfff55)}
+.garden-finished .garden-climate-copy small{color:#95b8c2;font-family:ui-sans-serif,system-ui,sans-serif;font-weight:500}
+.garden-finished .garden-climate-copy b{color:#e8faf5;font-family:ui-monospace,monospace;font-weight:700}
+.garden-finished .garden-climate-stat:active{background:#174c50!important}
+.garden-finished .garden-climate-stat:focus-visible{outline:2px solid var(--j90-amber);outline-offset:-2px}
+
+/* Onglets encastrés : état actif visible par la surface et non un gros halo. */
+.garden-finished .garden-subnav button{
+  border:1px solid #326b7a;
+  background:linear-gradient(180deg,#0b3041,#081e2d);
+  box-shadow:inset 0 1px 0 #a7d7d812,inset 0 -2px 0 #061624;
+  color:#b6cfd5;font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;
+}
+.garden-finished .garden-subnav button.active{
+  border-color:#63d9bd;background:linear-gradient(180deg,#155a58,#0b4548);
+  box-shadow:inset 0 2px 0 #a3f7d0,inset 0 -2px 0 #0a3136;
+  color:#e4fff5;
+}
+.garden-finished .garden-subnav button:active{transform:translateY(1px)}
+
+/* Banc d'organismes en métal sombre, quatre cartes au maximum. */
+.garden-finished .garden-selection{
+  background:linear-gradient(165deg,#0d2c3b,#071d2b 75%)!important;
+  border:1px solid #376d7b!important;
+  box-shadow:inset 0 1px 0 #a7e5d21e,inset 0 -2px 0 #051822,0 2px 5px #0005;
+}
+.garden-finished .garden-organism{
+  position:relative;overflow:hidden;
+  border:1px solid #3b7180!important;
+  border-radius:5px;
+  background:linear-gradient(165deg,#0d3442 0%,#082535 28%,#061b2b 100%)!important;
+  box-shadow:inset 0 1px 0 #c0ead51b,inset 0 -2px 0 #061524;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.garden-finished .garden-organism:before{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#81c7ce67,transparent);
+  pointer-events:none;
+}
+.garden-finished .garden-organism .garden-organism-portrait{
+  border:1px solid #316574;background:radial-gradient(ellipse at 50% 78%,#144a48,#061c2c 75%);
+  border-radius:3px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #061824;
+}
+.garden-finished .garden-organism .garden-organism-portrait img{
+  image-rendering:pixelated;filter:drop-shadow(0 2px 2px #020a14a8);
+}
+.garden-finished .garden-organism small{
+  font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;color:#e5f4ed;
+}
+.garden-finished .garden-organism .garden-count{
+  border-radius:3px;max-width:100%;padding:2px 4px;
+  background:#103b3ec9;border:1px solid #2e7772;
+  color:#a5eac5;font-family:ui-sans-serif,system-ui,sans-serif;
+  font-size:clamp(9px,2.2vw,10px);font-weight:600;white-space:nowrap;
+  text-overflow:ellipsis;overflow:hidden;flex:0 0 auto;
+}
+.garden-finished .garden-organism[data-status="placed"] .garden-count{
+  border-color:#448d6c;background:#154b3d;color:#d4ffe6;
+}
+.garden-finished .garden-organism[data-status="available"] .garden-count{
+  border-color:#346b77;background:#103343;color:#a8d7de;
+}
+.garden-finished .garden-organism[data-status="locked"]{
+  opacity:1;filter:none;
+  background:linear-gradient(#0b2633,#071824)!important;
+  border-color:#304d5d!important;
+}
+.garden-finished .garden-organism[data-status="locked"] .garden-organism-portrait img{
+  filter:brightness(.25) saturate(.15);opacity:.5;
+}
+.garden-finished .garden-organism[data-status="locked"] .garden-count{
+  background:#142a35;border-color:#365364;color:#9fb2be;
+}
+.garden-finished .garden-organism[data-status="fauna"] .garden-count{
+  background:#3d321e;border-color:#806a42;color:#e5c48c;
+}
+.garden-finished .garden-organism.active{
+  border-color:#76e9c7!important;
+  box-shadow:inset 0 1px 0 #aaf9d144,inset 0 -2px 0 #0e4f46,0 0 0 1px #6cebc270!important;
+  background:linear-gradient(155deg,#175453,#0c2c38)!important;
+}
+.garden-finished .garden-organism.active:after{
+  content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;
+  background:#9cffe0;box-shadow:0 0 5px #86f6c2;
+}
+.garden-finished .garden-organism:active{transform:translateY(1px)}
+.garden-finished .garden-organism:focus-visible{outline:2px solid #efd091;outline-offset:-3px}
+.garden-finished .garden-page-arrow{
+  color:#b1e9e3;background:linear-gradient(#143b4a,#0b2839);
+  border:1px solid #396e81;border-radius:4px;font-size:20px;
+  box-shadow:inset 0 1px 0 #7bc1c027;
+}
+.garden-finished .garden-page-arrow:disabled{opacity:.35}
+.garden-finished .garden-page-arrow:not(:disabled):active{background:#226165}
+
+/* Placer / Observer : une position claire et une commande active tactile. */
+.garden-finished .garden-mode-bar button{
+  min-height:40px;color:#b6d0d8;
+  border:1px solid #3d7183;background:linear-gradient(#10394a,#082333);
+  box-shadow:inset 0 1px 0 #c5f9e412,inset 0 -3px 0 #041b2b,0 1px 0 #04111a;
+  border-radius:5px;font-family:ui-sans-serif,system-ui,sans-serif;
+  font-weight:700;letter-spacing:.1px;
+}
+.garden-finished .garden-mode-bar button.primary{
+  color:#ecfff7;border-color:#7be9c5;
+  background:linear-gradient(#17746c,#0b4e51);
+  box-shadow:inset 0 2px 0 #b2fadd82,inset 0 -3px 0 #073a43,0 0 10px #1cae9133;
+}
+.garden-finished .garden-mode-bar button:active{transform:translateY(1px)}
+.garden-finished .garden-mode-bar button:focus-visible{outline:2px solid #f5d496;outline-offset:-3px}
+
+/* Selecteurs climatiques : boutons plus solides sans changer leurs valeurs. */
+.garden-finished .garden-conditions-grid select{
+  border:1px solid #498b91;border-radius:5px;
+  color:#e6f8ee;background:linear-gradient(#16404a,#0b2d3d);
+  box-shadow:inset 0 1px 0 #b1e8da27;
+  font-family:ui-sans-serif,system-ui,sans-serif;
+}
+.garden-finished .garden-conditions-grid select:focus-visible{
+  outline:2px solid #f2c986;outline-offset:1px;
+}
+.garden-finished .garden-substrate b,
+.garden-finished .garden-inspection b{color:#a8e7d7}
+
+/* Navigation globale : aucune modification de taille / position validée. */
+.shell:has(.garden-finished) .nav{border-top-color:#477f88}
+.shell:has(.garden-finished) .nav-btn.active{
+  background:linear-gradient(180deg,#155450,#0b363d);
+  color:#e5fff2;box-shadow:inset 0 2px 0 #77e6c0;
+}
+.shell:has(.garden-finished) .nav-btn:not(.active){color:#b2c7cf}
+
+/* Éclat discret, uniquement sur le module et si animations acceptées. */
+@keyframes garden90-breath{
+  0%,100%{opacity:.62}
+  50%{opacity:.83}
+}
+@media(prefers-reduced-motion:no-preference){
+  .garden-finished .garden-window:not(.night) .garden-lightbar{animation:garden90-breath 7s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .garden-finished .garden-organism,
+  .garden-finished .garden-mode-bar button,
+  .garden-finished .garden-subnav button{transition:none!important;animation:none!important}
+  .garden-finished .garden-lightbar{animation:none!important}
+}
+
+/* Téléphones compacts : préserver la surface des commandes. */
+@media(max-height:730px){
+ .garden-finished .garden-organism .garden-count{font-size:9px;padding:1px 3px}
+ .garden-finished .garden-window .window-title{top:9px;left:10px}
+ .garden-finished .garden-window .seed-pop{bottom:10px;right:9px}
+}
+@media(max-height:600px){
+ .garden-finished .garden-bezel-corner{width:14px;height:14px}
+ .garden-finished .garden-organism .garden-count{font-size:8px}
+ .garden-finished .garden-organism{gap:2px;padding:3px 2px}
+ .garden-finished .garden-window .window-title{font-size:9px}
+}
