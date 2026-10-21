@@ -100,7 +100,12 @@ for(const rule of ['.garden-placeholder','.garden-organism-portrait','.garden-cl
  assert(simpleCSS.includes(rule),'Style de la maquette absent : '+rule);
 }
 assert(html.includes('state.edit||state.cells.some(Boolean)'), 'Indication vide superposee aux plantes');
-assert(html.includes('garden-life-meter'), 'Indicateur compact des cartes manquant');
+const gardenReadable=html.split('function gardenDashboard()')[1].split('function sceneSlot(')[0];
+assert(!gardenReadable.includes('garden-life-meter'), 'La fausse jauge de croissance est encore presente');
+for (const label of ['À découvrir','Non placé','Faune · à venir','TERRARIUM VIDE','CHOISISSEZ UNE ESPÈCE DÉCOUVERTE','Période','Analyser les cultures']) {
+ assert(gardenReadable.includes(label), 'Information utile au joueur manquante : '+label);
+}
+assert(gardenReadable.includes('cases occupées sur 12'), 'Compteur des cases non explicite');
 assert(html.includes("['moss','fern','fungus','snail','algae'"),'Ordre de la collection non conforme a la maquette');
 // v0.8.0 : Base, Scan, Terre et Codex epures selon la nouvelle DA.
 const simpleViewsCSSPath=path.join(root,'assets','interfaces-epurees-v080.css');
