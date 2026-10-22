@@ -37,6 +37,11 @@
 .shell:has(.garden-finished) .header .back-title:before{background-position-x:52%}
 .shell:has(.sr-earth-simple) .header .back-title:before{background-position-x:75%}
 .shell:has(.sr-codex-simple) .header .back-title:before{background-position-x:100%}
+/* Pictogramme Jardin isolé : aucun pixel des voisins de la planche. */
+.nav .nav-btn:nth-child(3):before,.shell:has(.garden-finished) .header .back-title:before{
+ background-image:url('./garden-nav-clean-v098.webp');
+ background-size:contain;background-position:center;
+}
 
 /* Les décors occupent leur zone, sans bloquer les commandes. */
 .sr-simple>.simple-scene{background-image:linear-gradient(180deg,#04162611,#04162655),var(--scene)!important;background-size:cover!important;background-position:center!important}
@@ -85,6 +90,9 @@
  transform:translate(-50%,-50%);overflow:hidden;
 }
 .garden-finished .grid-plot:after{font-size:23px;color:#9addd7b5}
+.garden-finished .garden-window .grid-plot:after{
+ top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;
+}
 .garden-finished .garden-window .window-title{font-size:12px;max-width:calc(100% - 16px)}
 .garden-finished .garden-occupancy{flex-basis:23px;min-height:23px;font:600 12px/1 ui-sans-serif,system-ui,sans-serif}
 .garden-finished .garden-occupancy b{font:800 13px/1 ui-sans-serif,system-ui,sans-serif}
@@ -108,6 +116,15 @@
 .garden-simple .garden-selection{flex-basis:clamp(120px,17dvh,145px)!important;padding:5px!important}
 .garden-simple .garden-organism{gap:2px;padding:3px 1px}
 .garden-simple .garden-organism-portrait{height:clamp(46px,7.3dvh,61px)}
+.garden-finished .garden-organism-portrait>.sunrain-icon{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:30px;height:30px;max-width:40%;max-height:65%;
+}
+.garden-finished .garden-organism-portrait>.garden-sprite{
+ left:50%;top:50%;right:auto;bottom:auto;
+ width:94%;height:94%;max-width:94%;max-height:94%;
+ transform:translate(-50%,-50%);
+}
 .garden-finished .garden-organism small{font-size:clamp(11px,3vw,13px);line-height:1.1}
 .garden-finished .garden-organism .garden-count{font-size:10px}
 .garden-finished .garden-feedback{flex-basis:24px;font-size:11px}
