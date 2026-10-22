@@ -69,3 +69,14 @@
  .title-v010 .title-menu{padding-top:12px;gap:6px}
  .title-v010 .title-action{min-height:43px}
 }
+
+/* Ressources : trois pictogrammes issus de la même série pixel art. */
+.header .resources .resource>.sunrain-icon{display:none}
+.header .resources .resource::before{
+ content:"";display:block;flex:0 0 25px;width:25px;height:25px;
+ background-size:contain;background-position:center;background-repeat:no-repeat;
+ image-rendering:pixelated
+}
+.header .resources .resource:nth-child(1)::before{background-image:url('./resource-energy-v0101.webp')}
+.header .resources .resource:nth-child(2)::before{background-image:url('./resource-data-v0101.webp')}
+.header .resources .resource:nth-child(3)::before{background-image:url('./resource-biomass-v0101.webp')}

@@ -33,7 +33,8 @@ function gardenSprite(id,uid){
   ?gardenAnimalFrames(id,w,h,asset,maskId)
   :`</defs><image x="0" y="0" width="${w}" height="${h}" href="${asset}" mask="url(#${maskId})" style="image-rendering:pixelated"/>`;
  const cleanMask=id==='moss'?`<rect x="82" y="0" width="13" height="24" fill="black"/>`
-  :id==='snail'?`<rect x="0" y="0" width="22" height="43" fill="black"/>`:'';
+  :id==='snail'?`<rect x="0" y="0" width="22" height="43" fill="black"/>`
+  :id==='springtail'?`<rect x="12" y="12" width="7" height="37" fill="black"/>`:'';
  return `<svg class="garden-sprite garden-sprite-${id}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" style="mask-type:luminance"><image x="0" y="0" width="${w}" height="${h}" href="data:image/png;base64,${mask}"/>${cleanMask}</mask>${id==='fern'?`<clipPath id="${maskId}-clean"><path d="M0 0 H74 V22 H${w} V${h} H0 Z"/></clipPath>`:''}${frames}</svg>`;
 }
 
