@@ -1,0 +1,71 @@
+/* SunRain 0.10 : même palette et mêmes cadres sur les cinq vues. */
+.title-v010{height:100dvh;min-height:0;overflow-y:auto;background:radial-gradient(circle at 50% 18%,#154451,#041421 72%);color:#e5f5ef}
+.title-v010 .title-banner{height:clamp(225px,40dvh,390px);min-height:225px;flex:0 0 auto;border-bottom:2px solid #3f91a0}
+.title-v010 .title-banner img{filter:saturate(.95) brightness(.82)}
+.title-v010 .title-banner:before{background:linear-gradient(180deg,#02101bc9 0%,#07192344 42%,#061824ed 100%)}
+.title-v010 .title-overlay{inset:22px 20px auto}
+.title-v010 .title-name{font:900 clamp(42px,12vw,59px)/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:2px;color:#dffbf3;text-shadow:0 3px #02121d,0 0 17px #38a7ac88}
+.title-v010 .title-kicker{margin-top:6px;font:700 10px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:1.4px;color:#a0e3da}
+.title-v010 .title-signal{position:absolute;z-index:2;left:20px;bottom:14px;padding:5px 8px;border:1px solid #3c8490;border-radius:3px;background:#071f30dc;font:700 10px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.8px;color:#a9e5d5}
+.title-v010 .title-signal-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#88e7b4;box-shadow:0 0 7px #79f5c0}
+.title-v010 .title-menu{flex:1 0 auto;justify-content:flex-start;gap:9px;text-align:left;padding:17px 20px max(20px,env(safe-area-inset-bottom))}
+.title-v010 .title-chapter{font:800 11px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:1.3px;color:#83dacf}
+.title-v010 h1{font:800 clamp(21px,6.1vw,29px)/1.17 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1px;margin:0;color:#e5fff7}
+.title-v010 h1 em{font-style:normal;color:#82e3cc}
+.title-v010 .title-menu p{font:500 13px/1.38 ui-sans-serif,system-ui,sans-serif;color:#b8d8d8;margin:0 0 5px}
+.title-v010 .title-actions{gap:7px}
+.title-v010 .title-action{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:8px 12px;border:1px solid #3e8190;border-radius:6px;background:linear-gradient(165deg,#133e4c,#092738);color:#e5f5f0;text-align:left;font:750 15px/1.2 ui-sans-serif,system-ui,sans-serif;list-style:none;cursor:pointer}
+.title-v010 .title-action.primary{border-color:#7deed0;background:linear-gradient(165deg,#1b786d,#0b4d54);box-shadow:inset 0 1px 0 #b6ffe851,0 0 12px #4de3bd38}
+.title-v010 .title-action:focus-visible{outline:2px solid #dcffcf;outline-offset:2px}
+.title-v010 .title-action .sunrain-icon{width:25px;height:25px;flex:none}
+.title-v010 .title-action span{flex:1}
+.title-v010 .title-action small{font:600 11px/1 ui-sans-serif,system-ui,sans-serif;color:#8fc4c7;margin-left:4px}
+.title-v010 .title-action b{font:700 20px/1 ui-sans-serif,system-ui,sans-serif;color:#9ee5dd}
+.title-v010 .title-patch>summary::-webkit-details-marker{display:none}
+.title-v010 .title-patch[open]>summary{border-color:#7de2d6;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.title-v010 .title-patch-notes{padding:10px 14px;border:1px solid #4e9a9d;border-top:0;border-radius:0 0 6px 6px;background:#0a2935;color:#c7e4df;font:500 12px/1.35 ui-sans-serif,system-ui,sans-serif}
+.title-v010 .title-patch-notes strong{color:#91ecd7}
+.title-v010 .title-patch-notes ul{margin:7px 0 0;padding-left:18px}
+.title-v010 .title-patch-notes li+li{margin-top:4px}
+.title-v010 .title-foot{margin-top:auto;padding-top:5px;color:#7eacb6;text-align:center;font:500 10px/1.3 ui-sans-serif,system-ui,sans-serif}
+
+/* Base, Scan, Terre et Codex reprennent les proportions et le relief du Jardin. */
+.sr-simple{--sr-edge:#3d7e8b;--sr-active:#7be8d4;--sr-ink:#e3f5ed;color:var(--sr-ink)}
+.sr-simple .simple-frame,.sr-simple .simple-panel,.sr-simple .simple-item,.sr-simple .simple-codex-card{
+ border-color:var(--sr-edge);background-color:#092634;
+ box-shadow:inset 0 1px 0 #b6f8e71b,inset 0 -2px 0 #03131f,0 1px 0 #020e16;
+}
+.sr-simple .simple-frame{border-width:2px;border-radius:9px}
+.sr-simple .simple-panel{border-radius:7px}
+.sr-simple .simple-item{border-radius:7px;background:linear-gradient(155deg,#113747,#071f30)}
+.sr-simple .simple-item.active,.sr-simple .simple-codex-card.active,.sr-simple .simple-tabs button.active,.sr-simple .simple-btn.primary{border-color:var(--sr-active);box-shadow:inset 0 1px 0 #aafde254,0 0 8px #36d9c447}
+.sr-simple .simple-title{font-size:clamp(14px,3.7vw,17px);font-weight:750;color:#e5f8f1}
+.sr-simple .simple-meta,.sr-simple .simple-secondary{font-size:clamp(11px,3vw,13px);line-height:1.3}
+.sr-simple .simple-btn{min-height:42px;font-size:clamp(12px,3.3vw,14px)}
+.sr-simple .simple-icon{width:37px;height:37px;flex-basis:37px;border-color:#468b96;background:linear-gradient(#124051,#092a3c)}
+.sr-simple .simple-icon .sunrain-icon{width:26px;height:26px}
+.sr-base-simple .simple-grid{gap:8px}
+.sr-base-simple .simple-item:before{width:48px;height:48px}
+.sr-base-simple .simple-journal{min-height:58px}
+.sr-scan-simple .simple-signal{border-color:#4994a0}
+.sr-scan-simple .simple-frequency{color:#9df4ec;text-shadow:0 0 10px #2ee2d571}
+.sr-scan-simple .simple-spectrum{border:1px solid #2d7186;border-radius:5px;background:#061b29}
+.sr-scan-simple .simple-scan-actions{gap:6px}
+.sr-earth-simple .simple-climate span{border-color:#4e9298;background:#082b39eb;color:#dbf6ec}
+.sr-earth-simple .simple-mara,.sr-earth-simple .simple-contract{border-color:#4a8691}
+.sr-codex-simple .simple-codex-card{border-radius:6px}
+.sr-codex-simple .simple-codex-portrait{border-color:#3f808c;border-radius:4px;background:radial-gradient(ellipse at 50% 80%,#144c48,#071d2c 80%)}
+.sr-codex-simple .simple-codex-portrait .garden-sprite{width:93%;height:93%;max-height:93%}
+.sr-codex-simple .simple-detail-art{border-color:#4d9294}
+
+/* Une pose fixe pour chaque organisme, dans le Jardin et le Codex. */
+.garden-finished .garden-sprite,.garden-finished .garden-sprite *,
+.sr-codex-simple .garden-sprite,.sr-codex-simple .garden-sprite *{
+ animation:none!important;transition:none!important;
+}
+.garden-finished .garden-organism{transition:none!important}
+@media(max-height:700px){
+ .title-v010 .title-banner{height:32dvh;min-height:185px}
+ .title-v010 .title-menu{padding-top:12px;gap:6px}
+ .title-v010 .title-action{min-height:43px}
+}
