@@ -14,7 +14,7 @@ Le dépôt contient le prototype **v0.9.4**, cinq vues plein écran et une appli
 
 Le jeu fonctionne hors connexion **lorsque l'ensemble du dépôt et ses assets sont disponibles localement**. Sur une origine HTTPS (ou `localhost`), un service worker met les éléments en cache pour un usage hors ligne.
 
-Le code et les visuels de ce prototype **restent privés dans ce dépôt**. Aucun site public n'est déployé automatiquement.
+Le dépôt est public pour consultation, mais le code et les visuels de ce jeu **restent protégés** : tous droits réservés, voir le fichier [LICENSE](LICENSE). Aucun site public n'est déployé automatiquement pour le moment.
 
 ## Interface plein écran et navigation
 
@@ -198,3 +198,7 @@ android/                   Application Android WebView
 tests/                     Vérifications statiques
 .github/workflows/         Vérification Web et compilation APK
 ```
+
+## Licence
+
+Le dépôt est public pour consultation, mais **SunRain n'est pas un logiciel libre** : le code, les visuels, les personnages et les textes restent la propriété de Noctiloom Studio et ne peuvent être copiés, redistribués ni réutilisés sans autorisation écrite. Voir le fichier [LICENSE](LICENSE).
